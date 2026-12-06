@@ -75,9 +75,7 @@ describe("fixture-backed run API", () => {
       body: JSON.stringify({ fixture: true }),
     });
     expect(response.status).toBe(501);
-    expect((await response.json()).error.code).toBe(
-      "RUN_CREATION_NOT_IMPLEMENTED",
-    );
+    expect((await response.json()).code).toBe("RUN_CREATION_NOT_IMPLEMENTED");
     const list = await fetch(`${base}/v1/runs`).then((r) => r.json());
     expect(list.runs).toHaveLength(3);
     expect(list.next_cursor).toBeNull();
