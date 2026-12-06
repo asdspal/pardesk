@@ -43,6 +43,149 @@ describe("OpenAPI error and lifecycle contract", () => {
     expect(schemas.Error.properties.retryable.type).toBe("boolean");
   });
 
+  it("has a discriminated response variant and a valid example shape for every advertised run state", () => {
+    const refs = schemas.RunResponse.oneOf.map((item) => item.$ref);
+    const expected = {
+      not_started: "#/components/schemas/RunNotStartedResponse",
+      pending: "#/components/schemas/RunPendingResponse",
+      rejected: "#/components/schemas/RunDecisionResponse",
+      held: "#/components/schemas/RunDecisionResponse",
+      settled: "#/components/schemas/RunSettledResponse",
+      delivered: "#/components/schemas/RunDeliveredResponse",
+      failed: "#/components/schemas/RunFailedResponse",
+      reset: "#/components/schemas/RunResetResponse",
+    };
+    expect(Object.keys(expected)).toEqual(
+      schemas.RunResponse.properties.status.enum,
+    );
+    for (const ref of Object.values(expected)) expect(refs).toContain(ref);
+    const digest = "0".repeat(64);
+    const policy = {
+      policy_decision_id: "policy-1",
+      decision: "hold",
+      reason_code: "POLICY_HOLD",
+      config_hash: digest,
+      network: "hedera_testnet",
+      action_digest: digest,
+      action_type: "fixture",
+      asset: "USDC",
+      ceiling_minor: "1",
+      target: "0.0.1",
+      action_selector: "fixture",
+      amount_minor: "1",
+      nonce: "n",
+      expires_at: "2026-01-01T00:00:00Z",
+    };
+    const evidence = {
+      event_id: "event-1",
+      event_hash: digest,
+      topic_id: "0.0.1",
+      event_type: "policy",
+      state: "observed",
+      prev_hash: null,
+      payload_digest: digest,
+      sequence_number: 0,
+      tx_id: "tx",
+      observed_at: "2026-01-01T00:00:00Z",
+    };
+    const base = {
+      run_id: "run-1",
+      environment: "integration",
+      reset_marker: "reset-1",
+      request_id: "request-1",
+      liveness: [{ component: "api", state: "mocked", observed_at: null }],
+      policy_decisions: [policy],
+      evidence: [evidence],
+      explorer_links: ["https://hashscan.io/testnet"],
+      quote: { state: "not_started" },
+      settlement: { state: "not_started" },
+      result: { state: "not_started" },
+      defi_action: { state: "not_started" },
+    };
+    for (const [status, ref] of Object.entries(expected)) {
+      const schemaName = ref.split("/").pop();
+      const variantSchema = schemas[schemaName];
+      const example = { ...base, status };
+      if (status === "settled" || status === "delivered") {
+        example.settlement = {
+          state: "confirmed",
+          tx_id: "tx",
+          receipt: {
+            tx_id: "tx",
+            payer: "0.0.1",
+            recipient: "0.0.2",
+            asset: "USDC",
+            amount_minor: "1",
+            network: "hedera_testnet",
+            consensus_timestamp: "1760000000.000000000",
+          },
+        };
+      }
+      if (status === "delivered") {
+        example.result = {
+          state: "delivered",
+          verification: "verified",
+          result_sha256: digest,
+          hcs_event_id: "event-1",
+          source_observation: {
+            fresh: true,
+            requeried: true,
+            within_tolerance: true,
+            source_block_reference: "block",
+            observed_at: "1760000000.000000000",
+          },
+          source_requeried: true,
+          within_tolerance: true,
+        };
+      }
+      for (const key of required(schemas.RunResponse))
+        expect(example, `${status} missing base ${key}`).toHaveProperty(key);
+      for (const key of required(variantSchema))
+        expect(example, `${status} missing variant ${key}`).toHaveProperty(key);
+      expect(example.status).toBe(
+        variantSchema.properties.status.enum[0] === status
+          ? status
+          : example.status,
+      );
+      expect(variantSchema.properties.status.enum).toContain(status);
+    }
+  });
+
+  it("requires observation, evidence, decision, and amounts in DeFi lifecycle variants", () => {
+    expect(required(schemas.DefiConfirmedProjection)).toEqual(
+      expect.arrayContaining([
+        "execution_tx_id",
+        "receipt",
+        "observation",
+        "hcs_event_id",
+        "decision",
+        "executed_amount_in",
+        "executed_amount_out",
+      ]),
+    );
+    expect(required(schemas.DefiDecisionProjection)).toEqual(
+      expect.arrayContaining([
+        "decision",
+        "reason_code",
+        "policy_decision_id",
+        "hcs_event_id",
+      ]),
+    );
+    expect(required(schemas.DefiFailedProjection)).toEqual(
+      expect.arrayContaining([
+        "failure_reason",
+        "policy_decision_id",
+        "hcs_event_id",
+      ]),
+    );
+    expect(
+      schemas.DefiDecisionProjection.properties.reason_code.minLength,
+    ).toBe(1);
+    expect(
+      schemas.DefiFailedProjection.properties.failure_reason.minLength,
+    ).toBe(1);
+  });
+
   it("binds delivered run responses to confirmed settlement and delivered result evidence", () => {
     expect(schemas.RunDeliveredResponse.properties.status.enum).toEqual([
       "delivered",
