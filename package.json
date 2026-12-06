@@ -26,7 +26,9 @@
     "test:chain": "vitest run tests/hcs_chain.test.js",
     "test:e2e": "vitest run --config vitest.integration.config.js tests/identity_dashboard.test.js",
     "test:a11y": "vitest run tests/identity_a11y.test.js",
-    "probe:hcs": "node scripts/probe-hcs.js"
+    "probe:hcs": "node scripts/probe-hcs.js",
+    "test:export": "vitest run tests/service_export.test.js",
+    "test:testnet": "node scripts/probe-service-settlement.js"
   },
   "dependencies": {
     "@hiero-ledger/sdk": "2.91.0",
