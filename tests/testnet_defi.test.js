@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 
-const ARTIFACT = "3_implementation/plan/evidence/testnet-defi-swap.json";
+const ARTIFACT = "evidence/testnet-defi-swap.json";
 
 function loadArtifact() {
   if (!existsSync(ARTIFACT)) return null;

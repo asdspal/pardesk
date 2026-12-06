@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ParDesk committed policy configuration",
+  "type": "object",
+  "required": [
+    "version",
+    "networks",
+    "rules",
+    "runtime",
+    "invocations",
+    "jobs",
+    "budget",
+    "model"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "networks": {
+      "type": "array",
+      "items": {
+        "enum": ["hedera_testnet", "sepolia"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "source_freshness_seconds",
+        "sepolia_confirmations",
+        "price_impact_bps",
+        "signal_crossing_bps",
+        "report_tolerance_bps",
+        "body_bytes",
+        "public_reads_per_minute",
+        "buyer_writes_per_minute",
+        "queue_bound",
+        "refund_cap_minor",
+        "purge_private_days",
+        "worker_slots"
+      ],
+      "properties": {
+        "source_freshness_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sepolia_confirmations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "price_impact_bps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "signal_crossing_bps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "report_tolerance_bps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "body_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "public_reads_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "buyer_writes_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "queue_bound": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "refund_cap_minor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "purge_private_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "worker_slots": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "jobs": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/jobPolicy"
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "asset",
+        "scale",
+        "expected_daily_minor",
+        "daily_minor",
+        "cost_minor_per_run",
+        "derived_from",
+        "alert_fraction",
+        "stop_fraction"
+      ],
+      "properties": {
+        "asset": {
+          "const": "USD"
+        },
+        "scale": {
+          "const": 6
+        },
+        "expected_daily_minor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "daily_minor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "cost_minor_per_run": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "derived_from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alert_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "stop_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "name",
+        "calls_per_run",
+        "tokens_per_call",
+        "cost_minor_per_run",
+        "fallback"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": ["string", "null"]
+        },
+        "calls_per_run": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tokens_per_call": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost_minor_per_run": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "fallback": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "invocations": {
+      "type": "object",
+      "required": ["baseline", "refund_probability", "refund_delta"],
+      "properties": {
+        "baseline": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "refund_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "refund_delta": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "required": [
+        "network",
+        "action_type",
+        "target",
+        "selector",
+        "asset",
+        "ceiling_minor",
+        "decimals"
+      ],
+      "properties": {
+        "network": {
+          "enum": ["hedera_testnet", "sepolia"]
+        },
+        "action_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ceiling_minor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 38
+        }
+      },
+      "additionalProperties": false
+    },
+    "jobPolicy": {
+      "type": "object",
+      "required": [
+        "max_attempts",
+        "timeout_s",
+        "backoff_base_s",
+        "backoff_max_s",
+        "jitter_fraction"
+      ],
+      "properties": {
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "backoff_base_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "backoff_max_s": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "jitter_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

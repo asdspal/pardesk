@@ -58,7 +58,7 @@ $ npm run test:integration
 
 integration_harness_exit=0
 $ git status --short
- M 3_implementation/plan/evidence/M0.1.txt
+ M evidence/M0.1.txt
 ?? .env.example
 ?? .nvmrc
 ?? .prettierignore

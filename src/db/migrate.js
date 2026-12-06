@@ -1,8 +1,8 @@
 import Database from "better-sqlite3";
 import { readFileSync } from "node:fs";
 
-export const MIGRATION_PATH = "2_system_design/migrations/001_schema.sql";
-export const SCHEMA_COPY_PATH = "2_system_design/schema.sql";
+export const MIGRATION_PATH = "migrations/001_schema.sql";
+export const SCHEMA_COPY_PATH = "schema.sql";
 
 export function migrationSql(path = MIGRATION_PATH) {
   return readFileSync(path, "utf8");

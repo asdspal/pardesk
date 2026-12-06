@@ -1,0 +1,266 @@
+{
+  "color": {
+    "brand": {
+      "ink": "#0B1320",
+      "blue": "#075985",
+      "cyan": "#0E7490"
+    },
+    "text": {
+      "primary": "#0B1320",
+      "muted": "#334155",
+      "inverse": "#F8FAFC",
+      "link": "#075985"
+    },
+    "surface": {
+      "canvas": "#F8FAFC",
+      "raised": "#FFFFFF",
+      "subtle": "#E2E8F0"
+    },
+    "border": {
+      "default": "#64748B",
+      "strong": "#334155"
+    },
+    "semantic": {
+      "successText": "#166534",
+      "successSurface": "#DCFCE7",
+      "warningText": "#854D0E",
+      "warningSurface": "#FEF9C3",
+      "errorText": "#991B1B",
+      "errorSurface": "#FEE2E2",
+      "infoText": "#075985",
+      "infoSurface": "#E0F2FE"
+    },
+    "focus": {
+      "ring": "#1D4ED8"
+    },
+    "disabled": {
+      "text": "#475569",
+      "surface": "#E2E8F0"
+    },
+    "interactive": {
+      "hover": "#E0F2FE",
+      "active": "#BAE6FD",
+      "disabledBorder": "#475569",
+      "controlBorder": "#334155"
+    }
+  },
+  "typography": {
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "weight": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "scale": {
+      "display": {
+        "size": "2.25rem",
+        "lineHeight": 1.1,
+        "weight": 700
+      },
+      "h1": {
+        "size": "1.75rem",
+        "lineHeight": 1.2,
+        "weight": 700
+      },
+      "h2": {
+        "size": "1.25rem",
+        "lineHeight": 1.3,
+        "weight": 700
+      },
+      "body": {
+        "size": "1rem",
+        "lineHeight": 1.5,
+        "weight": 400
+      },
+      "small": {
+        "size": "0.875rem",
+        "lineHeight": 1.4,
+        "weight": 400
+      },
+      "label": {
+        "size": "0.75rem",
+        "lineHeight": 1.3,
+        "weight": 600
+      },
+      "code": {
+        "size": "0.875rem",
+        "lineHeight": 1.4,
+        "weight": 500
+      }
+    }
+  },
+  "space": {
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "16": "64px"
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "16px",
+    "pill": "999px"
+  },
+  "shadow": {
+    "card": "0 2px 8px rgba(15, 23, 42, 0.08)",
+    "dialog": "0 16px 48px rgba(15, 23, 42, 0.18)"
+  },
+  "motion": {
+    "fast": "120ms",
+    "normal": "200ms",
+    "slow": "320ms",
+    "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+  },
+  "breakpoint": {
+    "compact": "0px",
+    "wide": "768px",
+    "max": "1200px"
+  },
+  "layout": {
+    "maxWidth": "1200px",
+    "gutter": "24px",
+    "columns": 12
+  },
+  "$pairs": [
+    {
+      "fg": "color.text.primary",
+      "bg": "color.surface.canvas",
+      "min": 4.5,
+      "usage": "body text on canvas"
+    },
+    {
+      "fg": "color.text.muted",
+      "bg": "color.surface.canvas",
+      "min": 4.5,
+      "usage": "secondary text on canvas"
+    },
+    {
+      "fg": "color.text.primary",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "usage": "card text"
+    },
+    {
+      "fg": "color.text.muted",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "usage": "card secondary text"
+    },
+    {
+      "fg": "color.brand.blue",
+      "bg": "color.surface.raised",
+      "min": 4.5,
+      "usage": "links and primary text"
+    },
+    {
+      "fg": "color.semantic.successText",
+      "bg": "color.semantic.successSurface",
+      "min": 4.5,
+      "usage": "success status"
+    },
+    {
+      "fg": "color.semantic.warningText",
+      "bg": "color.semantic.warningSurface",
+      "min": 4.5,
+      "usage": "warning status"
+    },
+    {
+      "fg": "color.semantic.errorText",
+      "bg": "color.semantic.errorSurface",
+      "min": 4.5,
+      "usage": "error status"
+    },
+    {
+      "fg": "color.semantic.infoText",
+      "bg": "color.semantic.infoSurface",
+      "min": 4.5,
+      "usage": "info status"
+    },
+    {
+      "fg": "color.disabled.text",
+      "bg": "color.disabled.surface",
+      "min": 4.5,
+      "usage": "disabled text"
+    },
+    {
+      "fg": "color.focus.ring",
+      "bg": "color.surface.raised",
+      "min": 3.0,
+      "usage": "focus indicator"
+    },
+    {
+      "fg": "color.border.default",
+      "bg": "color.surface.canvas",
+      "min": 3.0,
+      "usage": "control boundary on canvas"
+    },
+    {
+      "fg": "color.border.strong",
+      "bg": "color.surface.raised",
+      "min": 3.0,
+      "usage": "control boundary on raised"
+    },
+    {
+      "fg": "color.semantic.successText",
+      "bg": "color.semantic.successSurface",
+      "min": 4.5,
+      "usage": "success default"
+    },
+    {
+      "fg": "color.semantic.warningText",
+      "bg": "color.semantic.warningSurface",
+      "min": 4.5,
+      "usage": "warning default"
+    },
+    {
+      "fg": "color.semantic.errorText",
+      "bg": "color.semantic.errorSurface",
+      "min": 4.5,
+      "usage": "error default"
+    },
+    {
+      "fg": "color.semantic.infoText",
+      "bg": "color.semantic.infoSurface",
+      "min": 4.5,
+      "usage": "info default"
+    },
+    {
+      "fg": "color.text.primary",
+      "bg": "color.interactive.hover",
+      "min": 4.5,
+      "usage": "hover control text"
+    },
+    {
+      "fg": "color.text.primary",
+      "bg": "color.interactive.active",
+      "min": 4.5,
+      "usage": "active control text"
+    },
+    {
+      "fg": "color.interactive.disabledBorder",
+      "bg": "color.surface.canvas",
+      "min": 3.0,
+      "usage": "disabled control boundary"
+    },
+    {
+      "fg": "color.focus.ring",
+      "bg": "color.surface.canvas",
+      "min": 3.0,
+      "usage": "focus indicator on canvas"
+    },
+    {
+      "fg": "color.semantic.infoText",
+      "bg": "color.semantic.infoSurface",
+      "min": 4.5,
+      "usage": "loading indicator and busy text"
+    }
+  ]
+}

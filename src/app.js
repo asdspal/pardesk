@@ -141,8 +141,7 @@ export function buildApp(options = {}) {
   app.get("/v1/policy", async (request, reply) => {
     try {
       const loaded = requireValidPolicy(
-        process.env.PARDESK_POLICY_PATH ||
-          "2_system_design/config/policy.example.json",
+        process.env.PARDESK_POLICY_PATH || "config/policy.example.json",
       );
       return {
         valid: loaded.valid,

@@ -25,7 +25,7 @@ import { buildEnvelope } from "../src/evidence/hcs.js";
 
 const MIRROR =
   process.env.HEDERA_MIRROR_BASE_URL || "https://testnet.mirrornode.hedera.com";
-const ARTIFACT = "3_implementation/plan/evidence/testnet-defi-swap.json";
+const ARTIFACT = "evidence/testnet-defi-swap.json";
 const WHBAR = "0.0.15058";
 const SAUCE = "0.0.1183558";
 const ROUTER = "0.0.1414040";

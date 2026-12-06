@@ -7,9 +7,7 @@ import {
 } from "../src/ai/proposal.js";
 import { decideProposal, runEvaluationHarness } from "../src/ai/policy-eval.js";
 
-const corpus = JSON.parse(
-  readFileSync("2_system_design/eval/defi_cases.json", "utf8"),
-);
+const corpus = JSON.parse(readFileSync("eval/defi_cases.json", "utf8"));
 const policy = {
   active_network: "hedera_testnet",
   rules: [

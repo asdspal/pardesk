@@ -8,10 +8,8 @@ export function loadJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
-export function validatePolicy(
-  policyPath = "2_system_design/config/policy.example.json",
-) {
-  const schema = loadJson("2_system_design/config/policy.schema.json");
+export function validatePolicy(policyPath = "config/policy.example.json") {
+  const schema = loadJson("config/policy.schema.json");
   const policyText = readFileSync(policyPath, "utf8");
   const policy = JSON.parse(policyText);
   const validate = ajv.compile(schema);

@@ -50,9 +50,7 @@ describe("release documentation", () => {
     expect(demoRun).toContain(
       "hashscan.io/testnet/transaction/0.0.4623512@1796563705.913083196",
     );
-    expect(
-      existsSync("3_implementation/plan/evidence/testnet-defi-swap.json"),
-    ).toBe(true);
+    expect(existsSync("evidence/testnet-defi-swap.json")).toBe(true);
   });
 
   it("never presents design as fully locked or fixture as live", () => {

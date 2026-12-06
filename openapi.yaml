@@ -1,0 +1,2646 @@
+openapi: 3.0.3
+info:
+  title: ParDesk API
+  version: 1.0.0
+  description: Testnet-only service, policy, settlement, DeFi, and evidence API.
+servers:
+  - url: https://demo.example.invalid
+    description: Deployment placeholder; the public origin is selected during implementation.
+tags:
+  - name: identity
+  - name: commerce
+  - name: policy
+  - name: runs
+  - name: evidence
+  - name: ledger
+paths:
+  /v1/agents:
+    get:
+      operationId: listAgents
+      tags:
+        - identity
+      x-requirement:
+        - R-002
+        - R-003
+      responses:
+        "200":
+          description: Public agent projections.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentListResponse"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/service-requests:
+    post:
+      operationId: createServiceRequest
+      tags:
+        - commerce
+      x-requirement:
+        - R-004
+        - R-009
+      security:
+        - BuyerSignature: []
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/BuyerNonce"
+        - $ref: "#/components/parameters/BuyerExpires"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceRequestInput"
+      responses:
+        "201":
+          description: Request and complete deterministic quote created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteResponse"
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/quotes:
+    post:
+      operationId: createQuote
+      tags:
+        - commerce
+      x-requirement:
+        - R-004
+        - R-009
+      security:
+        - BuyerSignature: []
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/BuyerNonce"
+        - $ref: "#/components/parameters/BuyerExpires"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteInput"
+      responses:
+        "200":
+          description: Existing deterministic quote returned; this route never creates a second quote.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteResponse"
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/quotes/{quoteId}/accept:
+    post:
+      operationId: acceptQuote
+      tags:
+        - commerce
+      x-requirement:
+        - R-004
+        - R-009
+      security:
+        - BuyerSignature: []
+      parameters:
+        - $ref: "#/components/parameters/QuoteId"
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/BuyerNonce"
+        - $ref: "#/components/parameters/BuyerExpires"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteAcceptInput"
+      responses:
+        "200":
+          description: Quote accepted and action preflighted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteAcceptedResponse"
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/actions/preflight:
+    post:
+      operationId: preflightAction
+      tags:
+        - policy
+      x-requirement:
+        - R-010
+        - R-011
+      security:
+        - WorkerAuthorization: []
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreflightInput"
+      responses:
+        "200":
+          description: Deterministic policy result.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PreflightResponse"
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "403":
+          $ref: "#/components/responses/Denied"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/actions/{actionId}/submit:
+    post:
+      operationId: submitAction
+      tags:
+        - policy
+      x-requirement:
+        - R-010
+        - R-011
+      security:
+        - WorkerAuthorization: []
+      parameters:
+        - $ref: "#/components/parameters/ActionId"
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      responses:
+        "202":
+          description: One approved action was submitted.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmitResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "403":
+          $ref: "#/components/responses/Denied"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/service-requests/{requestId}/deliver-result:
+    post:
+      operationId: deliverServiceResult
+      tags:
+        - commerce
+        - evidence
+      x-requirement:
+        - R-004
+        - R-006
+        - R-017
+      security:
+        - WorkerAuthorization: []
+      parameters:
+        - $ref: "#/components/parameters/RequestPathId"
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ServiceResultInput"
+      responses:
+        "201":
+          description: Canonical result persisted and delivery state returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/service-requests/{requestId}/result:
+    get:
+      operationId: getServiceResult
+      tags:
+        - commerce
+        - evidence
+      x-requirement:
+        - R-004
+        - R-006
+      security:
+        - BuyerSignature: []
+      parameters:
+        - $ref: "#/components/parameters/RequestPathId"
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/BuyerNonce"
+        - $ref: "#/components/parameters/BuyerExpires"
+      responses:
+        "200":
+          description: Delivered result or explicit pending/failure state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceResultResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/runs/{runId}:
+    get:
+      operationId: getRun
+      tags:
+        - runs
+      x-requirement:
+        - R-004
+        - R-011
+        - R-012
+      parameters:
+        - $ref: "#/components/parameters/RunId"
+      responses:
+        "200":
+          description: End-to-end run projection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/runs/{runId}/counterparty-qualification:
+    get:
+      operationId: getCounterpartyQualification
+      tags:
+        - runs
+      x-requirement:
+        - R-004
+        - R-017
+      parameters:
+        - $ref: "#/components/parameters/RunId"
+      responses:
+        "200":
+          description: Redacted independent-counterparty qualification record.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QualificationResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/ledger:
+    get:
+      operationId: listLedger
+      tags:
+        - ledger
+      x-requirement:
+        - R-005
+        - R-006
+        - R-012
+      parameters:
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Public projected ledger.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LedgerResponse"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/evidence/{eventId}:
+    get:
+      operationId: getEvidence
+      tags:
+        - evidence
+      x-requirement:
+        - R-006
+        - R-011
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "200":
+          description: Public HCS and transaction references.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvidenceResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/evidence/{eventId}/export:
+    get:
+      operationId: exportEvidence
+      tags:
+        - evidence
+      x-requirement:
+        - R-006
+        - R-017
+      parameters:
+        - $ref: "#/components/parameters/EventId"
+      responses:
+        "200":
+          description: Redacted evidence manifest.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExportResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/quotes/{quoteId}/reject:
+    post:
+      operationId: rejectQuote
+      tags:
+        - commerce
+      x-requirement:
+        - R-009
+      security:
+        - BuyerSignature: []
+      parameters:
+        - $ref: "#/components/parameters/QuoteId"
+        - $ref: "#/components/parameters/RequestId"
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/BuyerNonce"
+        - $ref: "#/components/parameters/BuyerExpires"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteRejectInput"
+      responses:
+        "200":
+          description: Quote rejected and witness preserved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QuoteRejectedResponse"
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/runs:
+    get:
+      operationId: listRuns
+      tags:
+        - runs
+      x-requirement:
+        - R-011
+        - R-012
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+      responses:
+        "200":
+          description: Bounded public runs newest first.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunListResponse"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/runs/latest:
+    get:
+      operationId: getLatestRun
+      tags:
+        - runs
+      x-requirement:
+        - R-011
+        - R-012
+      responses:
+        "200":
+          description: Latest public run or explicit empty projection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LatestRunResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /v1/policy:
+    get:
+      operationId: getPolicy
+      tags:
+        - policy
+      x-requirement:
+        - R-010
+      responses:
+        "200":
+          description: Committed read-only policy projection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PolicyProjection"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+components:
+  securitySchemes:
+    BuyerSignature:
+      type: apiKey
+      in: header
+      name: X-Buyer-Signature
+      description:
+        X-Buyer-Signature is a lowercase-hex signature over SHA-256 of JCS {method,path,query,body_digest,buyer_id,nonce,expires_at}.
+        The ED25519 public key is resolved from the Hedera testnet mirror-node account record for buyer_id. X-Buyer-Nonce
+        and X-Buyer-Expires are required on every buyer-authenticated operation.
+      x-tool-authorization:
+        channel: buyer-signature
+        principal: external-counterparty
+        role: buyer
+    WorkerAuthorization:
+      type: apiKey
+      in: header
+      name: X-Worker-Authorization
+      description: Short-lived worker credential for already-authorized workflow jobs.
+      x-tool-authorization:
+        channel: worker-authorization
+        principal: pardesk-worker
+        role: workflow-worker
+  parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      schema:
+        type: string
+        maxLength: 100
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 64
+        maxLength: 64
+        pattern: ^[a-f0-9]{64}$
+    RequestPathId:
+      name: requestId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    QuoteId:
+      name: quoteId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    ActionId:
+      name: actionId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    RunId:
+      name: runId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+        maxLength: 256
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    BuyerNonce:
+      name: X-Buyer-Nonce
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 128
+      description: Unique buyer nonce; stored in idempotency_record and rejected when the same principal reuses it. GET result uses the zero-byte-body SHA-256 digest e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.
+    BuyerExpires:
+      name: X-Buyer-Expires
+      in: header
+      required: true
+      schema:
+        type: string
+        format: date-time
+      description: UTC expiry included in the signed request preimage.
+  responses:
+    InvalidRequest:
+      description: Request validation failed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: Idempotency, state, or replay conflict.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Denied:
+      description: Policy rejected or authorization failed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unprocessable:
+      description: Result failed source, freshness, or hash validation.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Resource was not found.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ServiceUnavailable:
+      description: Dependency unavailable or evidence not yet observed.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: Authentication or capability missing.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: Credential is not authorized for this resource.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    TooManyRequests:
+      description: Rate cap exceeded.
+      headers:
+        Retry-After:
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      required:
+        - code
+        - message
+        - request_id
+        - retryable
+        - details
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+        retryable:
+          type: boolean
+        details:
+          type: object
+          additionalProperties: true
+    Agent:
+      type: object
+      required:
+        - id
+        - parent_id
+        - identity_type
+        - name
+        - network
+        - node
+        - role
+        - endpoint
+        - record_hash
+        - records
+        - observed_at
+        - status
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        network:
+          type: string
+          enum: &id001
+            - hedera_testnet
+            - sepolia
+        node:
+          type: string
+        role:
+          type: string
+        endpoint:
+          type: string
+          nullable: true
+        record_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        observed_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+            - unresolved
+            - resolved
+            - stale
+            - rejected
+        parent_id:
+          type: string
+          nullable: true
+        identity_type:
+          type: string
+          enum:
+            - root
+            - agent
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/IdentityRecord"
+    AgentListResponse:
+      type: object
+      required:
+        - agents
+        - observed_at
+        - source_state
+      properties:
+        agents:
+          type: array
+          items:
+            $ref: "#/components/schemas/Agent"
+        observed_at:
+          type: string
+          format: date-time
+        source_state:
+          type: string
+          enum:
+            - live
+            - stale
+            - unavailable
+    ServiceRequestInput:
+      type: object
+      required:
+        - buyer_id
+        - token_in
+        - token_out
+        - trade_size_minor
+        - requested_at
+        - nonce
+        - expires_at
+      properties:
+        buyer_id:
+          type: string
+        token_in:
+          type: string
+        token_out:
+          type: string
+        trade_size_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        requested_at:
+          type: string
+          format: date-time
+        nonce:
+          type: string
+          minLength: 1
+          maxLength: 128
+        expires_at:
+          type: string
+          format: date-time
+    ServiceRequestCreated:
+      type: object
+      required:
+        - request_id
+        - quote_id
+        - terms_digest
+        - expires_at
+        - status
+      properties:
+        request_id:
+          type: string
+        quote_id:
+          type: string
+        terms_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        expires_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+            - quoted
+    QuoteInput:
+      type: object
+      required:
+        - request_id
+        - buyer_id
+      properties:
+        request_id:
+          type: string
+        buyer_id:
+          type: string
+    QuoteResponse:
+      type: object
+      required:
+        - quote_id
+        - request_id
+        - network
+        - target
+        - nonce
+        - terms
+        - terms_digest
+        - witness_digest
+        - signer
+        - signature
+        - amount_minor
+        - asset
+        - expires_at
+        - status
+        - signature_algorithm
+      properties:
+        quote_id:
+          type: string
+        request_id:
+          type: string
+        terms_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        asset:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+            - issued
+            - accepted
+            - rejected
+            - expired
+        network:
+          type: string
+          enum:
+            - hedera_testnet
+        target:
+          type: string
+        nonce:
+          type: string
+        terms:
+          type: object
+          required:
+            - network
+            - quote_id
+            - nonce
+            - expiry
+            - asset
+            - amount_minor
+            - target
+            - buyer_id
+            - seller_account
+          additionalProperties: false
+          properties: &id010
+            network:
+              type: string
+              enum:
+                - hedera_testnet
+            quote_id:
+              type: string
+            nonce:
+              type: string
+            expiry:
+              type: string
+              format: date-time
+            asset:
+              type: string
+            amount_minor:
+              type: string
+              pattern: ^(0|[1-9][0-9]*)$
+            target:
+              type: string
+            buyer_id:
+              type: string
+            seller_account:
+              type: string
+        witness_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        signer:
+          type: string
+          description:
+            Hedera account id; public key is resolved from the testnet mirror node and checked against the agent
+            operating account when ENS read-back is available.
+        signature:
+          type: string
+          pattern: ^[0-9a-f]{128}$
+          description: Exactly 128 lowercase hexadecimal characters encoding an ED25519 signature over the 32-byte terms digest.
+        signature_algorithm:
+          type: string
+          enum:
+            - ED25519
+    QuoteAcceptInput:
+      type: object
+      required:
+        - terms_digest
+        - nonce
+        - expires_at
+      properties:
+        terms_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        nonce:
+          type: string
+          minLength: 1
+          maxLength: 128
+        expires_at:
+          type: string
+          format: date-time
+    QuoteAcceptedResponse:
+      type: object
+      required:
+        - quote_id
+        - action_digest
+        - status
+        - policy_decision_id
+        - witness_digest
+      properties:
+        quote_id:
+          type: string
+        action_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        status:
+          type: string
+          enum:
+            - accepted
+            - rejected
+            - hold
+        policy_decision_id:
+          type: string
+        witness_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+    PreflightInput:
+      type: object
+      required:
+        - action_digest
+        - action_type
+        - target
+        - action_selector
+        - amount_minor
+        - asset
+        - nonce
+        - expires_at
+        - network
+      properties:
+        action_digest:
+          type: string
+          description:
+            Server recomputes SHA-256(JCS({network,action_type,target,selector,asset,amount_minor,nonce,expiry}))
+            and rejects a mismatch.
+          pattern: ^[0-9a-f]{64}$
+        target:
+          type: string
+        action_selector:
+          type: string
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        asset:
+          type: string
+        nonce:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        network:
+          type: string
+          enum: *id001
+        action_type:
+          type: string
+          minLength: 1
+    PreflightResponse:
+      type: object
+      required:
+        - action_id
+        - policy_decision_id
+        - action_digest
+        - decision
+        - reason_code
+        - config_hash
+        - hcs_event_id
+        - network
+      properties:
+        action_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        decision:
+          type: string
+          enum:
+            - allow
+            - reject
+            - hold
+        reason_code:
+          type: string
+        config_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        hcs_event_id:
+          type: string
+          nullable: true
+        action_id:
+          type: string
+        policy_decision_id:
+          type: string
+        network:
+          type: string
+          enum: *id001
+    SubmitResponse:
+      type: object
+      required:
+        - action_id
+        - status
+        - tx_id
+        - submitted_at
+      properties:
+        action_id:
+          type: string
+        status:
+          type: string
+          enum:
+            - submitted
+            - pending
+            - confirmed
+        tx_id:
+          type: string
+        submitted_at:
+          type: string
+          format: date-time
+    ServiceResultInput:
+      type: object
+      required:
+        - quote_id
+        - pool_id
+        - reserves
+        - quote
+        - estimated_price_impact_bps
+        - source_observation
+        - data_timestamp
+        - canonical_json
+        - result_sha256
+        - source_fresh
+        - source_requeried
+        - within_tolerance
+      properties:
+        quote_id:
+          type: string
+        pool_id:
+          type: string
+        reserves:
+          type: object
+          additionalProperties: true
+        quote:
+          type: object
+          additionalProperties: true
+        estimated_price_impact_bps:
+          type: integer
+          minimum: 0
+        source_observation:
+          type: object
+          additionalProperties: true
+        data_timestamp:
+          type: string
+          format: date-time
+        canonical_json:
+          type: object
+          additionalProperties: true
+        result_sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        source_fresh:
+          type: boolean
+        source_requeried:
+          type: boolean
+        within_tolerance:
+          type: boolean
+    DeliveryResponse:
+      type: object
+      oneOf:
+        - $ref: "#/components/schemas/DeliveryPending"
+        - $ref: "#/components/schemas/DeliveryDelivered"
+        - $ref: "#/components/schemas/DeliveryFailed"
+    ServiceResultResponse:
+      type: object
+      oneOf:
+        - $ref: "#/components/schemas/ResultPending"
+        - $ref: "#/components/schemas/ResultDelivered"
+        - $ref: "#/components/schemas/ResultFailed"
+    RunResponse:
+      type: object
+      oneOf:
+        - $ref: "#/components/schemas/RunNotStartedResponse"
+        - $ref: "#/components/schemas/RunPendingResponse"
+        - $ref: "#/components/schemas/RunDecisionResponse"
+        - $ref: "#/components/schemas/RunSettledResponse"
+        - $ref: "#/components/schemas/RunDeliveredResponse"
+        - $ref: "#/components/schemas/RunFailedResponse"
+        - $ref: "#/components/schemas/RunResetResponse"
+      required:
+        - run_id
+        - environment
+        - reset_marker
+        - status
+        - request_id
+        - liveness
+        - policy_decisions
+        - evidence
+        - explorer_links
+      properties:
+        run_id:
+          type: string
+        environment:
+          type: string
+          enum:
+            - local
+            - integration
+            - public_demo
+        reset_marker:
+          type: string
+        status:
+          type: string
+          enum:
+            - not_started
+            - pending
+            - rejected
+            - held
+            - settled
+            - delivered
+            - failed
+            - reset
+        request_id:
+          type: string
+        liveness:
+          type: array
+          items:
+            $ref: "#/components/schemas/Liveness"
+        quote:
+          oneOf:
+            - $ref: "#/components/schemas/QuoteProjection"
+            - $ref: "#/components/schemas/NotStartedProjection"
+          nullable: true
+        policy_decisions:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/PolicyDecisionProjection"
+        settlement:
+          oneOf:
+            - $ref: "#/components/schemas/SettlementProjection"
+            - $ref: "#/components/schemas/NotStartedProjection"
+          nullable: true
+        result:
+          oneOf:
+            - $ref: "#/components/schemas/ResultProjection"
+            - $ref: "#/components/schemas/NotStartedProjection"
+          nullable: true
+        defi_action:
+          oneOf:
+            - $ref: "#/components/schemas/DefiProjection"
+            - $ref: "#/components/schemas/NotStartedProjection"
+          nullable: true
+        evidence:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/EvidenceReference"
+        explorer_links:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            format: uri
+    RunNotStartedResponse:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [not_started] }
+    RunPendingResponse:
+      type: object
+      required: [status]
+      properties:
+        status: { type: string, enum: [pending] }
+    RunSettledResponse:
+      type: object
+      required: [status, settlement]
+      properties:
+        status: { type: string, enum: [settled] }
+        settlement:
+          $ref: "#/components/schemas/SettlementConfirmedProjection"
+    RunFailedResponse:
+      type: object
+      required: [status, evidence]
+      properties:
+        status: { type: string, enum: [failed] }
+        evidence:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/EvidenceReference" }
+    RunResetResponse:
+      type: object
+      required: [status, reset_marker, evidence]
+      properties:
+        status: { type: string, enum: [reset] }
+        evidence:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/EvidenceReference" }
+    RunDeliveredResponse:
+      type: object
+      required:
+        [status, settlement, result, policy_decisions, evidence, explorer_links]
+      properties:
+        status: { type: string, enum: [delivered] }
+        settlement:
+          $ref: "#/components/schemas/SettlementConfirmedProjection"
+        result:
+          $ref: "#/components/schemas/ResultDeliveredProjection"
+        policy_decisions:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/PolicyDecisionProjection" }
+        evidence:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/EvidenceObserved" }
+        explorer_links:
+          type: array
+          minItems: 1
+          items: { type: string, format: uri }
+    RunDecisionResponse:
+      type: object
+      required: [status, policy_decisions, evidence]
+      properties:
+        status: { type: string, enum: [held, rejected] }
+        policy_decisions:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/RunDecisionPolicy"
+        evidence:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/EvidenceObserved"
+    RunDecisionPolicy:
+      allOf:
+        - $ref: "#/components/schemas/PolicyDecisionProjection"
+        - type: object
+          required: [hcs_event_id]
+          properties:
+            hcs_event_id: { type: string }
+            decision: { type: string, enum: [reject, hold] }
+    QualificationResponse:
+      oneOf:
+        - $ref: "#/components/schemas/QualificationPending"
+        - $ref: "#/components/schemas/QualificationRejected"
+        - $ref: "#/components/schemas/QualificationQualified"
+    QualificationPending:
+      type: object
+      required: [status, qualification_id, buyer_id, request_digest]
+      properties:
+        status: { type: string, enum: [pending] }
+        qualification_id: { type: string }
+        buyer_id: { type: string }
+        request_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+    QualificationRejected:
+      type: object
+      required: [status, qualification_id, buyer_id, request_digest]
+      properties:
+        status: { type: string, enum: [rejected] }
+        qualification_id: { type: string }
+        buyer_id: { type: string }
+        request_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+    QualificationQualified:
+      type: object
+      required:
+        [
+          status,
+          qualification_id,
+          buyer_id,
+          request_digest,
+          settlement_id,
+          settlement_tx_id,
+          proof_digest,
+          attestation_digest,
+          independence_evidence_digest,
+          independence_evidence,
+          signature,
+        ]
+      properties:
+        status: { type: string, enum: [qualified] }
+        qualification_id: { type: string }
+        buyer_id: { type: string }
+        request_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+        settlement_id: { type: string }
+        settlement_tx_id: { type: string }
+        proof_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+        attestation_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+        independence_evidence_digest:
+          { type: string, pattern: "^[0-9a-f]{64}$" }
+        signature: { type: string, pattern: "^[0-9a-f]{128}$" }
+        independence_evidence:
+          { $ref: "#/components/schemas/IndependenceEvidence" }
+    IndependenceEvidence:
+      type: object
+      additionalProperties: false
+      required: [known_counterparty, attestation, attestation_digest]
+      properties:
+        known_counterparty: { type: boolean, enum: [true] }
+        attestation:
+          type: object
+          additionalProperties: false
+          required: [name_or_team, contact_handle, date, method]
+          properties:
+            name_or_team: { type: string, minLength: 1 }
+            contact_handle: { type: string, minLength: 1 }
+            date: { type: string, minLength: 1 }
+            method: { type: string, minLength: 1 }
+        attestation_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+    LedgerResponse:
+      type: object
+      required:
+        - events
+        - next_cursor
+        - source_state
+      properties:
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/LedgerEvent"
+        next_cursor:
+          type: string
+          nullable: true
+        source_state:
+          type: string
+          enum:
+            - live
+            - stale
+            - unavailable
+    EvidenceResponse:
+      oneOf:
+        - $ref: "#/components/schemas/EvidencePending"
+        - $ref: "#/components/schemas/EvidenceObserved"
+    ExportResponse:
+      type: object
+      required:
+        - export_id
+        - run_id
+        - manifest
+        - export_sha256
+        - created_at
+      properties:
+        export_id:
+          type: string
+        run_id:
+          type: string
+        manifest:
+          $ref: "#/components/schemas/ExportManifest"
+        export_sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        created_at:
+          type: string
+          format: date-time
+    IdentityRecord:
+      type: object
+      required:
+        - record_key
+        - record_value
+        - value_digest
+        - network
+        - observed_at
+        - readback_status
+        - live
+      properties:
+        record_key:
+          type: string
+        record_value:
+          type: string
+        value_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        network:
+          type: string
+          enum: *id001
+        tx_ref:
+          type: string
+          nullable: true
+        block_hash:
+          type: string
+          nullable: true
+        observed_at:
+          type: string
+          format: date-time
+        readback_status:
+          type: string
+          enum:
+            - unresolved
+            - resolved
+            - stale
+            - rejected
+        live:
+          type: boolean
+    QuoteRejectInput:
+      type: object
+      required:
+        - terms_digest
+        - reject_reason
+      properties:
+        terms_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        reject_reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+    QuoteRejectedResponse:
+      type: object
+      required:
+        - quote_id
+        - status
+        - rejected_at
+        - reject_reason
+      properties:
+        quote_id:
+          type: string
+        status:
+          type: string
+          enum:
+            - rejected
+        rejected_at:
+          type: string
+          format: date-time
+        reject_reason:
+          type: string
+    DeliveryPending:
+      type: object
+      required:
+        - result_id
+        - request_id
+        - result_sha256
+        - delivery_state
+      properties:
+        result_id: &id002
+          type: string
+        request_id: &id003
+          type: string
+        result_sha256: &id004
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        delivery_state:
+          enum:
+            - pending
+        hcs_event_id:
+          type: string
+          nullable: true
+    DeliveryDelivered:
+      type: object
+      required:
+        - result_id
+        - request_id
+        - result_sha256
+        - delivery_state
+        - hcs_event_id
+        - settlement_tx_id
+        - verification_state
+        - source_observation
+        - source_fresh
+        - source_requeried
+        - within_tolerance
+        - settlement_receipt
+        - evidence
+      properties:
+        result_id: *id002
+        request_id: *id003
+        result_sha256: *id004
+        delivery_state:
+          enum:
+            - delivered
+        hcs_event_id:
+          type: string
+        settlement_tx_id:
+          type: string
+        verification_state:
+          enum:
+            - verified
+        source_observation: &id008
+          $ref: "#/components/schemas/DeliveredSourceObservation"
+        source_fresh:
+          enum:
+            - true
+        source_requeried:
+          enum:
+            - true
+        within_tolerance:
+          enum:
+            - true
+        settlement_receipt:
+          $ref: "#/components/schemas/SettlementReceipt"
+        evidence:
+          $ref: "#/components/schemas/EvidenceObserved"
+    DeliveryFailed:
+      type: object
+      required:
+        - result_id
+        - request_id
+        - result_sha256
+        - delivery_state
+        - failure_code
+      properties:
+        result_id: *id002
+        request_id: *id003
+        result_sha256: *id004
+        delivery_state:
+          enum:
+            - delivery_failed
+            - refunded
+        failure_code:
+          type: string
+    SourceObservation:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          fresh,
+          requeried,
+          within_tolerance,
+          source_block_reference,
+          observed_at,
+        ]
+      properties:
+        fresh: { type: boolean }
+        requeried: { type: boolean }
+        within_tolerance: { type: boolean }
+        source_block_reference: { type: string }
+        observed_at: { type: string, pattern: '^[0-9]+\.[0-9]{9}$' }
+    ResultDeliveredProjection:
+      allOf:
+        - $ref: "#/components/schemas/ResultProjection"
+        - type: object
+          required:
+            [
+              state,
+              verification,
+              result_sha256,
+              source_observation,
+              source_requeried,
+              within_tolerance,
+              hcs_event_id,
+            ]
+          properties:
+            state: { type: string, enum: [delivered] }
+            verification: { type: string, enum: [verified] }
+            source_requeried: { type: boolean, enum: [true] }
+            within_tolerance: { type: boolean, enum: [true] }
+            hcs_event_id: { type: string }
+    ResultPending:
+      type: object
+      required: &id009
+        - result_id
+        - request_id
+        - result_sha256
+        - delivery_state
+        - verification_state
+      properties:
+        result_id: &id005
+          type: string
+        request_id: &id006
+          type: string
+        result_sha256: &id007
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        delivery_state:
+          enum:
+            - pending
+        verification_state:
+          enum:
+            - pending
+            - stale
+        source_observation:
+          $ref: "#/components/schemas/SourceObservation"
+    ResultDelivered:
+      type: object
+      required:
+        - result_id
+        - request_id
+        - result_sha256
+        - delivery_state
+        - verification_state
+        - settlement_tx_id
+        - hcs_event_id
+        - source_observation
+        - source_fresh
+        - source_requeried
+        - within_tolerance
+        - settlement_receipt
+        - evidence
+      properties:
+        result_id: *id005
+        request_id: *id006
+        result_sha256: *id007
+        delivery_state:
+          enum:
+            - delivered
+        verification_state:
+          enum:
+            - verified
+        settlement_tx_id:
+          type: string
+        hcs_event_id:
+          type: string
+        source_observation: *id008
+        source_fresh:
+          enum:
+            - true
+        source_requeried:
+          enum:
+            - true
+        within_tolerance:
+          enum:
+            - true
+        settlement_receipt:
+          $ref: "#/components/schemas/SettlementReceipt"
+        evidence:
+          $ref: "#/components/schemas/EvidenceObserved"
+    ResultFailed:
+      type: object
+      required: *id009
+      properties:
+        result_id: *id005
+        request_id: *id006
+        result_sha256: *id007
+        delivery_state:
+          enum:
+            - delivery_failed
+            - refunded
+        verification_state:
+          enum:
+            - invalid
+            - tampered
+            - stale
+        failure_code:
+          type: string
+    Liveness:
+      type: object
+      required:
+        - component
+        - state
+      properties:
+        component:
+          type: string
+        state:
+          type: string
+          enum:
+            - live
+            - mocked
+            - unavailable
+        observed_at:
+          type: string
+          format: date-time
+          nullable: true
+    QuoteProjection:
+      type: object
+      required:
+        - quote_id
+        - state
+        - amount_minor
+        - asset
+        - network
+        - target
+        - terms
+        - terms_digest
+        - witness_digest
+        - nonce
+        - expires_at
+      properties:
+        quote_id:
+          type: string
+        status:
+          type: string
+        terms_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        witness_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        nonce:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        state:
+          type: string
+          enum:
+            - not_started
+            - issued
+            - accepted
+            - rejected
+            - expired
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        asset:
+          type: string
+        network:
+          type: string
+          enum:
+            - hedera_testnet
+        target:
+          type: string
+        terms:
+          type: object
+          additionalProperties: false
+          required:
+            - network
+            - quote_id
+            - nonce
+            - expiry
+            - asset
+            - amount_minor
+            - target
+            - buyer_id
+            - seller_account
+          properties: *id010
+    PolicyDecisionProjection:
+      type: object
+      required:
+        - policy_decision_id
+        - decision
+        - reason_code
+        - config_hash
+        - network
+        - action_digest
+        - action_type
+        - asset
+        - ceiling_minor
+        - target
+        - action_selector
+        - amount_minor
+        - nonce
+        - expires_at
+      properties:
+        policy_decision_id:
+          type: string
+        decision:
+          type: string
+          enum:
+            - allow
+            - reject
+            - hold
+        reason_code:
+          type: string
+        config_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        hcs_event_id:
+          type: string
+          nullable: true
+        network:
+          type: string
+          enum:
+            - hedera_testnet
+            - sepolia
+        action_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        target:
+          type: string
+        action_selector:
+          type: string
+        action_type:
+          type: string
+        asset:
+          type: string
+        ceiling_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        nonce:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+    SettlementProjection:
+      type: object
+      oneOf:
+        - $ref: "#/components/schemas/SettlementConfirmedProjection"
+        - $ref: "#/components/schemas/SettlementNonConfirmedProjection"
+      required:
+        - state
+        - network
+        - asset
+        - amount_minor
+        - payer
+        - recipient
+        - witness_digest
+      properties:
+        state:
+          type: string
+          enum:
+            - not_started
+            - pending
+            - confirmed
+            - failed
+            - refund_pending
+            - refunded
+            - refund_failed
+        tx_id:
+          type: string
+          nullable: true
+        receipt:
+          allOf:
+            - $ref: "#/components/schemas/SettlementReceipt"
+          nullable: true
+        witness_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        network:
+          type: string
+          enum:
+            - hedera_testnet
+        asset:
+          type: string
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        payer:
+          type: string
+        recipient:
+          type: string
+        refund_error:
+          type: string
+          nullable: true
+    ResultProjection:
+      type: object
+      required:
+        - state
+        - verification
+        - source_observation
+      properties:
+        state:
+          type: string
+          enum:
+            - not_started
+            - pending
+            - delivered
+            - delivery_failed
+            - refunded
+        verification:
+          type: string
+          enum:
+            - pending
+            - verified
+            - invalid
+            - stale
+            - tampered
+        source_fresh:
+          type: boolean
+        result_sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        hcs_event_id:
+          type: string
+          nullable: true
+        source_observation:
+          $ref: "#/components/schemas/SourceObservation"
+        source_requeried:
+          type: boolean
+        within_tolerance:
+          type: boolean
+    DefiProjection:
+      type: object
+      oneOf:
+        - $ref: "#/components/schemas/DefiConfirmedProjection"
+        - $ref: "#/components/schemas/DefiNonConfirmedProjection"
+      required:
+        - state
+        - venue
+        - action_digest
+        - signal
+        - threshold
+        - quote
+        - source_age_seconds
+      properties:
+        state:
+          type: string
+          enum:
+            - not_started
+            - proposed
+            - allowed
+            - rejected
+            - held
+            - submitted
+            - confirmed
+            - failed
+        venue:
+          enum:
+            - saucerswap_v2
+        action_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        execution_tx_id:
+          type: string
+          nullable: true
+        signal:
+          type: object
+          additionalProperties: true
+        threshold:
+          type: object
+          additionalProperties: true
+        quote:
+          type: object
+          additionalProperties: true
+          nullable: true
+        source_age_seconds:
+          type: integer
+          minimum: 0
+    SettlementConfirmedProjection:
+      type: object
+      required: [state, tx_id, receipt]
+      properties:
+        state: { type: string, enum: [confirmed] }
+        tx_id: { type: string }
+        receipt: { $ref: "#/components/schemas/SettlementReceipt" }
+    SettlementNonConfirmedProjection:
+      type: object
+      required: [state]
+      properties:
+        state:
+          {
+            type: string,
+            enum:
+              [
+                not_started,
+                pending,
+                failed,
+                refund_pending,
+                refunded,
+                refund_failed,
+              ],
+          }
+    DefiConfirmedProjection:
+      type: object
+      required:
+        [
+          state,
+          execution_tx_id,
+          receipt,
+          observation,
+          hcs_event_id,
+          decision,
+          executed_amount_in,
+          executed_amount_out,
+        ]
+      properties:
+        state: { type: string, enum: [confirmed] }
+        execution_tx_id: { type: string }
+        receipt: { $ref: "#/components/schemas/DefiExecutionReceipt" }
+        observation: { $ref: "#/components/schemas/DefiObservation" }
+        hcs_event_id: { type: string }
+        decision: { type: string, enum: [allow] }
+        executed_amount_in:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        executed_amount_out:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+    DefiNonConfirmedProjection:
+      type: object
+      oneOf:
+        - $ref: "#/components/schemas/DefiNotStartedProjection"
+        - $ref: "#/components/schemas/DefiInProgressProjection"
+        - $ref: "#/components/schemas/DefiDecisionProjection"
+        - $ref: "#/components/schemas/DefiFailedProjection"
+      required: [state]
+      properties:
+        state:
+          {
+            type: string,
+            enum:
+              [
+                not_started,
+                proposed,
+                allowed,
+                rejected,
+                held,
+                submitted,
+                failed,
+              ],
+          }
+        failure_reason: { type: string, nullable: true }
+        policy_decision_id: { type: string, nullable: true }
+        execution_tx_id: { type: string, nullable: true }
+        hcs_event_id: { type: string, nullable: true }
+    DefiNotStartedProjection:
+      type: object
+      required: [state]
+      properties:
+        state: { type: string, enum: [not_started] }
+    DefiInProgressProjection:
+      type: object
+      required: [state, policy_decision_id]
+      properties:
+        state: { type: string, enum: [proposed, allowed, submitted] }
+        policy_decision_id: { type: string }
+        execution_tx_id: { type: string, nullable: true }
+        hcs_event_id: { type: string, nullable: true }
+    DefiDecisionProjection:
+      type: object
+      required: [state, decision, reason_code, policy_decision_id, hcs_event_id]
+      properties:
+        state: { type: string, enum: [rejected, held] }
+        decision: { type: string, enum: [reject, hold] }
+        reason_code: { type: string, minLength: 1 }
+        policy_decision_id: { type: string }
+        hcs_event_id: { type: string }
+    DefiFailedProjection:
+      type: object
+      required: [state, failure_reason, policy_decision_id, hcs_event_id]
+      properties:
+        state: { type: string, enum: [failed] }
+        failure_reason: { type: string, minLength: 1 }
+        policy_decision_id: { type: string }
+        execution_tx_id: { type: string, nullable: true }
+        hcs_event_id: { type: string }
+    EvidenceReference:
+      type: object
+      required:
+        - event_id
+        - event_hash
+        - topic_id
+        - state
+      properties:
+        event_id:
+          type: string
+        event_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        topic_id:
+          type: string
+        state:
+          type: string
+          enum:
+            - pending
+            - observed
+            - invalid
+            - stale
+            - reset
+        tx_id:
+          type: string
+          nullable: true
+        explorer_url:
+          type: string
+          format: uri
+          nullable: true
+    RunListResponse:
+      type: object
+      required:
+        - runs
+        - next_cursor
+        - source_state
+      properties:
+        runs:
+          type: array
+          items:
+            $ref: "#/components/schemas/RunResponse"
+        next_cursor:
+          type: string
+          nullable: true
+        source_state:
+          type: string
+          enum:
+            - live
+            - stale
+            - unavailable
+    LatestRunResponse:
+      oneOf:
+        - $ref: "#/components/schemas/RunResponse"
+        - $ref: "#/components/schemas/NoRunResponse"
+    NoRunResponse:
+      type: object
+      required:
+        - state
+      properties:
+        state:
+          enum:
+            - empty
+        message:
+          type: string
+    ExportManifest:
+      oneOf:
+        - $ref: "#/components/schemas/ExportQualifiedManifest"
+        - $ref: "#/components/schemas/ExportNonQualifiedManifest"
+      type: object
+      required:
+        - version
+        - run_id
+        - request_digest
+        - quote_digest
+        - result_sha256
+        - settlement_receipt
+        - qualification_status
+        - policy_decisions
+        - hcs_references
+        - liveness
+        - redactions
+        - defi_evidence
+      properties:
+        version:
+          type: integer
+          minimum: 1
+        run_id:
+          type: string
+        request_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        result_sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        settlement_receipt:
+          $ref: "#/components/schemas/SettlementReceipt"
+        policy_decisions:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/PolicyDecisionProjection"
+        hcs_references:
+          type: array
+          items:
+            $ref: "#/components/schemas/EvidenceReference"
+        liveness:
+          type: array
+          items:
+            $ref: "#/components/schemas/Liveness"
+        redactions:
+          type: array
+          items:
+            type: string
+        quote_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        qualification_status:
+          type: string
+          enum:
+            - qualified
+            - pending
+            - rejected
+            - not_started
+            - development_only
+        qualification_reference:
+          allOf:
+            - $ref: "#/components/schemas/QualificationReference"
+          nullable: true
+        defi_evidence:
+          $ref: "#/components/schemas/DefiEvidence"
+    ExportQualifiedManifest:
+      type: object
+      required: [qualification_status, qualification_reference]
+      properties:
+        qualification_status: { type: string, enum: [qualified] }
+        qualification_reference:
+          $ref: "#/components/schemas/QualificationQualified"
+    ExportNonQualifiedManifest:
+      type: object
+      required: [qualification_status]
+      properties:
+        qualification_status:
+          {
+            type: string,
+            enum: [not_started, pending, rejected, development_only],
+          }
+    NotStartedProjection:
+      type: object
+      required:
+        - state
+      properties:
+        state:
+          type: string
+          enum:
+            - not_started
+    EvidencePending:
+      type: object
+      required:
+        - event_id
+        - event_hash
+        - topic_id
+        - state
+        - prev_hash
+        - payload_digest
+      properties:
+        event_id:
+          type: string
+        event_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        topic_id:
+          type: string
+        state:
+          type: string
+          enum:
+            - pending
+            - invalid
+            - stale
+            - reset
+        prev_hash:
+          type: string
+          nullable: true
+          pattern: ^[0-9a-f]{64}$
+        payload_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        event_type:
+          type: string
+          enum:
+            [
+              result_delivered,
+              request,
+              quote,
+              policy,
+              settlement,
+              ledger,
+              defi,
+              startup_config,
+              evidence_state_changed,
+            ]
+        sequence_number:
+          type: integer
+          nullable: true
+        tx_id:
+          type: string
+          nullable: true
+        observed_at:
+          type: string
+          format: date-time
+          nullable: true
+    EvidenceObserved:
+      type: object
+      required:
+        - event_id
+        - event_hash
+        - topic_id
+        - event_type
+        - state
+        - prev_hash
+        - payload_digest
+        - sequence_number
+        - tx_id
+        - observed_at
+      properties:
+        event_id:
+          type: string
+        event_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        topic_id:
+          type: string
+        state:
+          type: string
+          enum:
+            - observed
+        prev_hash:
+          type: string
+          nullable: true
+          pattern: ^[0-9a-f]{64}$
+        payload_digest:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        sequence_number:
+          type: integer
+          minimum: 0
+        tx_id:
+          type: string
+        observed_at:
+          type: string
+          format: date-time
+        event_type:
+          type: string
+          enum:
+            - result_delivered
+            - request
+            - quote
+            - policy
+            - settlement
+            - ledger
+            - defi
+            - startup_config
+            - evidence_state_changed
+    DeliveredSourceObservation:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          fresh,
+          requeried,
+          within_tolerance,
+          source_block_reference,
+          observed_at,
+        ]
+      properties:
+        fresh: { type: boolean, enum: [true] }
+        requeried: { type: boolean, enum: [true] }
+        within_tolerance: { type: boolean, enum: [true] }
+        source_block_reference: { type: string }
+        observed_at: { type: string, pattern: '^[0-9]+\.[0-9]{9}$' }
+    LedgerEvent:
+      oneOf:
+        - $ref: "#/components/schemas/LiveLedgerEvent"
+        - $ref: "#/components/schemas/NonLiveLedgerEvent"
+    DefiExecutionReceipt:
+      type: object
+      additionalProperties: false
+      required:
+        [tx_id, action_digest, amount_in, amount_out, consensus_timestamp]
+      properties:
+        tx_id: { type: string }
+        action_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+        amount_in: { type: string, pattern: "^(0|[1-9][0-9]*)$" }
+        amount_out: { type: string, pattern: "^(0|[1-9][0-9]*)$" }
+        consensus_timestamp: { type: string, pattern: '^[0-9]+\.[0-9]{9}$' }
+    DefiObservation:
+      type: object
+      additionalProperties: false
+      required: [verified, tx_id, consensus_timestamp]
+      properties:
+        verified: { type: boolean, enum: [true] }
+        tx_id: { type: string }
+        consensus_timestamp: { type: string, pattern: '^[0-9]+\.[0-9]{9}$' }
+    SettlementReceipt:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          network,
+          tx_id,
+          payer,
+          recipient,
+          asset,
+          amount_minor,
+          consensus_timestamp,
+        ]
+      properties:
+        network:
+          type: string
+          enum: [hedera_testnet]
+        tx_id: { type: string }
+        payer: { type: string }
+        recipient: { type: string }
+        asset: { type: string }
+        amount_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        consensus_timestamp:
+          type: string
+          pattern: '^[0-9]+\.[0-9]{9}$'
+    QualificationReference:
+      oneOf:
+        - $ref: "#/components/schemas/QualificationNotStarted"
+        - $ref: "#/components/schemas/QualificationPending"
+        - $ref: "#/components/schemas/QualificationRejected"
+        - $ref: "#/components/schemas/QualificationQualified"
+    QualificationNotStarted:
+      type: object
+      required: [status]
+      properties: { status: { type: string, enum: [not_started] } }
+    PolicyRuleProjection:
+      type: object
+      required:
+        - network
+        - action_type
+        - target
+        - selector
+        - asset
+        - ceiling_minor
+        - decimals
+      properties:
+        network:
+          type: string
+          enum:
+            - hedera_testnet
+            - sepolia
+        action_type:
+          type: string
+        target:
+          type: string
+        selector:
+          type: string
+        asset:
+          type: string
+        ceiling_minor:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        decimals:
+          type: integer
+          minimum: 0
+    PolicyProjection:
+      type: object
+      required:
+        - version
+        - config_hash
+        - rules
+        - thresholds
+        - startup_hcs_event_id
+      properties:
+        version:
+          type: integer
+          minimum: 1
+        config_hash:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        rules:
+          type: array
+          items:
+            $ref: "#/components/schemas/PolicyRuleProjection"
+        thresholds:
+          type: object
+          required:
+            - source_freshness_seconds
+            - price_impact_bps
+            - signal_crossing_bps
+            - report_tolerance_bps
+            - queue_bound
+            - budget_alert_fraction
+            - budget_stop_fraction
+          additionalProperties: false
+          properties:
+            source_freshness_seconds:
+              type: integer
+              minimum: 1
+            price_impact_bps:
+              type: integer
+              minimum: 0
+            signal_crossing_bps:
+              type: integer
+              minimum: 0
+            report_tolerance_bps:
+              type: integer
+              minimum: 0
+            queue_bound:
+              type: integer
+              minimum: 1
+            budget_alert_fraction:
+              type: number
+            budget_stop_fraction:
+              type: number
+        startup_hcs_event_id:
+          type: string
+          nullable: true
+    DefiEvidence:
+      oneOf:
+        - $ref: "#/components/schemas/DefiConfirmedEvidence"
+        - $ref: "#/components/schemas/DefiDecisionEvidence"
+        - $ref: "#/components/schemas/DefiNotStartedEvidence"
+        - $ref: "#/components/schemas/DefiProposedEvidence"
+        - $ref: "#/components/schemas/DefiAllowedEvidence"
+        - $ref: "#/components/schemas/DefiSubmittedEvidence"
+        - $ref: "#/components/schemas/DefiFailedEvidence"
+    DefiConfirmedEvidence:
+      type: object
+      additionalProperties: false
+      required: [state, receipt, observation, hcs_evidence]
+      properties:
+        state: { type: string, enum: [confirmed] }
+        receipt: { $ref: "#/components/schemas/DefiExecutionReceipt" }
+        observation: { $ref: "#/components/schemas/DefiObservation" }
+        hcs_evidence: { $ref: "#/components/schemas/EvidenceObserved" }
+    DefiDecisionEvidence:
+      type: object
+      additionalProperties: false
+      required:
+        [
+          state,
+          decision,
+          decision_reason,
+          action_digest,
+          policy_decision_id,
+          hcs_evidence,
+        ]
+      properties:
+        state: { type: string, enum: [rejected, held] }
+        decision: { type: string, enum: [reject, hold] }
+        decision_reason: { type: string }
+        action_digest: { type: string, pattern: "^[0-9a-f]{64}$" }
+        policy_decision_id: { type: string }
+        hcs_evidence: { $ref: "#/components/schemas/EvidenceObserved" }
+    DefiNotStartedEvidence:
+      type: object
+      required: [state]
+      properties: { state: { type: string, enum: [not_started] } }
+    DefiProposedEvidence:
+      type: object
+      required: [state, reason]
+      properties:
+        { state: { type: string, enum: [proposed] }, reason: { type: string } }
+    DefiAllowedEvidence:
+      type: object
+      required: [state, policy_decision_ref]
+      properties:
+        {
+          state: { type: string, enum: [allowed] },
+          policy_decision_ref: { type: string },
+        }
+    DefiSubmittedEvidence:
+      type: object
+      required: [state, policy_decision_ref, tx_id]
+      properties:
+        state: { type: string, enum: [submitted] }
+        policy_decision_ref: { type: string }
+        tx_id: { type: string }
+    DefiFailedEvidence:
+      type: object
+      required: [state, reason]
+      properties:
+        state: { type: string, enum: [failed] }
+        reason: { type: string }
+        tx_id: { type: string, nullable: true }
+        hcs_ref: { type: string, nullable: true }
+    LiveLedgerEvent:
+      type: object
+      required:
+        - event_id
+        - event_type
+        - amount_minor
+        - asset
+        - network
+        - source
+        - payer
+        - recipient
+        - evidence
+        - timestamp
+        - transaction
+        - liveness
+      properties:
+        event_id: &id011
+          type: string
+        event_type: &id012
+          type: string
+          enum:
+            - revenue
+            - input_cost
+            - capital_movement
+            - network_fee
+            - refund
+        amount_minor: &id013
+          type: string
+          pattern: ^(0|[1-9][0-9]*)$
+        asset: &id014
+          type: string
+        network: &id015
+          type: string
+          enum: *id001
+        source: &id016
+          type: string
+        payer: &id017
+          type: string
+        recipient: &id018
+          type: string
+        evidence: &id019
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        timestamp: &id020
+          type: string
+          format: date-time
+        transaction:
+          type: string
+        liveness:
+          enum:
+            - live
+    NonLiveLedgerEvent:
+      type: object
+      required:
+        - event_id
+        - event_type
+        - amount_minor
+        - asset
+        - network
+        - source
+        - payer
+        - recipient
+        - evidence
+        - timestamp
+        - liveness
+      properties:
+        event_id: *id011
+        event_type: *id012
+        amount_minor: *id013
+        asset: *id014
+        network: *id015
+        source: *id016
+        payer: *id017
+        recipient: *id018
+        evidence: *id019
+        timestamp: *id020
+        liveness:
+          enum:
+            - mocked
+            - unverified
+        transaction:
+          type: string
+          nullable: true

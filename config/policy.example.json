@@ -1,0 +1,151 @@
+{
+  "version": 2,
+  "networks": ["hedera_testnet", "sepolia"],
+  "rules": [
+    {
+      "network": "hedera_testnet",
+      "action_type": "service_settlement",
+      "target": "0.0.1414040",
+      "selector": "x402_settlement",
+      "asset": "0.0.15057",
+      "ceiling_minor": "1000000",
+      "decimals": 8
+    },
+    {
+      "network": "hedera_testnet",
+      "action_type": "defi_swap",
+      "target": "0.0.1414040",
+      "selector": "exactInput",
+      "asset": "0.0.15057",
+      "ceiling_minor": "1000000",
+      "decimals": 8
+    },
+    {
+      "network": "sepolia",
+      "action_type": "ens_record_write",
+      "target": "ensv2-registry-from-deploy",
+      "selector": "setRecord",
+      "asset": "none",
+      "ceiling_minor": "0",
+      "decimals": 0
+    }
+  ],
+  "runtime": {
+    "source_freshness_seconds": 60,
+    "sepolia_confirmations": 12,
+    "price_impact_bps": 100,
+    "signal_crossing_bps": 25,
+    "report_tolerance_bps": 1,
+    "body_bytes": 65536,
+    "public_reads_per_minute": 60,
+    "buyer_writes_per_minute": 10,
+    "queue_bound": 64,
+    "refund_cap_minor": "1000000",
+    "purge_private_days": 30,
+    "worker_slots": 16
+  },
+  "jobs": {
+    "J1_identity_sync": {
+      "max_attempts": 2,
+      "timeout_s": 10,
+      "backoff_base_s": 1,
+      "backoff_max_s": 10,
+      "jitter_fraction": 0.2
+    },
+    "J2_quote_coordinator": {
+      "max_attempts": 1,
+      "timeout_s": 30,
+      "backoff_base_s": 1,
+      "backoff_max_s": 1,
+      "jitter_fraction": 0
+    },
+    "J3_policy_preflight": {
+      "max_attempts": 3,
+      "timeout_s": 2,
+      "backoff_base_s": 1,
+      "backoff_max_s": 4,
+      "jitter_fraction": 0.2
+    },
+    "J4_settlement_worker": {
+      "max_attempts": 3,
+      "timeout_s": 15,
+      "backoff_base_s": 2,
+      "backoff_max_s": 30,
+      "jitter_fraction": 0.2
+    },
+    "J5_hcs_publisher": {
+      "max_attempts": 4,
+      "timeout_s": 10,
+      "backoff_base_s": 2,
+      "backoff_max_s": 60,
+      "jitter_fraction": 0.2
+    },
+    "J6_defi_worker": {
+      "max_attempts": 1,
+      "timeout_s": 10,
+      "backoff_base_s": 1,
+      "backoff_max_s": 1,
+      "jitter_fraction": 0
+    },
+    "J7_reconciliation_worker": {
+      "max_attempts": 4,
+      "timeout_s": 10,
+      "backoff_base_s": 2,
+      "backoff_max_s": 60,
+      "jitter_fraction": 0.2
+    },
+    "J8_evidence_exporter": {
+      "max_attempts": 1,
+      "timeout_s": 5,
+      "backoff_base_s": 1,
+      "backoff_max_s": 1,
+      "jitter_fraction": 0
+    },
+    "J9_refund_worker": {
+      "max_attempts": 4,
+      "timeout_s": 15,
+      "backoff_base_s": 2,
+      "backoff_max_s": 60,
+      "jitter_fraction": 0.2
+    }
+  },
+  "budget": {
+    "asset": "USD",
+    "scale": 6,
+    "daily_minor": "110000",
+    "cost_minor_per_run": "32565",
+    "derived_from": "models/capacity.py expected 1x composition including 0.10 conditional refund probability; 32565 micro-USD; reserve cap 110000 micro-USD",
+    "alert_fraction": 0.8,
+    "stop_fraction": 1.0,
+    "expected_daily_minor": "32565"
+  },
+  "model": {
+    "enabled": true,
+    "name": null,
+    "calls_per_run": 2,
+    "tokens_per_call": 2000,
+    "cost_minor_per_run": "1600",
+    "fallback": "recorded_fixture_or_deterministic_hold"
+  },
+  "invocations": {
+    "baseline": {
+      "J1_identity_sync": 1,
+      "J2_quote_coordinator": 1,
+      "J3_policy_preflight": 2,
+      "J4_settlement_worker": 1,
+      "J5_hcs_publisher": 10,
+      "J6_defi_worker": 1,
+      "J7_reconciliation_worker": 12,
+      "J8_evidence_exporter": 1,
+      "J9_refund_worker": 0
+    },
+    "refund_probability": 0.1,
+    "refund_delta": {
+      "hedera_transactions": 1,
+      "hcs_messages": 2,
+      "J5_hcs_publisher": 1,
+      "J7_reconciliation_worker": 1,
+      "ledger_events": 1
+    }
+  }
+}

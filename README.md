@@ -60,7 +60,7 @@ To execute the live gates, create a local untracked `.env` with role-separated t
 
 ## Source of truth
 
-The copied contest artifacts under `1_blueprint/`, `2_system_design/`, and `3_implementation/` are the working implementation references for this repository. `.kiro/contest/pardesk-design` outside this repository is a review copy and is not used for implementation.
+Runtime artifacts live at the repository root: `migrations/` and `schema.sql` (database), `config/` (committed policy), `openapi.yaml` (API contract), `eval/` (deterministic evaluation corpus), `models/` (capacity model), `design-tokens.json` (UI tokens), and `evidence/` (testnet evidence artifacts). Planning internals are kept locally by the operator and are not part of the public repository.
 
 ## Architecture
 
@@ -68,20 +68,20 @@ Browser (read-only static shell) → Fastify API (fixture/live projections, corr
 
 ## Economic model
 
-The committed policy (`2_system_design/config/policy.example.json`) pins per-rule ceilings keyed by network/action/target/selector/asset, a daily budget (`110000` minor USD) derived from `models/capacity.py` output, alert/stop fractions (0.8/1.0), queue bound (64), and per-job retry/backoff. Refunds are bounded by `refund_cap_minor` and reconcile through the shared transaction registry. Faucet/operator transfers are `capital_movement`, never profit.
+The committed policy (`config/policy.example.json`) pins per-rule ceilings keyed by network/action/target/selector/asset, a daily budget (`110000` minor USD) derived from `models/capacity.py` output, alert/stop fractions (0.8/1.0), queue bound (64), and per-job retry/backoff. Refunds are bounded by `refund_cap_minor` and reconcile through the shared transaction registry. Faucet/operator transfers are `capital_movement`, never profit.
 
 ## Live versus mocked matrix
 
-| Component                                | State                                          | Evidence                                                |
-| ---------------------------------------- | ---------------------------------------------- | ------------------------------------------------------- |
-| ENS identity write/read-back (Sepolia)   | LIVE (operator testnet run)                    | `3_implementation/plan/evidence/M2.2.txt`               |
-| HCS evidence envelope mirror observation | LIVE (operator testnet run)                    | `3_implementation/plan/evidence/M2.3.txt`               |
-| SaucerSwap V2 bounded swap               | LIVE — one real reconciled testnet swap        | `3_implementation/plan/evidence/testnet-defi-swap.json` |
-| Price-spike signal cause                 | self-induced (labeled), detection real         | same artifact                                           |
-| Commerce settlement/delivery fixtures    | MOCKED                                         | `3_implementation/plan/evidence/M3.*.txt`               |
-| Independent-buyer live settlement        | NOT RUN (explicit)                             | `3_implementation/plan/evidence/M3.5.txt`               |
-| AI model evaluation                      | MOCKED deterministic corpus, 32 cases          | `3_implementation/plan/evidence/M4.2.txt`               |
-| Public hosting                           | UNRESOLVED — reproducible Compose preview only | `docs/demo-run.md`                                      |
+| Component                                | State                                          | Evidence                          |
+| ---------------------------------------- | ---------------------------------------------- | --------------------------------- |
+| ENS identity write/read-back (Sepolia)   | LIVE (operator testnet run)                    | `evidence/M2.2.txt`               |
+| HCS evidence envelope mirror observation | LIVE (operator testnet run)                    | `evidence/M2.3.txt`               |
+| SaucerSwap V2 bounded swap               | LIVE — one real reconciled testnet swap        | `evidence/testnet-defi-swap.json` |
+| Price-spike signal cause                 | self-induced (labeled), detection real         | same artifact                     |
+| Commerce settlement/delivery fixtures    | MOCKED                                         | `evidence/M3.*.txt`               |
+| Independent-buyer live settlement        | NOT RUN (explicit)                             | `evidence/M3.5.txt`               |
+| AI model evaluation                      | MOCKED deterministic corpus, 32 cases          | `evidence/M4.2.txt`               |
+| Public hosting                           | UNRESOLVED — reproducible Compose preview only | `docs/demo-run.md`                |
 
 ## Partner scope and exclusions
 
@@ -89,7 +89,7 @@ In scope: Hedera (testnet), ENS on Sepolia, SaucerSwap V2. Explicitly out of sco
 
 ## Known limitations
 
-- System design proceeded with open findings (OD-21); remaining implementation debt is tracked in `3_implementation/plan/evidence/design-debt-report.json` — D10 composite demo debt is closed by M5.1, D11 export fixtures are closed by M5.4.
+- System design proceeded with open findings (OD-21); remaining implementation debt is tracked in `evidence/design-debt-report.json` — D10 composite demo debt is closed by M5.1, D11 export fixtures are closed by M5.4.
 - The self-induced signal means the demo proves the detection-and-execution pipeline, not organic alpha.
 - M3.5 independent-buyer settlement is an honest `NOT RUN`.
 - `npm audit` reports dependency vulnerabilities through the pinned SDK chain; see milestone-zero notes before any production-ish reuse.

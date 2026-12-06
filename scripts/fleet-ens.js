@@ -16,7 +16,7 @@ import { encodeIdentityRecord } from "../src/identity/ens.js";
 import { createDatabase } from "../src/db/migrate.js";
 import { digest } from "../src/domain/canonical.js";
 
-const ARTIFACT = "3_implementation/plan/evidence/fleet-ens.json";
+const ARTIFACT = "evidence/fleet-ens.json";
 const out = {
   generated_at: new Date().toISOString(),
   status: "NOT RUN",

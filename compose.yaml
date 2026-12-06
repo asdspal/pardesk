@@ -8,7 +8,7 @@ services:
       PORT: 3000
       HOST: 0.0.0.0
       DATABASE_PATH: /tmp/pardesk.db
-      PARDESK_POLICY_PATH: 2_system_design/config/policy.example.json
+      PARDESK_POLICY_PATH: config/policy.example.json
       HEDERA_MIRROR_BASE_URL: https://testnet.mirrornode.hedera.com
       HEDERA_JSON_RPC_URL: https://testnet.hashio.io/api
       SAUCERSWAP_REST_BASE_URL: https://test-api.saucerswap.finance

@@ -100,13 +100,13 @@ $ docker compose up --build -d && npm run test:preview && docker compose down
 #16 [runtime 6/9] COPY public ./public
 #16 DONE 0.1s
 
-#17 [runtime 7/9] COPY 2_system_design/config ./2_system_design/config
+#17 [runtime 7/9] COPY config ./config
 #17 DONE 0.1s
 
-#18 [runtime 8/9] COPY 2_system_design/migrations ./2_system_design/migrations
+#18 [runtime 8/9] COPY migrations ./migrations
 #18 DONE 0.1s
 
-#19 [runtime 9/9] COPY 2_system_design/schema.sql ./2_system_design/schema.sql
+#19 [runtime 9/9] COPY schema.sql ./schema.sql
 #19 DONE 0.1s
 
 #20 exporting to image
@@ -239,13 +239,13 @@ $ docker compose up --build -d && npm run test:preview
 #16 [runtime 6/9] COPY public ./public
 #16 DONE 0.2s
 
-#17 [runtime 7/9] COPY 2_system_design/config ./2_system_design/config
+#17 [runtime 7/9] COPY config ./config
 #17 DONE 0.1s
 
-#18 [runtime 8/9] COPY 2_system_design/migrations ./2_system_design/migrations
+#18 [runtime 8/9] COPY migrations ./migrations
 #18 DONE 0.1s
 
-#19 [runtime 9/9] COPY 2_system_design/schema.sql ./2_system_design/schema.sql
+#19 [runtime 9/9] COPY schema.sql ./schema.sql
 #19 DONE 0.1s
 
 #20 exporting to image
@@ -364,13 +364,13 @@ $ docker compose up --build -d && npm run test:preview
 #16 [runtime 6/9] COPY public ./public
 #16 DONE 0.2s
 
-#17 [runtime 7/9] COPY 2_system_design/config ./2_system_design/config
+#17 [runtime 7/9] COPY config ./config
 #17 DONE 0.2s
 
-#18 [runtime 8/9] COPY 2_system_design/migrations ./2_system_design/migrations
+#18 [runtime 8/9] COPY migrations ./migrations
 #18 DONE 0.1s
 
-#19 [runtime 9/9] COPY 2_system_design/schema.sql ./2_system_design/schema.sql
+#19 [runtime 9/9] COPY schema.sql ./schema.sql
 #19 DONE 0.1s
 
 #20 exporting to image

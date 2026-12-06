@@ -35,5 +35,5 @@ $ npm run test:integration -- migration_smoke
    Duration  342ms (transform 38%, import 28%, tests 27%, worker 6%)
 
 integration_exit=0
-$ sqlite3 :memory: ".read 2_system_design/migrations/001_schema.sql"
+$ sqlite3 :memory: ".read migrations/001_schema.sql"
 sqlite_manual_exit=0

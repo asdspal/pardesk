@@ -568,9 +568,9 @@ describe("migration-built design debt fixture matrix", () => {
         }
       );
     });
-    mkdirSync("3_implementation/plan/evidence", { recursive: true });
+    mkdirSync("evidence", { recursive: true });
     writeFileSync(
-      "3_implementation/plan/evidence/design-debt-report.json",
+      "evidence/design-debt-report.json",
       `${JSON.stringify(report, null, 2)}\n`,
     );
     expect(report).toHaveLength(16);

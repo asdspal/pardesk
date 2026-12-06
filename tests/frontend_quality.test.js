@@ -29,9 +29,7 @@ describe("frontend quality gates", () => {
 
   it("uses design-token color pairs with sufficient contrast", () => {
     const css = readFileSync("public/styles.css", "utf8");
-    const tokens = JSON.parse(
-      readFileSync("2_system_design/design-tokens.json", "utf8"),
-    );
+    const tokens = JSON.parse(readFileSync("design-tokens.json", "utf8"));
     expect(css).toMatch(/--[a-z-]*color|color:/i);
     expect(tokens).toBeTruthy();
     // every state copy class in the shell has an explicit color or token reference

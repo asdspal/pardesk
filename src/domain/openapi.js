@@ -10,7 +10,7 @@ export function parseYamlUnique(text, source = "yaml") {
   }
 }
 
-export function loadOpenApi(path = "2_system_design/openapi.yaml") {
+export function loadOpenApi(path = "openapi.yaml") {
   return parseYamlUnique(readFileSync(path, "utf8"), path);
 }
 

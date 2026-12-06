@@ -1,6 +1,6 @@
 # ParDesk demo run guide
 
-This is the judge-facing script for the composite demo. Every claim below is backed by committed evidence under `3_implementation/plan/evidence/`.
+This is the judge-facing script for the composite demo. Every claim below is backed by committed evidence under `evidence/`.
 
 ## 1. Start the preview
 

@@ -35,7 +35,7 @@ import { buildEnvelope } from "../src/evidence/hcs.js";
 
 const MIRROR =
   process.env.HEDERA_MIRROR_BASE_URL || "https://testnet.mirrornode.hedera.com";
-const ARTIFACT = "3_implementation/plan/evidence/live-commerce.json";
+const ARTIFACT = "evidence/live-commerce.json";
 const WHBAR = "0.0.15058";
 const SAUCE = "0.0.1183558";
 const PRICE_TINYBAR = "1000000"; // 0.01 HBAR service price

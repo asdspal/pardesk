@@ -35,7 +35,7 @@ $ npm run test:capacity
    Duration  920ms (tests 74%, import 20%, transform 4%, worker 2%)
 
 capacity_exit=0
-$ python 2_system_design/models/capacity.py
+$ python models/capacity.py
 scenario,runs_per_day,peak_http_rps,concurrent_run_cap,worker_demand,worker_saturation,queued_slots,queue_bound,api_quota_headroom,hcs_quota_headroom,hedera_transactions_per_run,hcs_messages_per_run,daily_cost_usd,budget_cap_usd
 1x,1,0.002778,1,0.3255,0.0203,0.0000,64,360.00,423.53,2.10,10.20,0.032565,0.11
 10x,10,0.027778,2,3.2552,0.2034,0.0000,64,36.00,42.35,2.10,10.20,0.325650,1.05

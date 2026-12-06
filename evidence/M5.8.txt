@@ -29,18 +29,18 @@ command: npm run test:secrets
 
 command: git status --short
 --- output ---
- M 3_implementation/plan/evidence/M5.1.txt
- M 3_implementation/plan/evidence/M5.2.txt
- M 3_implementation/plan/evidence/M5.3.txt
- M 3_implementation/plan/evidence/M5.4.txt
- M 3_implementation/plan/evidence/M5.5.txt
+ M evidence/M5.1.txt
+ M evidence/M5.2.txt
+ M evidence/M5.3.txt
+ M evidence/M5.4.txt
+ M evidence/M5.5.txt
  M 3_implementation/plan/progress.md
  M README.md
  M vitest.config.js
  M vitest.integration.config.js
-?? 3_implementation/plan/evidence/M5.6.txt
-?? 3_implementation/plan/evidence/M5.7.txt
-?? 3_implementation/plan/evidence/M5.8.txt
+?? evidence/M5.6.txt
+?? evidence/M5.7.txt
+?? evidence/M5.8.txt
 ?? SECURITY.md
 ?? docs/
 ?? tests/release_docs.test.js

@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 
-const ARTIFACT = "3_implementation/plan/evidence/testnet-defi-swap.json";
+const ARTIFACT = "evidence/testnet-defi-swap.json";
 if (!existsSync(ARTIFACT)) {
   console.log(
     JSON.stringify(

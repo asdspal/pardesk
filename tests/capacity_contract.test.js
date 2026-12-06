@@ -7,13 +7,9 @@ import {
 } from "../src/config/policy.js";
 
 function capacityRows() {
-  const output = execFileSync(
-    "python3",
-    ["2_system_design/models/capacity.py"],
-    {
-      encoding: "utf8",
-    },
-  );
+  const output = execFileSync("python3", ["models/capacity.py"], {
+    encoding: "utf8",
+  });
   const [header, ...lines] = output.trim().split("\n");
   const columns = header.split(",");
   return lines
