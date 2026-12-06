@@ -600,7 +600,10 @@ function checkDefi(db, action) {
         "DEFI_POLICY_ECONOMICS_MISMATCH",
       );
   }
-  if (BigInt(policy.amount_minor) > BigInt(policy.ceiling_minor)) {
+  if (
+    policy.decision === "allow" &&
+    BigInt(policy.amount_minor) > BigInt(policy.ceiling_minor)
+  ) {
     violation(
       "DeFi policy amount exceeds configured ceiling",
       "POLICY_CEILING_EXCEEDED",
