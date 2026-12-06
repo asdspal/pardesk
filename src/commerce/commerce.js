@@ -683,6 +683,9 @@ export function buildEvidenceExport(db, runId, options = {}) {
   const manifest = {
     version: 1,
     run_id: runId,
+    generated_at: iso(),
+    terms_digest: quote.terms_digest,
+    receipt: JSON.parse(settlement.receipt_json),
     request_digest: request.request_digest,
     quote_digest: quote.terms_digest,
     result_sha256: result.result_sha256,
@@ -708,7 +711,9 @@ export function buildEvidenceExport(db, runId, options = {}) {
     redactions: ["private_request_json", "private_result_json", "private_keys"],
     defi_evidence: {
       state: defiRow.status,
+      terminal: ["held", "rejected"].includes(defiRow.status),
       decision: defiRow.decision,
+      reason_code: defiRow.decision === "hold" ? "defi_not_in_commerce_scope" : null,
       decision_reason: "defi_not_in_commerce_scope",
       action_digest: defiRow.action_digest,
       policy_decision_id: defiRow.policy_decision_id,

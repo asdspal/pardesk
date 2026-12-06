@@ -24,13 +24,16 @@
     "probe:ens": "node scripts/probe-ens.js",
     "test:secrets": "node scripts/check-secrets.js",
     "test:chain": "vitest run tests/hcs_chain.test.js",
-    "test:e2e": "vitest run --config vitest.integration.config.js tests/identity_dashboard.test.js",
+    "test:e2e": "vitest run --config vitest.integration.config.js tests/demo_flow.test.js tests/identity_dashboard.test.js",
     "test:a11y": "vitest run tests/identity_a11y.test.js",
     "probe:hcs": "node scripts/probe-hcs.js",
     "test:export": "vitest run tests/service_export.test.js",
     "test:testnet": "node scripts/probe-service-settlement.js && node scripts/probe-testnet-defi.js",
     "probe:saucerswap": "node scripts/probe-saucerswap.js",
-    "defi:execute": "node scripts/testnet-defi-swap.js"
+    "defi:execute": "node scripts/testnet-defi-swap.js",
+    "test:responsive": "vitest run tests/frontend_quality.test.js",
+    "test:build-size": "vitest run tests/frontend_quality.test.js -t \"payload gate\"",
+    "test:restore": "vitest run tests/release_restore.test.js"
   },
   "dependencies": {
     "@hiero-ledger/sdk": "2.91.0",
