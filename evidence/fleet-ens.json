@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-06T16:06:39.944Z",
+  "status": "SUCCESS",
+  "live": false,
+  "agents": [
+    {
+      "role": "research",
+      "name": "research.pardesk-test-123.eth",
+      "tx_hash": "0x9d8285b31c4b509b62c5faa767dc5e7f789d36c9190b07220012fee59226d227",
+      "block_hash": "0xfd6453befe891dfdad2c60b60dc126fe76b17735473927ab196197f9a4451a8d",
+      "confirmed": true,
+      "republished": false,
+      "readback_mismatches": [],
+      "explorer": "https://sepolia.etherscan.io/tx/0x9d8285b31c4b509b62c5faa767dc5e7f789d36c9190b07220012fee59226d227"
+    },
+    {
+      "role": "treasury",
+      "name": "treasury.pardesk-test-123.eth",
+      "tx_hash": "0xf2807c36770a9bc170515750b5466c334377f142e6702d7e621980b1daed9f3d",
+      "block_hash": "0xf9ca10e167f08156eb39720c08e1d703c7f35301e55cf2a23a1453db32671178",
+      "confirmed": true,
+      "republished": false,
+      "readback_mismatches": [],
+      "explorer": "https://sepolia.etherscan.io/tx/0xf2807c36770a9bc170515750b5466c334377f142e6702d7e621980b1daed9f3d"
+    },
+    {
+      "role": "risk",
+      "name": "risk.pardesk-test-123.eth",
+      "tx_hash": "0x4a22543a748d2f717032034eb00991a2afa4c008bea22ee4b79c11b38e7101e2",
+      "block_hash": "0x1995a4204e3a16e5e5d90e61fcb40e0ea5fce03726cf37e00651804881de0851",
+      "confirmed": true,
+      "republished": false,
+      "readback_mismatches": [],
+      "explorer": "https://sepolia.etherscan.io/tx/0x4a22543a748d2f717032034eb00991a2afa4c008bea22ee4b79c11b38e7101e2"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,39 @@
+# M0.2 evidence
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+lint_exit=0
+$ npm test -- --run tests/migration_smoke.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/migration_smoke.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:56:00
+   Duration  745ms (import 41%, transform 27%, tests 24%, worker 9%)
+
+unit_exit=0
+$ npm run test:integration -- migration_smoke
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js migration_smoke
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:56:02
+   Duration  342ms (transform 38%, import 28%, tests 27%, worker 6%)
+
+integration_exit=0
+$ sqlite3 :memory: ".read 2_system_design/migrations/001_schema.sql"
+sqlite_manual_exit=0

@@ -1,0 +1,119 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/hcs_chain.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/hcs_chain.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:20:51
+   Duration  1.31s (tests 94%, import 4%, transform 2%, worker 1%)
+
+exit=0
+
+$ npm run test:chain
+
+> pardesk@0.1.0 test:chain
+> vitest run tests/hcs_chain.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:20:54
+   Duration  1.33s (tests 94%, import 3%, transform 2%, worker 1%)
+
+exit=0
+
+$ npm run test:integration -- hcs-readback
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js hcs-readback
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:20:56
+   Duration  1.06s (import 61%, tests 28%, transform 10%, worker 1%)
+
+exit=0
+
+$ npm run probe:hcs
+
+> pardesk@0.1.0 probe:hcs
+> node scripts/probe-hcs.js
+
+{
+  "status": "NOT RUN",
+  "reason": "HCS publisher credentials or topic absent; submission is not consensus",
+  "live": false,
+  "transaction_submitted": false,
+  "consensus_observed": false,
+  "secret_values_logged": false,
+  "errors": [],
+  "warnings": [
+    "QUOTE_SIGNER_ACCOUNT_ID_MISSING",
+    "QUOTE_SIGNER_PRIVATE_KEY_MISSING",
+    "POLICY_SIGNER_ACCOUNT_ID_MISSING",
+    "POLICY_SIGNER_PRIVATE_KEY_MISSING",
+    "HEDERA_PAYER_ACCOUNT_ID_MISSING",
+    "HEDERA_PAYER_PRIVATE_KEY_MISSING",
+    "HCS_PUBLISHER_ACCOUNT_ID_MISSING",
+    "HCS_PUBLISHER_PRIVATE_KEY_MISSING",
+    "SEPOLIA_BROADCASTER_ACCOUNT_ID_MISSING",
+    "SEPOLIA_BROADCASTER_PRIVATE_KEY_MISSING",
+    "SEPOLIA_RPC_URL_MISSING",
+    "ENS_ROOT_NAME_MISSING",
+    "HEDERA_HCS_TOPIC_ID_MISSING"
+  ]
+}
+exit=0
+
+---
+
+Live operator-credential confirmation run on 2026-12-06. The local `.env` remained git-ignored; private keys are redacted or absent from this output. The initial NOT RUN evidence above is preserved for contrast.
+
+$ npm run probe:hcs
+
+
+> pardesk@0.1.0 probe:hcs
+> node scripts/probe-hcs.js
+
+{
+  "status": "READY",
+  "reason": null,
+  "live": true,
+  "transaction_submitted": true,
+  "consensus_observed": true,
+  "secret_values_logged": false,
+  "errors": [],
+  "warnings": [],
+  "publication": {
+    "tx_id": "0.0.11762321@1796560697.818708052",
+    "status": "SUCCESS",
+    "submission_accepted": true,
+    "consensus_observed": false,
+    "live": true
+  },
+  "observation": {
+    "state": "observed",
+    "consensus_timestamp": "1796560705.678976104",
+    "mirror_sequence_number": 1
+  }
+}
+exit=0

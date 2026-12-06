@@ -1,0 +1,70 @@
+command: npm run lint
+date: 2026-12-06T13:41:36Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/release_docs.test.js
+date: 2026-12-06T13:41:39Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/release_docs.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:11:41
+   Duration  569ms (transform 50%, import 22%, worker 14%, tests 13%)
+
+--- exit: 0 ---
+
+command: npm run test:contract
+date: 2026-12-06T13:41:41Z
+--- output ---
+
+> pardesk@0.1.0 test:contract
+> vitest run tests/openapi_contract.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  19:11:43
+   Duration  2.06s (import 60%, tests 26%, transform 13%, worker 1%)
+
+--- exit: 0 ---
+
+command: git grep -n -E "private key|API_KEY|mainnet" -- ":!package-lock.json" | head -20 || true
+date: 2026-12-06T13:41:45Z
+--- output ---
+.env.example:1:# ParDesk is testnet-only. Never place secrets or private keys in the browser.
+1_blueprint/README.md:25:- **A-003:** Sepolia and Hedera testnet accounts and faucet access are available without mainnet funds; `spikes/testnet_access_probe.md` is NOT RUN and its faucet-funded probes must pass before live claims. Impact if false is a blocked live demo.
+1_blueprint/blueprint.md:49:| A-003: Sepolia and Hedera accounts and faucet access are available | Run `spikes/testnet_access_probe.md` in two one-hour probes; pass requires Sepolia faucet-funded ENS read/write and Hedera faucet-funded payment plus HCS message, with public references | NOT RUN. Block the affected live claims and use no mainnet substitute; retain only development fallbacks and clearly labeled evidence. |
+1_blueprint/blueprint.md:59:| Adversarial review | Argue the strongest case against multi-track integration and against UI-only guardrails | Uniswap, Tachi, mandatory Frida, and mainnet funds are cut from MVP |
+1_blueprint/blueprint.md:74:- A mainnet treasury, custodian, broker, or investment adviser.
+1_blueprint/blueprint.md:118:| Experimental | Uniswap hook; Tachi Signet flow; mainnet deployment; custody; autonomous reinvestment | None; explicitly out of scope |
+1_blueprint/blueprint.md:251:| Allowed service settlement | Hedera `CryptoTransfer`, 1; counterparty pays the transfer fee | $0.0001 network fee, excluded from agent expense | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:253:| Allowed service policy decision | HCS `ConsensusSubmitMessage`, 1 envelope with one `allow` decision | $0.0008 | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:254:| Allowed DeFi policy decision | HCS `ConsensusSubmitMessage`, 1 envelope with one `allow` decision | $0.0008 | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:255:| Rejected-or-held policy decision | HCS `ConsensusSubmitMessage`, 1 envelope with one terminal `reject` or `hold` decision | $0.0008 | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:256:| Revenue evidence envelope | HCS `ConsensusSubmitMessage`, 1 | $0.0008 | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:257:| Network-fee cost evidence envelope | HCS `ConsensusSubmitMessage`, 1; records the fee paid to the Hedera network for the DeFi transaction and HCS publication | $0.0008 | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:258:| DeFi execution evidence envelope | HCS `ConsensusSubmitMessage`, 1 | $0.0008 | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:259:| Delivered-result evidence envelope | HCS `ConsensusSubmitMessage`, 1; binds request ID, accepted quote digest, settlement receipt, result SHA-256, delivery state, and verification reference | $0.0008 | VERIFIED: https://docs.hedera.com/hedera/networks/mainnet/fees, retrieved 2026-12-05 |
+1_blueprint/blueprint.md:434:| Public demo | read-only reviewer experience | no private keys in browser; server-side capped workers |
+1_blueprint/decisions.md:7:- **Decision:** Use Ethereum Sepolia for ENSv2 identity and Hedera testnet for x402 settlement evidence, SaucerSwap V2 execution, and HCS audit records. No mainnet path is in MVP. **ASSUMPTION:** these networks remain available during the build window; impact if wrong is a partner or network substitution.
+1_blueprint/handoff.json:107:      "statement": "Throwaway Ethereum Sepolia and Hedera testnet accounts plus faucet access can be obtained without mainnet funds; the dual-testnet probes in spikes/testnet_access_probe.md are NOT RUN.",
+1_blueprint/handoff.json:109:      "impact_if_wrong": "The affected live claim is blocked; no mainnet substitute is permitted, and only clearly labeled development fallbacks remain."
+1_blueprint/handoff.meta.json:19:      "statement": "Throwaway Ethereum Sepolia and Hedera testnet accounts plus faucet access can be obtained without mainnet funds; the dual-testnet probes in spikes/testnet_access_probe.md are NOT RUN.",
+1_blueprint/handoff.meta.json:21:      "impact_if_wrong": "The affected live claim is blocked; no mainnet substitute is permitted, and only clearly labeled development fallbacks remain."
+--- exit: 0 ---
+

@@ -1,0 +1,75 @@
+# M0.1 red evidence
+$ node -e "process.exit(process.versions.node.startsWith(\"24.\")?0:1)" && npm ci
+## node26 runtime gate (expected fail)
+exit=1 node=v26.3.0
+## package manifest absent before implementation (expected fail)
+exit=1 package.json absent
+
+# M0.1 green evidence
+$ node -e "process.exit(process.versions.node.startsWith(\"24.\")?0:1)" && npm ci
+npm warn deprecated crypto-js@4.2.0: Active development of CryptoJS has been discontinued. This library is no longer maintained.
+
+added 266 packages, and audited 267 packages in 22s
+
+73 packages are looking for funding
+  run `npm fund` for details
+
+3 vulnerabilities (2 moderate, 1 high)
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+acceptance_exit=0 node=v24.23.0 npm=11.16.0
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+lint_exit=0
+$ npm test -- --run
+
+> pardesk@0.1.0 test
+> vitest run --run
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  14:51:16
+   Duration  609ms (tests 52%, import 25%, transform 19%, worker 4%)
+
+test_exit=0
+$ npm run test:integration
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js tests/integration_harness.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:51:17
+   Duration  391ms (transform 48%, import 29%, tests 13%, worker 9%)
+
+integration_harness_exit=0
+$ git status --short
+ M 3_implementation/plan/evidence/M0.1.txt
+?? .env.example
+?? .nvmrc
+?? .prettierignore
+?? Dockerfile
+?? compose.yaml
+?? eslint.config.js
+?? package-lock.json
+?? package.json
+?? public/
+?? scripts/
+?? src/
+?? tests/
+?? vitest.config.js
+?? vitest.integration.config.js

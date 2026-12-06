@@ -1,0 +1,109 @@
+command: npm run lint
+date: 2026-12-06T13:31:21Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/testnet_defi.test.js
+date: 2026-12-06T13:31:23Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/testnet_defi.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:01:24
+   Duration  342ms (transform 44%, import 31%, tests 16%, worker 8%)
+
+--- exit: 0 ---
+
+command: npm run test:testnet
+date: 2026-12-06T13:31:24Z
+--- output ---
+
+> pardesk@0.1.0 test:testnet
+> node scripts/probe-service-settlement.js && node scripts/probe-testnet-defi.js
+
+{
+  "status": "NOT RUN",
+  "reason": "independent buyer prerequisite absent: INDEPENDENT_BUYER_ACCOUNT_ID,INDEPENDENT_BUYER_PRIVATE_KEY,INDEPENDENT_BUYER_QUALIFICATION_ATTESTATION",
+  "live": false,
+  "transaction_submitted": false,
+  "consensus_observed": false,
+  "missing": [
+    "INDEPENDENT_BUYER_ACCOUNT_ID",
+    "INDEPENDENT_BUYER_PRIVATE_KEY",
+    "INDEPENDENT_BUYER_QUALIFICATION_ATTESTATION"
+  ],
+  "secret_values_logged": false
+}
+{
+  "status": "SUCCESS",
+  "live": true,
+  "consensus_observed": true,
+  "explorer": {
+    "bounded_swap": "https://hashscan.io/testnet/transaction/0.0.4623512@1796563705.913083196",
+    "hcs_topic": "https://hashscan.io/testnet/topic/0.0.11762322"
+  },
+  "generated_at": "2026-12-06T13:30:39.648Z"
+}
+--- exit: 0 ---
+
+command: npm run probe:saucerswap
+date: 2026-12-06T13:31:25Z
+--- output ---
+
+> pardesk@0.1.0 probe:saucerswap
+> node scripts/probe-saucerswap.js
+
+{
+  "generated_at": "2026-12-06T13:31:26.194Z",
+  "read_only": true,
+  "live": false,
+  "transaction_submitted": false,
+  "endpoints": {
+    "rest": "https://test-api.saucerswap.finance",
+    "json_rpc": "https://testnet.hashio.io/api",
+    "quoter_id": "0.0.1390002"
+  },
+  "pair": {
+    "token_in": "0.0.15058",
+    "token_out": "0.0.1183558",
+    "fee": 3000
+  },
+  "pool": {
+    "contract_id": "0.0.2661057",
+    "fee": 3000,
+    "liquidity": "2227093714243",
+    "amount_a": "2949557515392",
+    "amount_b": "1120699331368",
+    "tick_current": -6473
+  },
+  "quote": {
+    "amount_in": "1000000",
+    "amount_out": "521932",
+    "sqrt_price_x96_after": [
+      "57324344120632637846354357705"
+    ],
+    "initialized_ticks_crossed": [
+      1
+    ],
+    "gas_estimate": "77924"
+  },
+  "signal_check": {
+    "state": "crossed",
+    "movement_bps": -99,
+    "note": "reference is synthetic 1% for adapter wiring verification only"
+  },
+  "status": "READY"
+}
+--- exit: 0 ---
+

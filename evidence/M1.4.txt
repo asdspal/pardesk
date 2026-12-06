@@ -1,0 +1,55 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/ledger_refund.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/ledger_refund.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  15:47:04
+   Duration  441ms (tests 68%, import 18%, transform 11%, worker 3%)
+
+exit=0
+
+$ npm run test:integration -- ledger_refund
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js ledger_refund
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  15:47:06
+   Duration  462ms (tests 69%, import 18%, transform 10%, worker 3%)
+
+exit=0
+
+$ npm run test:security
+
+> pardesk@0.1.0 test:security
+> vitest run tests/schema_contract.test.js tests/ledger_refund.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  15:47:07
+   Duration  472ms (tests 69%, import 22%, transform 7%, worker 3%)
+
+exit=0
+

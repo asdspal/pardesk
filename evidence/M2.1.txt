@@ -1,0 +1,212 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/testnet_access.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/testnet_access.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  16:20:41
+   Duration  311ms (import 43%, tests 27%, transform 17%, worker 13%, environment 1%)
+
+exit=0
+
+$ npm run probe:testnets
+
+> pardesk@0.1.0 probe:testnets
+> node scripts/probe-testnets.js
+
+{
+  "status": "NOT RUN",
+  "reason": "operator role credentials absent or incomplete",
+  "errors": [],
+  "warnings": [
+    "QUOTE_SIGNER_ACCOUNT_ID_MISSING",
+    "QUOTE_SIGNER_PRIVATE_KEY_MISSING",
+    "POLICY_SIGNER_ACCOUNT_ID_MISSING",
+    "POLICY_SIGNER_PRIVATE_KEY_MISSING",
+    "HEDERA_PAYER_ACCOUNT_ID_MISSING",
+    "HEDERA_PAYER_PRIVATE_KEY_MISSING",
+    "HCS_PUBLISHER_ACCOUNT_ID_MISSING",
+    "HCS_PUBLISHER_PRIVATE_KEY_MISSING",
+    "SEPOLIA_BROADCASTER_ACCOUNT_ID_MISSING",
+    "SEPOLIA_BROADCASTER_PRIVATE_KEY_MISSING",
+    "SEPOLIA_RPC_URL_MISSING",
+    "ENS_ROOT_NAME_MISSING",
+    "HEDERA_HCS_TOPIC_ID_MISSING"
+  ],
+  "roles": {
+    "quoteSigner": {
+      "account_id": null,
+      "configured": false,
+      "account_key": "QUOTE_SIGNER_ACCOUNT_ID",
+      "private_key": "<missing>",
+      "valid_format": false
+    },
+    "policySigner": {
+      "account_id": null,
+      "configured": false,
+      "account_key": "POLICY_SIGNER_ACCOUNT_ID",
+      "private_key": "<missing>",
+      "valid_format": false
+    },
+    "payer": {
+      "account_id": null,
+      "configured": false,
+      "account_key": "HEDERA_PAYER_ACCOUNT_ID",
+      "private_key": "<missing>",
+      "valid_format": false
+    },
+    "hcsPublisher": {
+      "account_id": null,
+      "configured": false,
+      "account_key": "HCS_PUBLISHER_ACCOUNT_ID",
+      "private_key": "<missing>",
+      "valid_format": false
+    },
+    "sepoliaBroadcaster": {
+      "account_id": null,
+      "configured": false,
+      "account_key": "SEPOLIA_BROADCASTER_ACCOUNT_ID",
+      "private_key": "<missing>",
+      "valid_format": false
+    }
+  },
+  "network": {
+    "hedera": "testnet",
+    "sepolia_chain_id": 11155111
+  },
+  "secret_values_logged": false,
+  "probes": {
+    "hedera_network": {
+      "reachable": false,
+      "skipped": "mirror URL absent"
+    },
+    "sepolia": {
+      "reachable": false,
+      "skipped": "RPC URL absent"
+    }
+  }
+}
+exit=0
+
+$ npm run test:secrets
+
+> pardesk@0.1.0 test:secrets
+> node scripts/check-secrets.js
+
+{
+  "secret_scan": "PASS",
+  "findings": []
+}
+exit=0
+
+---
+
+Live operator-credential confirmation run on 2026-12-06. The local `.env` remained git-ignored; private keys are redacted or absent from this output. The initial NOT RUN evidence above is preserved for contrast.
+
+$ npm run probe:testnets
+
+
+> pardesk@0.1.0 probe:testnets
+> node scripts/probe-testnets.js
+
+{
+  "status": "READY",
+  "reason": null,
+  "errors": [],
+  "warnings": [],
+  "roles": {
+    "quoteSigner": {
+      "account_id": "0.0.11762319",
+      "configured": true,
+      "account_key": "QUOTE_SIGNER_ACCOUNT_ID",
+      "private_key": "<configured:redacted>",
+      "valid_format": true
+    },
+    "policySigner": {
+      "account_id": "0.0.11762320",
+      "configured": true,
+      "account_key": "POLICY_SIGNER_ACCOUNT_ID",
+      "private_key": "<configured:redacted>",
+      "valid_format": true
+    },
+    "payer": {
+      "account_id": "0.0.4623512",
+      "configured": true,
+      "account_key": "HEDERA_PAYER_ACCOUNT_ID",
+      "private_key": "<configured:redacted>",
+      "valid_format": true
+    },
+    "hcsPublisher": {
+      "account_id": "0.0.11762321",
+      "configured": true,
+      "account_key": "HCS_PUBLISHER_ACCOUNT_ID",
+      "private_key": "<configured:redacted>",
+      "valid_format": true
+    },
+    "sepoliaBroadcaster": {
+      "account_id": "0x5Eb586572D23936E226371a58C0a20736D3B0Efc",
+      "configured": true,
+      "account_key": "SEPOLIA_BROADCASTER_ACCOUNT_ID",
+      "private_key": "<configured:redacted>",
+      "valid_format": true
+    }
+  },
+  "network": {
+    "hedera": "testnet",
+    "sepolia_chain_id": 11155111
+  },
+  "secret_values_logged": false,
+  "probes": {
+    "hedera_network": {
+      "reachable": true,
+      "status": 200
+    },
+    "hedera_accounts": {
+      "quoteSigner": {
+        "reachable": true,
+        "status": 200
+      },
+      "policySigner": {
+        "reachable": true,
+        "status": 200
+      },
+      "payer": {
+        "reachable": true,
+        "status": 200
+      },
+      "hcsPublisher": {
+        "reachable": true,
+        "status": 200
+      }
+    },
+    "sepolia": {
+      "reachable": true,
+      "chain_id": 11155111
+    }
+  }
+}
+exit=0
+
+$ npm run test:secrets
+
+
+> pardesk@0.1.0 test:secrets
+> node scripts/check-secrets.js
+
+{
+  "secret_scan": "PASS",
+  "findings": []
+}
+exit=0

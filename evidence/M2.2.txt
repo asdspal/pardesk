@@ -1,0 +1,124 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/ens_identity.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/ens_identity.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:27:08
+   Duration  1.94s (tests 95%, import 3%, transform 1%, worker 1%)
+
+exit=0
+
+$ npm run probe:ens
+
+> pardesk@0.1.0 probe:ens
+> node scripts/probe-ens.js
+
+{
+  "status": "NOT RUN",
+  "reason": "Sepolia broadcaster credentials absent; no ENS write or live read-back claimed",
+  "live": false,
+  "transaction_submitted": false,
+  "secret_values_logged": false,
+  "errors": [],
+  "warnings": [
+    "QUOTE_SIGNER_ACCOUNT_ID_MISSING",
+    "QUOTE_SIGNER_PRIVATE_KEY_MISSING",
+    "POLICY_SIGNER_ACCOUNT_ID_MISSING",
+    "POLICY_SIGNER_PRIVATE_KEY_MISSING",
+    "HEDERA_PAYER_ACCOUNT_ID_MISSING",
+    "HEDERA_PAYER_PRIVATE_KEY_MISSING",
+    "HCS_PUBLISHER_ACCOUNT_ID_MISSING",
+    "HCS_PUBLISHER_PRIVATE_KEY_MISSING",
+    "SEPOLIA_BROADCASTER_ACCOUNT_ID_MISSING",
+    "SEPOLIA_BROADCASTER_PRIVATE_KEY_MISSING",
+    "SEPOLIA_RPC_URL_MISSING",
+    "ENS_ROOT_NAME_MISSING",
+    "HEDERA_HCS_TOPIC_ID_MISSING"
+  ]
+}
+exit=0
+
+$ npm run test:integration -- ens-readback
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js ens-readback
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:27:13
+   Duration  655ms (import 60%, tests 29%, transform 10%, worker 2%)
+
+exit=0
+
+---
+
+Live operator-credential confirmation run on 2026-12-06. The local `.env` remained git-ignored; private keys are redacted or absent from this output. The initial NOT RUN evidence above is preserved for contrast.
+
+$ npm run probe:ens
+
+
+> pardesk@0.1.0 probe:ens
+> node scripts/probe-ens.js
+
+{
+  "status": "READY",
+  "reason": null,
+  "live": true,
+  "transaction_submitted": true,
+  "secret_values_logged": false,
+  "errors": [],
+  "warnings": [],
+  "identities": [
+    {
+      "kind": "root",
+      "name": "pardesk-test-123.eth",
+      "resolver": "0x1351Df68e670796Ca8373d8c1B13c76c118Ed7a0",
+      "publication": {
+        "tx_ref": "0xfc89f92e89c5a6e2fcfe031f631c42937906874244c871c45401a42007a56e07",
+        "block_number": 12282313,
+        "block_hash": "0xad42f89b7cf961571bf28728ce54934eb0a2b541f43de60dadf34e95df1f7509",
+        "confirmations": 12,
+        "confirmed": true
+      },
+      "readback": {
+        "agent-context": "ParDesk testnet root identity. Agent-specific discovery records are published on research subnames."
+      },
+      "mismatched_keys": []
+    },
+    {
+      "kind": "agent",
+      "name": "research.pardesk-test-123.eth",
+      "resolver": "0x1351Df68e670796Ca8373d8c1B13c76c118Ed7a0",
+      "publication": {
+        "tx_ref": "0xb28bdd4e2f67d17528e4a0e0670b2ba1b0ba470b1d332b0b2b0de00d104f9621",
+        "block_number": 12282325,
+        "block_hash": "0xe5d415b39316692a5b4ff4577f69deb00d28cf7c3e272d5c07477ff686b1cbd4",
+        "confirmations": 12,
+        "confirmed": true
+      },
+      "readback": {
+        "agent-context": "ParDesk testnet research agent: bounded quote, settlement evidence, and SaucerSwap risk report.",
+        "agent-endpoint[a2a]": "http://127.0.0.1:3000/"
+      },
+      "mismatched_keys": []
+    }
+  ]
+}
+exit=0

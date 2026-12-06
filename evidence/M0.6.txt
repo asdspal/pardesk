@@ -1,0 +1,118 @@
+# M0.6 evidence
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+lint_exit=0
+$ npm test -- --run tests/saucerswap_probe.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/saucerswap_probe.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:58:39
+   Duration  441ms (import 47%, transform 19%, tests 17%, worker 16%, environment 1%)
+
+unit_exit=0
+$ npm run probe:venue -- --read-only
+
+> pardesk@0.1.0 probe:venue
+> node scripts/probe-venue.js --read-only
+
+{
+  "generated_at": "2026-12-06T09:28:42.449Z",
+  "read_only": true,
+  "live": false,
+  "transaction_submitted": false,
+  "networks": {
+    "hedera": "testnet",
+    "saucerswap": "testnet"
+  },
+  "endpoints": {
+    "mirror": "https://testnet.mirrornode.hedera.com",
+    "saucerswap_rest": "https://test-api.saucerswap.finance",
+    "json_rpc": "https://testnet.hashio.io/api",
+    "quoter_id": "0.0.1390002"
+  },
+  "checks": {
+    "hedera_mirror": {
+      "status": "ok",
+      "status_code": 200,
+      "live": false
+    },
+    "saucerswap_pools": {
+      "status": "ok",
+      "count": 41,
+      "selected_pool_id": 1,
+      "selected_contract_id": "0.0.2661057",
+      "token_a": "0.0.15058",
+      "token_b": "0.0.1183558",
+      "live": false
+    },
+    "quoter_v2": {
+      "status": "ok",
+      "amount_in": "100000000",
+      "amount_out": "50924502",
+      "gas_estimate": "77934",
+      "path": "0x0000000000000000000000000000000000003ad2000bb80000000000000000000000000000000000120f46",
+      "live": false
+    }
+  },
+  "overall": "available_read_only",
+  "live_defi_claim_blocked": false
+}
+probe_exit=0
+$ npm run probe:venue -- --read-only (manual reachability/no-transaction check)
+
+> pardesk@0.1.0 probe:venue
+> node scripts/probe-venue.js --read-only
+
+{
+  "generated_at": "2026-12-06T09:28:46.047Z",
+  "read_only": true,
+  "live": false,
+  "transaction_submitted": false,
+  "networks": {
+    "hedera": "testnet",
+    "saucerswap": "testnet"
+  },
+  "endpoints": {
+    "mirror": "https://testnet.mirrornode.hedera.com",
+    "saucerswap_rest": "https://test-api.saucerswap.finance",
+    "json_rpc": "https://testnet.hashio.io/api",
+    "quoter_id": "0.0.1390002"
+  },
+  "checks": {
+    "hedera_mirror": {
+      "status": "ok",
+      "status_code": 200,
+      "live": false
+    },
+    "saucerswap_pools": {
+      "status": "ok",
+      "count": 41,
+      "selected_pool_id": 1,
+      "selected_contract_id": "0.0.2661057",
+      "token_a": "0.0.15058",
+      "token_b": "0.0.1183558",
+      "live": false
+    },
+    "quoter_v2": {
+      "status": "ok",
+      "amount_in": "100000000",
+      "amount_out": "50924502",
+      "gas_estimate": "77934",
+      "path": "0x0000000000000000000000000000000000003ad2000bb80000000000000000000000000000000000120f46",
+      "live": false
+    }
+  },
+  "overall": "available_read_only",
+  "live_defi_claim_blocked": false
+}
+manual_probe_exit=0

@@ -1,0 +1,23 @@
+command: npx vitest run tests/quote_signature.test.js
+date: 2026-12-06T13:14:33Z
+--- output ---
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:44:34
+   Duration  763ms (tests 53%, import 26%, transform 17%, worker 3%)
+
+--- exit: 0 ---
+
+command: npm run lint
+date: 2026-12-06T13:14:35Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+

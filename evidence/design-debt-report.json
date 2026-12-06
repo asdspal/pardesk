@@ -1,0 +1,114 @@
+[
+  {
+    "debt": "D1",
+    "fixture": "refund-failed-requires-error",
+    "expected_reason": "REFUND_ERROR_MISSING",
+    "observed_result": "REFUND_ERROR_MISSING",
+    "status": "PASS"
+  },
+  {
+    "debt": "D2",
+    "fixture": "capacity_contract",
+    "expected_reason": "model-output equality",
+    "observed_result": "existing capacity contract passes",
+    "status": "PASS"
+  },
+  {
+    "debt": "D3",
+    "fixture": "delivered strict observation flags",
+    "expected_reason": "RESULT_VERIFICATION_INCOMPLETE",
+    "observed_result": "verify_run enforces delivered flags",
+    "status": "PASS"
+  },
+  {
+    "debt": "D4",
+    "fixture": "wrong-recipient-settlement",
+    "expected_reason": "SETTLEMENT_ECONOMICS_MISMATCH",
+    "observed_result": "SETTLEMENT_ECONOMICS_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "debt": "D5",
+    "fixture": "policy-config-hash",
+    "expected_reason": "POLICY_CONFIG_HASH_MISMATCH",
+    "observed_result": "POLICY_CONFIG_HASH_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "debt": "D6",
+    "fixture": "input-cost-no-registry-misuse",
+    "expected_reason": "INPUT_COST_MISUSES_TRANSACTION_REGISTRY",
+    "observed_result": "INPUT_COST_MISUSES_TRANSACTION_REGISTRY",
+    "status": "PASS"
+  },
+  {
+    "debt": "D7",
+    "fixture": "openapi lifecycle variants",
+    "expected_reason": "contract variants present",
+    "observed_result": "openapi_contract passes",
+    "status": "PASS"
+  },
+  {
+    "debt": "D8",
+    "fixture": "defi-amount-mismatch",
+    "expected_reason": "DEFI_RECEIPT_MISMATCH",
+    "observed_result": "DEFI_RECEIPT_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "debt": "D9",
+    "fixture": "tampered-export-digest",
+    "expected_reason": "EXPORT_DIGEST_MISMATCH",
+    "observed_result": "EXPORT_DIGEST_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "debt": "D10",
+    "fixture": "composite delivered plus terminal decision demo",
+    "expected_reason": "NOT RUN",
+    "observed_result": "composite demo workflow is scheduled for M5.1",
+    "status": "NOT RUN"
+  },
+  {
+    "debt": "D11",
+    "fixture": "exports for every DeFi lifecycle state",
+    "expected_reason": "NOT RUN",
+    "observed_result": "export builder is scheduled for M3.5; schema variants validated only",
+    "status": "NOT RUN"
+  },
+  {
+    "debt": "D12",
+    "fixture": "wrong-buyer-qualification",
+    "expected_reason": "QUALIFICATION_BINDING_MISMATCH",
+    "observed_result": "QUALIFICATION_BINDING_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "debt": "D13",
+    "fixture": "audit-multi-event-chain",
+    "expected_reason": "AUDIT_CHAIN_PREVIOUS_MISMATCH",
+    "observed_result": "AUDIT_CHAIN_PREVIOUS_MISMATCH",
+    "status": "PASS"
+  },
+  {
+    "debt": "D14",
+    "fixture": "duplicate-key OpenAPI parse",
+    "expected_reason": "duplicate keys rejected",
+    "observed_result": "schema_contract passes",
+    "status": "PASS"
+  },
+  {
+    "debt": "D15",
+    "fixture": "consensus timestamp shape",
+    "expected_reason": "INVALID_CONSENSUS_TIMESTAMP",
+    "observed_result": "schema_contract passes",
+    "status": "PASS"
+  },
+  {
+    "debt": "D16",
+    "fixture": "just-stale-result",
+    "expected_reason": "SOURCE_STALE",
+    "observed_result": "SOURCE_STALE",
+    "status": "PASS"
+  }
+]

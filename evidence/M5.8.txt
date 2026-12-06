@@ -1,0 +1,48 @@
+command: docker compose up --build -d && npm run test:preview && npm test -- --run tests/release_smoke.test.js && docker compose down
+date: 2026-12-06T13:45:22Z
+--- build output (tail) ---
+ Container pardesk-app-pardesk-1 Created 
+ Container pardesk-app-pardesk-1 Starting 
+ Container pardesk-app-pardesk-1 Started 
+--- preview smoke ---
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:14:56
+   Duration  4.05s (tests 76%, import 23%, transform 2%)
+
+--- release smoke ---
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:15:01
+   Duration  448ms (tests 74%, transform 15%, import 9%, worker 2%)
+
+--- exit: 0 ---
+
+command: npm run test:secrets
+--- output ---
+{
+  "secret_scan": "PASS",
+  "findings": []
+}
+--- exit: 0 ---
+
+command: git status --short
+--- output ---
+ M 3_implementation/plan/evidence/M5.1.txt
+ M 3_implementation/plan/evidence/M5.2.txt
+ M 3_implementation/plan/evidence/M5.3.txt
+ M 3_implementation/plan/evidence/M5.4.txt
+ M 3_implementation/plan/evidence/M5.5.txt
+ M 3_implementation/plan/progress.md
+ M README.md
+ M vitest.config.js
+ M vitest.integration.config.js
+?? 3_implementation/plan/evidence/M5.6.txt
+?? 3_implementation/plan/evidence/M5.7.txt
+?? 3_implementation/plan/evidence/M5.8.txt
+?? SECURITY.md
+?? docs/
+?? tests/release_docs.test.js
+?? tests/release_smoke.test.js
+--- (tree dirty only due to pending progress/evidence commit) ---

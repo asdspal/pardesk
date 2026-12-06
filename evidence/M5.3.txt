@@ -1,0 +1,45 @@
+command: npm run lint
+date: 2026-12-06T13:41:36Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/release_restore.test.js
+date: 2026-12-06T13:41:39Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/release_restore.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:11:40
+   Duration  1.20s (tests 64%, transform 23%, import 11%, worker 2%)
+
+--- exit: 0 ---
+
+command: npm run test:restore
+date: 2026-12-06T13:41:42Z
+--- output ---
+
+> pardesk@0.1.0 test:restore
+> vitest run tests/release_restore.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:11:43
+   Duration  1.35s (tests 73%, import 15%, transform 9%, worker 3%)
+
+--- exit: 0 ---
+

@@ -1,0 +1,14 @@
+command: npx vitest run tests/qualification.test.js
+date: 2026-12-06T13:14:41Z
+--- output ---
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  18:44:43
+   Duration  699ms (tests 61%, import 21%, transform 15%, worker 3%)
+
+--- exit: 0 ---
+

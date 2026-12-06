@@ -1,0 +1,94 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/fixture_matrix.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/fixture_matrix.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:47:14
+   Duration  493ms (tests 74%, import 15%, transform 9%, worker 2%)
+
+exit=0
+
+$ npm run test:integration -- fixture_matrix
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js fixture_matrix
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:47:15
+   Duration  650ms (tests 75%, import 14%, transform 8%, worker 2%)
+
+exit=0
+
+$ npm run test:contract
+
+> pardesk@0.1.0 test:contract
+> vitest run tests/openapi_contract.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:47:17
+   Duration  802ms (import 70%, tests 21%, transform 7%, worker 2%)
+
+exit=0
+
+
+# full integration regression after API error contract alignment
+$ npm run test:integration
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  10 passed (10)
+      Tests  55 passed (55)
+   Start at  15:49:11
+   Duration  3.17s (import 49%, tests 43%, transform 7%, worker 1%)
+
+
+exit=0
+
+# full integration regression after lifecycle variant hardening
+$ npm run test:integration
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  10 passed (10)
+      Tests  57 passed (57)
+   Start at  15:52:53
+   Duration  7.76s (tests 50%, import 45%, transform 2%, worker 2%)
+
+    Isolate  10 workers spawned · ~966ms startup each (spawn + environment, per file)
+             at least ~414ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+exit=0

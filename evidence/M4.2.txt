@@ -1,0 +1,63 @@
+command: npm run lint
+date: 2026-12-06T13:31:12Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/ai_policy.test.js
+date: 2026-12-06T13:31:14Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/ai_policy.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  19:01:15
+   Duration  463ms (transform 45%, import 32%, tests 15%, worker 7%)
+
+--- exit: 0 ---
+
+command: npm run test:integration -- ai_policy --maxWorkers=4
+date: 2026-12-06T13:31:16Z
+--- output ---
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js ai_policy --maxWorkers=4
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  19:01:17
+   Duration  502ms (transform 58%, import 20%, tests 19%, worker 4%)
+
+--- exit: 0 ---
+
+command: npm run test:capacity
+date: 2026-12-06T13:31:17Z
+--- output ---
+
+> pardesk@0.1.0 test:capacity
+> vitest run tests/capacity_contract.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:01:18
+   Duration  731ms (tests 58%, import 22%, transform 18%, worker 2%)
+
+--- exit: 0 ---
+

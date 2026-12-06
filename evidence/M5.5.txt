@@ -1,0 +1,63 @@
+command: npm run lint
+date: 2026-12-06T13:41:19Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/budget_controls.test.js
+date: 2026-12-06T13:41:22Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/budget_controls.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  19:11:24
+   Duration  950ms (import 69%, transform 24%, tests 4%, worker 3%)
+
+--- exit: 0 ---
+
+command: npm run test:capacity
+date: 2026-12-06T13:41:25Z
+--- output ---
+
+> pardesk@0.1.0 test:capacity
+> vitest run tests/capacity_contract.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:11:26
+   Duration  1.11s (tests 67%, import 20%, transform 11%, worker 2%)
+
+--- exit: 0 ---
+
+command: npm run test:security
+date: 2026-12-06T13:41:28Z
+--- output ---
+
+> pardesk@0.1.0 test:security
+> vitest run tests/schema_contract.test.js tests/ledger_refund.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  19:11:29
+   Duration  1.07s (tests 52%, import 23%, transform 20%, worker 4%)
+
+--- exit: 0 ---
+

@@ -1,0 +1,95 @@
+command: npm run lint
+date: 2026-12-06T13:31:12Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/defi_signal.test.js
+date: 2026-12-06T13:31:14Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/defi_signal.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  19:01:15
+   Duration  1.01s (import 74%, transform 21%, tests 4%, worker 1%)
+
+--- exit: 0 ---
+
+command: npm run test:integration -- defi_signal --maxWorkers=4
+date: 2026-12-06T13:31:16Z
+--- output ---
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js defi_signal --maxWorkers=4
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  19:01:17
+   Duration  900ms (import 78%, transform 16%, tests 5%, worker 2%)
+
+--- exit: 0 ---
+
+command: npm run probe:saucerswap
+date: 2026-12-06T13:31:18Z
+--- output ---
+
+> pardesk@0.1.0 probe:saucerswap
+> node scripts/probe-saucerswap.js
+
+{
+  "generated_at": "2026-12-06T13:31:19.164Z",
+  "read_only": true,
+  "live": false,
+  "transaction_submitted": false,
+  "endpoints": {
+    "rest": "https://test-api.saucerswap.finance",
+    "json_rpc": "https://testnet.hashio.io/api",
+    "quoter_id": "0.0.1390002"
+  },
+  "pair": {
+    "token_in": "0.0.15058",
+    "token_out": "0.0.1183558",
+    "fee": 3000
+  },
+  "pool": {
+    "contract_id": "0.0.2661057",
+    "fee": 3000,
+    "liquidity": "2227093714243",
+    "amount_a": "2949557515392",
+    "amount_b": "1120699331368",
+    "tick_current": -6473
+  },
+  "quote": {
+    "amount_in": "1000000",
+    "amount_out": "521932",
+    "sqrt_price_x96_after": [
+      "57324344120632637846354357705"
+    ],
+    "initialized_ticks_crossed": [
+      1
+    ],
+    "gas_estimate": "77924"
+  },
+  "signal_check": {
+    "state": "crossed",
+    "movement_bps": -99,
+    "note": "reference is synthetic 1% for adapter wiring verification only"
+  },
+  "status": "READY"
+}
+--- exit: 0 ---
+

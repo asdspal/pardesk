@@ -1,0 +1,45 @@
+command: npm run lint
+date: 2026-12-06T13:41:04Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/demo_flow.test.js
+date: 2026-12-06T13:41:06Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/demo_flow.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:11:07
+   Duration  3.33s (tests 63%, import 32%, transform 5%)
+
+--- exit: 0 ---
+
+command: npm run test:e2e -- --maxWorkers=2
+date: 2026-12-06T13:41:10Z
+--- output ---
+
+> pardesk@0.1.0 test:e2e
+> vitest run --config vitest.integration.config.js tests/demo_flow.test.js tests/identity_dashboard.test.js --maxWorkers=2
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  19:11:11
+   Duration  8.17s (tests 74%, import 22%, transform 4%)
+
+--- exit: 0 ---
+

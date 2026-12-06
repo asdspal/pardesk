@@ -1,0 +1,14 @@
+command: npx vitest run tests/refund_ledger.test.js
+date: 2026-12-06T13:14:39Z
+--- output ---
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  18:44:41
+   Duration  671ms (tests 60%, import 22%, transform 13%, worker 4%)
+
+--- exit: 0 ---
+

@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-06T15:57:15.384Z",
+  "status": "SUCCESS",
+  "live": true,
+  "counterparty_independence": "builder_controlled",
+  "secret_values_logged": false,
+  "stages": {
+    "buyer_account": {
+      "account_id": "0.0.11764675",
+      "control": "builder_controlled",
+      "reused": true
+    },
+    "quote": {
+      "quote_id": "quote-5e0a68cde9db4d14d12aa2b2",
+      "terms_digest": "1d396895ec6bdb5fc99227b46102d222cf3b78dba7f1711be94f9180b14f336f",
+      "signer": "0.0.11762319"
+    },
+    "payment": {
+      "tx_id": "0.0.11764675@1796572630.769999271",
+      "memo": "1d396895ec6bdb5fc99227b46102d222cf3b78dba7f1711be94f9180b14f336f",
+      "amount_tinybar": "1000000",
+      "explorer": "https://hashscan.io/testnet/transaction/0.0.11764675@1796572630.769999271",
+      "consensus_timestamp": "1796572637.049231104",
+      "memo_verified": true,
+      "amount_verified": true
+    },
+    "report": {
+      "pool_id": "0.0.2661057",
+      "amount_out": "520267",
+      "price_impact_bps": 0,
+      "result_sha256": "57f0fecb5b3a8afd7fe220b8598035f0c123403f0adde3c25baa0ac71dbd789b",
+      "diff_bps": 0
+    },
+    "hcs_evidence": {
+      "delivery_tx_id": "0.0.11762321@1796572642.012598430",
+      "delivery_consensus_timestamp": "1796572645.859461243",
+      "ledger_tx_id": "0.0.11762321@1796572650.348444088",
+      "ledger_consensus_timestamp": "1796572654.655251251",
+      "consensus_observed": true,
+      "topic": "0.0.11762322",
+      "topic_explorer": "https://hashscan.io/testnet/topic/0.0.11762322"
+    },
+    "ledger": {
+      "liveness": "live",
+      "tx_id": "0.0.11764675@1796572630.769999271"
+    },
+    "qualification": {
+      "status": "rejected",
+      "proof_digest": "988b265032e68204573081f2a77618e03bc19c52e941d5347b37d707a0f248b4"
+    },
+    "export": {
+      "manifest_digest": null
+    }
+  },
+  "errors": [],
+  "run_id": "run-06c7cfe8-8951-49f2-adf4-7c21e49b1860"
+}

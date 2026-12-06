@@ -1,0 +1,55 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/openapi_contract.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/openapi_contract.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:52:43
+   Duration  1.68s (import 63%, tests 32%, transform 4%, worker 1%)
+
+exit=0
+
+$ npm run test:integration -- openapi_contract
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js openapi_contract
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:52:46
+   Duration  1.68s (import 60%, tests 19%, transform 19%, worker 2%)
+
+exit=0
+
+$ npm run test:contract
+
+> pardesk@0.1.0 test:contract
+> vitest run tests/openapi_contract.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:52:49
+   Duration  2.37s (import 72%, tests 23%, transform 4%, worker 1%)
+
+exit=0
+

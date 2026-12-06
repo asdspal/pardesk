@@ -1,0 +1,63 @@
+command: npm run lint
+date: 2026-12-06T13:41:04Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/export_integrity.test.js
+date: 2026-12-06T13:41:06Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/export_integrity.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:11:07
+   Duration  899ms (tests 57%, transform 32%, import 9%, worker 1%)
+
+--- exit: 0 ---
+
+command: npm run test:export
+date: 2026-12-06T13:41:08Z
+--- output ---
+
+> pardesk@0.1.0 test:export
+> vitest run tests/service_export.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  19:11:09
+   Duration  927ms (tests 59%, transform 21%, import 17%, worker 3%)
+
+--- exit: 0 ---
+
+command: npm run test:chain
+date: 2026-12-06T13:41:10Z
+--- output ---
+
+> pardesk@0.1.0 test:chain
+> vitest run tests/hcs_chain.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  19:11:11
+   Duration  1.88s (tests 90%, transform 6%, import 3%, worker 1%)
+
+--- exit: 0 ---
+

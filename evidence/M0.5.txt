@@ -1,0 +1,426 @@
+# M0.5 evidence
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+lint_exit=0
+$ npm test -- --run tests/preview_smoke.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/preview_smoke.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:03:46
+   Duration  2.37s (tests 57%, import 40%, transform 2%, worker 1%)
+
+unit_exit=0
+$ docker compose up --build -d && npm run test:preview && docker compose down
+ Image pardesk-app-pardesk Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 544B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 716B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 137B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 52.58kB 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#6 DONE 0.1s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [build 3/7] RUN apt-get update   && apt-get install -y --no-install-recommends python3 make g++   && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [build 4/7] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [build 5/7] RUN npm ci
+#10 CACHED
+
+#11 [build 6/7] COPY . .
+#11 DONE 0.3s
+
+#12 [build 7/7] RUN npm run lint && npm test
+#12 0.761 
+#12 0.761 > pardesk@0.1.0 lint
+#12 0.761 > eslint .
+#12 0.761 
+#12 1.659 
+#12 1.659 > pardesk@0.1.0 test
+#12 1.659 > vitest run
+#12 1.659 
+#12 2.192 
+#12 2.192 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/app[39m
+#12 2.193 
+#12 2.717  [32m✓[39m tests/saucerswap_probe.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 12[2mms[22m[39m
+#12 2.721  [32m✓[39m tests/harness.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+#12 2.825  [32m✓[39m tests/migration_smoke.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+#12 3.116  [32m✓[39m tests/capacity_contract.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 286[2mms[22m[39m
+#12 3.126 
+#12 3.127 [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+#12 3.127 [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+#12 3.127 [2m   Start at [22m 09:33:52
+#12 3.128 [2m   Duration [22m 923ms[2m (transform 46%, import 25%, tests 25%, worker 5%)[22m
+#12 3.130 
+#12 DONE 3.3s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#13 [runtime 3/9] COPY --from=build /app/node_modules ./node_modules
+#13 DONE 9.0s
+
+#14 [runtime 4/9] COPY package.json package-lock.json ./
+#14 DONE 0.7s
+
+#15 [runtime 5/9] COPY src ./src
+#15 DONE 0.1s
+
+#16 [runtime 6/9] COPY public ./public
+#16 DONE 0.1s
+
+#17 [runtime 7/9] COPY 2_system_design/config ./2_system_design/config
+#17 DONE 0.1s
+
+#18 [runtime 8/9] COPY 2_system_design/migrations ./2_system_design/migrations
+#18 DONE 0.1s
+
+#19 [runtime 9/9] COPY 2_system_design/schema.sql ./2_system_design/schema.sql
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 22.2s done
+#20 exporting manifest sha256:84ffd6dd2c950b518c9be396193400d38813acc48a394b622fae5a44834aaf7f 0.0s done
+#20 exporting config sha256:3332a6501def6803df5bee11ed9f47cd7bddc6e36c2361fe41929b0e676926d7 0.0s done
+#20 exporting attestation manifest sha256:100d789f78075c39934e6d538a7599061d76886c53bc401cae62745c5fa9c605 0.0s done
+#20 exporting manifest list sha256:827f463c8b9815dccad63280bf164e39e766abb74c6c58993de8f14543577320 0.0s done
+#20 naming to docker.io/library/pardesk-app-pardesk:latest
+#20 naming to docker.io/library/pardesk-app-pardesk:latest done
+#20 unpacking to docker.io/library/pardesk-app-pardesk:latest
+#20 unpacking to docker.io/library/pardesk-app-pardesk:latest 9.0s done
+#20 DONE 31.4s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pardesk-app-pardesk Built 
+ Container pardesk-app-pardesk-1 Recreate 
+ Container pardesk-app-pardesk-1 Recreated 
+ Container pardesk-app-pardesk-1 Starting 
+ Container pardesk-app-pardesk-1 Started 
+
+> pardesk@0.1.0 test:preview
+> vitest run --config vitest.integration.config.js tests/preview_smoke.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:04:59
+   Duration  2.42s (tests 61%, import 37%, transform 1%, worker 1%)
+
+ Container pardesk-app-pardesk-1 Stopping 
+ Container pardesk-app-pardesk-1 Stopped 
+ Container pardesk-app-pardesk-1 Removing 
+ Container pardesk-app-pardesk-1 Removed 
+ Network pardesk-app_default Removing 
+ Network pardesk-app_default Removed 
+compose_integration_exit=0
+$ manual check: curl / and /v1/runs/latest after restart
+      content="ParDesk testnet-only autonomous commerce and treasury desk walking skeleton"
+    <title>ParDesk — Testnet Commerce Desk</title>
+{'run_id': 'fixture-run-001', 'live': False, 'fixture': True, 'status': 'pending'}
+manual_check_exit=0
+compose stopped after evidence capture
+
+# M0.5 post-review layout polish verification
+$ docker compose up --build -d && npm run test:preview
+ Image pardesk-app-pardesk Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 544B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 716B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 1.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 137B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 21.86kB 0.1s done
+#5 DONE 0.1s
+
+#6 [build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#6 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.1s done
+#6 DONE 0.1s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [build 3/7] RUN apt-get update   && apt-get install -y --no-install-recommends python3 make g++   && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [build 4/7] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [build 5/7] RUN npm ci
+#10 CACHED
+
+#11 [build 6/7] COPY . .
+#11 DONE 0.2s
+
+#12 [build 7/7] RUN npm run lint && npm test
+#12 1.286 
+#12 1.286 > pardesk@0.1.0 lint
+#12 1.286 > eslint .
+#12 1.286 
+#12 2.444 
+#12 2.444 > pardesk@0.1.0 test
+#12 2.444 > vitest run
+#12 2.444 
+#12 3.113 
+#12 3.114 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/app[39m
+#12 3.114 
+#12 3.843  [32m✓[39m tests/harness.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 29[2mms[22m[39m
+#12 3.853  [32m✓[39m tests/saucerswap_probe.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+#12 4.045  [32m✓[39m tests/migration_smoke.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+#12 4.680  [32m✓[39m tests/capacity_contract.test.js [2m([22m[2m1 test[22m[2m)[22m[33m 569[2mms[22m[39m
+#12 4.680    [32m✓[39m capacity/policy configuration bridge [2m(1)[22m
+#12 4.680      [33m[2m✓[22m[39m validates committed policy and binds budget to generated capacity output[33m 560[2mms[22m[39m
+#12 4.711 
+#12 4.713 [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+#12 4.715 [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+#12 4.715 [2m   Start at [22m 09:38:41
+#12 4.718 [2m   Duration [22m 1.57s[2m (tests 37%, import 33%, transform 26%, worker 4%)[22m
+#12 4.724 
+#12 DONE 4.9s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#13 [runtime 3/9] COPY --from=build /app/node_modules ./node_modules
+#13 DONE 8.9s
+
+#14 [runtime 4/9] COPY package.json package-lock.json ./
+#14 DONE 1.2s
+
+#15 [runtime 5/9] COPY src ./src
+#15 DONE 0.3s
+
+#16 [runtime 6/9] COPY public ./public
+#16 DONE 0.2s
+
+#17 [runtime 7/9] COPY 2_system_design/config ./2_system_design/config
+#17 DONE 0.1s
+
+#18 [runtime 8/9] COPY 2_system_design/migrations ./2_system_design/migrations
+#18 DONE 0.1s
+
+#19 [runtime 9/9] COPY 2_system_design/schema.sql ./2_system_design/schema.sql
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 26.1s done
+#20 exporting manifest sha256:66e06d1a070abe63579344eaa40bce2496b0ce4a24274d70a7cea354cf4e0725 0.0s done
+#20 exporting config sha256:ae5ca089ff853e189e983c89ce29fb5863e0c886dc92ab7254468d633c60d060 0.0s done
+#20 exporting attestation manifest sha256:fe434d08720b2a8524eadade46590c5faea6317e4ae16a8fcb11569d4a8efaa2 0.1s done
+#20 exporting manifest list sha256:e99a0f3ad542ca3f225ac75894d61f51201f856d7ce04a3dbc5b51113e24d8d4 0.0s done
+#20 naming to docker.io/library/pardesk-app-pardesk:latest done
+#20 unpacking to docker.io/library/pardesk-app-pardesk:latest
+#20 unpacking to docker.io/library/pardesk-app-pardesk:latest 10.4s done
+#20 DONE 36.7s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.2s
+ Image pardesk-app-pardesk Built 
+ Container pardesk-app-pardesk-1 Recreate 
+ Container pardesk-app-pardesk-1 Recreated 
+ Container pardesk-app-pardesk-1 Starting 
+ Container pardesk-app-pardesk-1 Started 
+
+> pardesk@0.1.0 test:preview
+> vitest run --config vitest.integration.config.js tests/preview_smoke.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:09:55
+   Duration  5.09s (tests 71%, import 28%)
+
+post_polish_preview_exit=0
+
+# M0.5 final bounded-rate rebuild verification
+$ docker compose up --build -d && npm run test:preview
+ Image pardesk-app-pardesk Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 544B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 716B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 137B done
+#4 DONE 0.0s
+
+#5 [build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#5 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 23.11kB 0.1s done
+#6 DONE 0.1s
+
+#7 [build 4/7] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [build 2/7] WORKDIR /app
+#8 CACHED
+
+#9 [build 3/7] RUN apt-get update   && apt-get install -y --no-install-recommends python3 make g++   && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [build 5/7] RUN npm ci
+#10 CACHED
+
+#11 [build 6/7] COPY . .
+#11 DONE 0.2s
+
+#12 [build 7/7] RUN npm run lint && npm test
+#12 0.894 
+#12 0.894 > pardesk@0.1.0 lint
+#12 0.894 > eslint .
+#12 0.894 
+#12 2.356 
+#12 2.356 > pardesk@0.1.0 test
+#12 2.356 > vitest run
+#12 2.356 
+#12 3.517 
+#12 3.519 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/app[39m
+#12 3.519 
+#12 4.159  [32m✓[39m tests/harness.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 25[2mms[22m[39m
+#12 4.167  [32m✓[39m tests/saucerswap_probe.test.js [2m([22m[2m1 test[22m[2m)[22m[32m 31[2mms[22m[39m
+#12 4.390  [32m✓[39m tests/migration_smoke.test.js [2m([22m[2m3 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+#12 4.744  [32m✓[39m tests/capacity_contract.test.js [2m([22m[2m1 test[22m[2m)[22m[33m 463[2mms[22m[39m
+#12 4.746    [32m✓[39m capacity/policy configuration bridge [2m(1)[22m
+#12 4.748      [33m[2m✓[22m[39m validates committed policy and binds budget to generated capacity output[33m 456[2mms[22m[39m
+#12 4.780 
+#12 4.782 [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+#12 4.782 [2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+#12 4.782 [2m   Start at [22m 09:40:17
+#12 4.783 [2m   Duration [22m 1.24s[2m (tests 43%, import 30%, transform 22%, worker 5%)[22m
+#12 4.787 
+#12 DONE 5.0s
+
+#8 [build 2/7] WORKDIR /app
+#8 CACHED
+
+#13 [runtime 3/9] COPY --from=build /app/node_modules ./node_modules
+#13 DONE 10.5s
+
+#14 [runtime 4/9] COPY package.json package-lock.json ./
+#14 DONE 0.8s
+
+#15 [runtime 5/9] COPY src ./src
+#15 DONE 0.2s
+
+#16 [runtime 6/9] COPY public ./public
+#16 DONE 0.2s
+
+#17 [runtime 7/9] COPY 2_system_design/config ./2_system_design/config
+#17 DONE 0.2s
+
+#18 [runtime 8/9] COPY 2_system_design/migrations ./2_system_design/migrations
+#18 DONE 0.1s
+
+#19 [runtime 9/9] COPY 2_system_design/schema.sql ./2_system_design/schema.sql
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 25.1s done
+#20 exporting manifest sha256:729bb95a432a2444d81ee7d737c134d32fdc20475fe1f5fd7c9f47aad9d5d6d3 0.0s done
+#20 exporting config sha256:2e8a04af008969b28f8a94daf3cde1b40716f71dc9cd68c3e005deaaf65ba867 0.0s done
+#20 exporting attestation manifest sha256:5cdd9becce149b25d3c9a85409908a82e5e49c7ec0f8e1e06dbdf3770c07b68c 0.0s done
+#20 exporting manifest list sha256:d2c6059d16588c2c9f7ad8bd67652aa3e625a936ad3f46cce88efd646892b779 0.0s done
+#20 naming to docker.io/library/pardesk-app-pardesk:latest
+#20 naming to docker.io/library/pardesk-app-pardesk:latest done
+#20 unpacking to docker.io/library/pardesk-app-pardesk:latest
+#20 unpacking to docker.io/library/pardesk-app-pardesk:latest 9.6s done
+#20 DONE 34.9s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image pardesk-app-pardesk Built 
+ Container pardesk-app-pardesk-1 Recreate 
+ Container pardesk-app-pardesk-1 Recreated 
+ Container pardesk-app-pardesk-1 Starting 
+ Container pardesk-app-pardesk-1 Started 
+
+> pardesk@0.1.0 test:preview
+> vitest run --config vitest.integration.config.js tests/preview_smoke.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:11:26
+   Duration  2.71s (tests 66%, import 33%)
+
+final_preview_exit=0
+
+# M0.5 final external-preview assertion with PREVIEW_REQUIRE_EXTERNAL=1
+$ npm run test:preview
+
+> pardesk@0.1.0 test:preview
+> PREVIEW_REQUIRE_EXTERNAL=1 vitest run --config vitest.integration.config.js tests/preview_smoke.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:12:18
+   Duration  4.58s (tests 60%, import 34%, transform 6%)
+
+external_required_preview_exit=0

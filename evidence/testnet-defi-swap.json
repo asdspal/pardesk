@@ -1,0 +1,99 @@
+{
+  "generated_at": "2026-12-06T13:30:39.648Z",
+  "status": "SUCCESS",
+  "live": true,
+  "transaction_submitted": true,
+  "consensus_observed": true,
+  "secret_values_logged": false,
+  "stages": {
+    "payer": {
+      "balance_tinybar": 98473053479,
+      "evm_address": "0xadf4c0f97e66dc2b6e700a46229e6ac4bd39354c"
+    },
+    "association": {
+      "token": "0.0.1183558",
+      "tx_id": "0.0.4623512@1796563668.190031610",
+      "submitted": true
+    },
+    "pool": {
+      "contract_id": "0.0.2661057",
+      "liquidity": "2343117444866",
+      "tick_current": -6393
+    },
+    "reference_quote": {
+      "amount_in": "100000000",
+      "amount_out": "52609410",
+      "sqrt_price_x96_after": "57551547922025531796126131216",
+      "observed_at": "2026-12-06T13:28:03.574Z"
+    },
+    "spike": {
+      "label": "self-induced price movement per OD-13 fallback; not organic market flow",
+      "transactions": [
+        {
+          "tx_id": "0.0.4623512@1796563675.862890972",
+          "status": "SUCCESS",
+          "amount_in": "500000000"
+        },
+        {
+          "tx_id": "0.0.4623512@1796563688.598441217",
+          "status": "SUCCESS",
+          "amount_in": "2000000000"
+        },
+        {
+          "tx_id": "0.0.4623512@1796563697.768326803",
+          "status": "SUCCESS",
+          "amount_in": "10000000000"
+        }
+      ],
+      "movement_bps": -79,
+      "threshold_bps": 25,
+      "fresh_quote": {
+        "amount_in": "100000000",
+        "amount_out": "52191607",
+        "sqrt_price_x96_after": "57322524555686614792291280269",
+        "observed_at": "2026-12-06T13:28:31.669Z"
+      }
+    },
+    "bounded_quote": {
+      "amount_in": "1000000",
+      "amount_out": "521932",
+      "sqrt_price_x96_after": "57324362688217261274429681591",
+      "min_out": "516712",
+      "slippage_bps": 100
+    },
+    "bounded_swap": {
+      "tx_id": "0.0.4623512@1796563705.913083196",
+      "status": "SUCCESS",
+      "memo": "32c13bb4c3b5240b4ff4997b98308fdc0d9b2211343f799b48714d6a9a33e39e",
+      "amount_in": "1000000",
+      "min_out": "516712"
+    },
+    "mirror": {
+      "tx_id": "0.0.4623512@1796563705.913083196",
+      "consensus_timestamp": "1796563712.886345104",
+      "result": "SUCCESS",
+      "memo_matches_action_digest": true,
+      "amount_out": "521932",
+      "observed": true
+    },
+    "hcs": {
+      "topic_id": "0.0.11762322",
+      "event_hash": "7d8875d1ab2ddcc4f872e07a015c6d02f2fde308f1f328ca8225fb253c6bd4fa",
+      "publication_tx_id": "0.0.11762321@1796563835.787123524",
+      "mirror_observed": true,
+      "consensus_timestamp": "1796563841.722360874"
+    }
+  },
+  "errors": [],
+  "explorer": {
+    "bounded_swap": "https://hashscan.io/testnet/transaction/0.0.4623512@1796563705.913083196",
+    "hcs_topic": "https://hashscan.io/testnet/topic/0.0.11762322"
+  },
+  "receipt": {
+    "action_digest": "32c13bb4c3b5240b4ff4997b98308fdc0d9b2211343f799b48714d6a9a33e39e",
+    "amount_in": "1000000",
+    "amount_out": "521932",
+    "consensus_timestamp": "1796563712.886345104",
+    "tx_id": "0.0.4623512@1796563705.913083196"
+  }
+}

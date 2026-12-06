@@ -1,0 +1,55 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/result_verification.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/result_verification.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:46:59
+   Duration  338ms (import 50%, transform 24%, tests 13%, worker 12%, environment 1%)
+
+exit=0
+
+$ npm run test:integration -- result_verification
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js result_verification
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:47:00
+   Duration  480ms (import 47%, transform 25%, tests 17%, worker 10%)
+
+exit=0
+
+$ npm run test:integration -- result_verification
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js result_verification
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:47:02
+   Duration  356ms (import 45%, transform 33%, tests 12%, worker 10%, environment 1%)
+
+exit=0
+

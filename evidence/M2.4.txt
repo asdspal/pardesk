@@ -1,0 +1,55 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/identity_dashboard.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/identity_dashboard.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:22:34
+   Duration  5.26s (tests 83%, import 15%, transform 2%)
+
+exit=0
+
+$ npm run test:e2e
+
+> pardesk@0.1.0 test:e2e
+> vitest run --config vitest.integration.config.js tests/identity_dashboard.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:22:40
+   Duration  6.10s (tests 86%, import 12%, transform 2%)
+
+exit=0
+
+$ npm run test:a11y
+
+> pardesk@0.1.0 test:a11y
+> vitest run tests/identity_a11y.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:22:48
+   Duration  2.78s (tests 63%, import 36%, transform 1%)
+
+exit=0
+

@@ -1,0 +1,52 @@
+$ npm run lint
+
+> pardesk@0.1.0 lint
+> eslint .
+
+exit=0
+
+$ npm test -- --run tests/schema_contract.test.js
+
+> pardesk@0.1.0 test
+> vitest run --run tests/schema_contract.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:46:50
+   Duration  579ms (tests 76%, import 17%, transform 6%, worker 1%)
+
+exit=0
+
+$ npm run test:integration -- schema_contract
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js schema_contract
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:46:51
+   Duration  652ms (tests 60%, import 29%, transform 8%, worker 3%)
+
+exit=0
+
+$ npm run test:schema
+
+> pardesk@0.1.0 test:schema
+> node scripts/check-schema.js
+
+{
+  "openapi_operations": 17,
+  "tables": 20,
+  "narrow_triggers": 9,
+  "duplicate_key_mode": "reject"
+}
+exit=0
+

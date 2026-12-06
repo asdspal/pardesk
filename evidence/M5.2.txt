@@ -1,0 +1,63 @@
+command: npm run lint
+date: 2026-12-06T13:41:36Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/frontend_quality.test.js
+date: 2026-12-06T13:41:39Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/frontend_quality.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:11:41
+   Duration  5.86s (tests 70%, import 26%, transform 4%)
+
+--- exit: 0 ---
+
+command: npm run test:responsive
+date: 2026-12-06T13:41:47Z
+--- output ---
+
+> pardesk@0.1.0 test:responsive
+> vitest run tests/frontend_quality.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:11:49
+   Duration  5.23s (tests 73%, import 25%, transform 2%)
+
+--- exit: 0 ---
+
+command: npm run test:build-size
+date: 2026-12-06T13:41:54Z
+--- output ---
+
+> pardesk@0.1.0 test:build-size
+> vitest run tests/frontend_quality.test.js -t "payload gate"
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 3 skipped (4)
+   Start at  19:11:55
+   Duration  1.51s (import 89%, transform 9%, worker 1%, tests 1%)
+
+--- exit: 0 ---
+

@@ -1,0 +1,40 @@
+command: npm run lint
+date: 2026-12-06T13:41:19Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/security_boundaries.test.js
+date: 2026-12-06T13:41:22Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/security_boundaries.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:11:24
+   Duration  1.57s (tests 55%, import 34%, transform 10%, worker 1%)
+
+--- exit: 0 ---
+
+command: npm run test:secrets
+date: 2026-12-06T13:41:26Z
+--- output ---
+
+> pardesk@0.1.0 test:secrets
+> node scripts/check-secrets.js
+
+{
+  "secret_scan": "PASS",
+  "findings": []
+}
+--- exit: 0 ---
+

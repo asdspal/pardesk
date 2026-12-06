@@ -1,0 +1,36 @@
+command: npx vitest run tests/service_settlement.test.js
+date: 2026-12-06T13:14:43Z
+--- output ---
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  18:44:45
+   Duration  317ms (import 42%, transform 26%, worker 17%, tests 15%, environment 1%)
+
+--- exit: 0 ---
+
+command: npm run test:testnet
+date: 2026-12-06T13:14:45Z
+--- output ---
+
+> pardesk@0.1.0 test:testnet
+> node scripts/probe-service-settlement.js
+
+{
+  "status": "NOT RUN",
+  "reason": "independent buyer prerequisite absent: INDEPENDENT_BUYER_ACCOUNT_ID,INDEPENDENT_BUYER_PRIVATE_KEY,INDEPENDENT_BUYER_QUALIFICATION_ATTESTATION",
+  "live": false,
+  "transaction_submitted": false,
+  "consensus_observed": false,
+  "missing": [
+    "INDEPENDENT_BUYER_ACCOUNT_ID",
+    "INDEPENDENT_BUYER_PRIVATE_KEY",
+    "INDEPENDENT_BUYER_QUALIFICATION_ATTESTATION"
+  ],
+  "secret_values_logged": false
+}
+--- exit: 0 ---
+

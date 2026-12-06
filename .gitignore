@@ -9,3 +9,11 @@ playwright-report/
 test-results/
 .DS_Store
 data/
+
+# planning internals (kept locally, not tracked)
+1_blueprint/
+2_system_design/
+3_implementation/
+inputs/
+operator_decisions.md
+traceability.csv

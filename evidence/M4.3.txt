@@ -1,0 +1,62 @@
+command: npm run lint
+date: 2026-12-06T13:31:21Z
+--- output ---
+
+> pardesk@0.1.0 lint
+> eslint .
+
+--- exit: 0 ---
+
+command: npm test -- --run tests/defi_action.test.js
+date: 2026-12-06T13:31:23Z
+--- output ---
+
+> pardesk@0.1.0 test
+> vitest run --run tests/defi_action.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:01:23
+   Duration  671ms (tests 45%, transform 40%, import 13%, worker 2%)
+
+--- exit: 0 ---
+
+command: npm run test:integration -- defi_action --maxWorkers=4
+date: 2026-12-06T13:31:24Z
+--- output ---
+
+> pardesk@0.1.0 test:integration
+> vitest run --config vitest.integration.config.js defi_action --maxWorkers=4
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  19:01:25
+   Duration  808ms (tests 44%, transform 39%, import 14%, worker 2%)
+
+--- exit: 0 ---
+
+command: npm run test:smoke
+date: 2026-12-06T13:31:40Z
+--- output ---
+
+> pardesk@0.1.0 test:smoke
+> vitest run --config vitest.integration.config.js tests/api_smoke.test.js
+
+
+ RUN  v5.1.2 /home/pauli/wspace/ethglobal/pardesk-app
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  19:01:41
+   Duration  988ms (tests 44%, import 37%, transform 17%, worker 2%)
+
+--- exit: 0 ---
