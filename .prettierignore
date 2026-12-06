@@ -1,0 +1,9 @@
+1_blueprint/
+2_system_design/
+3_implementation/
+inputs/
+package-lock.json
+node_modules/
+coverage/
+playwright-report/
+test-results/
