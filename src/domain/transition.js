@@ -1,4 +1,4 @@
-import { digest } from "./canonical.js";
+import { assertConsensusTimestamp, digest } from "./canonical.js";
 import { verifyRun } from "./verify-run.js";
 
 export const STATE_FIELD = Object.freeze({
@@ -68,6 +68,11 @@ function registerTransactions(db, table, changed, previous) {
 }
 
 function prevalidateTransition(table, merged) {
+  if (table === "audit_event" && merged.state === "observed") {
+    if (!merged.tx_id)
+      violation("observed audit event lacks transaction id", "HCS_TX_MISSING");
+    assertConsensusTimestamp(merged.observed_at, "audit_event.observed_at");
+  }
   if (table !== "settlement") return;
   if (["refund_pending", "refunded"].includes(merged.status)) {
     if (

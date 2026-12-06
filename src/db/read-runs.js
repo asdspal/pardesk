@@ -56,7 +56,35 @@ function fixtureEvidence() {
   ];
 }
 
-export function projectRun(row) {
+function auditEvidence(db, runId) {
+  if (!db) return fixtureEvidence();
+  const rows = db
+    .prepare(
+      "SELECT * FROM audit_event WHERE run_id=? ORDER BY sequence_number",
+    )
+    .all(runId);
+  if (!rows.length) return fixtureEvidence();
+  return rows.map((event) => ({
+    event_id: event.id,
+    event_hash: event.event_hash,
+    topic_id: event.topic_id,
+    event_type: event.event_type,
+    state: event.state,
+    prev_hash: event.prev_hash,
+    payload_digest: event.payload_digest,
+    sequence_number: event.sequence_number,
+    tx_id: event.tx_id,
+    observed_at: event.observed_at,
+    explorer_url: event.tx_id
+      ? `https://hashscan.io/testnet/transaction/${encodeURIComponent(event.tx_id)}`
+      : null,
+    topic_explorer_url: /^0\.0\.[0-9]+$/.test(event.topic_id)
+      ? `https://hashscan.io/testnet/topic/${event.topic_id}`
+      : null,
+  }));
+}
+
+export function projectRun(row, db = null) {
   const labels = jsonObject(row.live_mock_map_json);
   const metadata = jsonObject(row.public_evidence_json);
   const variant = metadata.fixture_state || "pending";
@@ -101,7 +129,7 @@ export function projectRun(row) {
     settlement: { state: "not_started" },
     result: { state: "not_started" },
     defi_action: { state: "not_started" },
-    evidence: fixtureEvidence(),
+    evidence: auditEvidence(db, row.id),
     explorer_links: ["https://hashscan.io/testnet"],
   };
 }
@@ -110,10 +138,10 @@ export function listRuns(db) {
   return db
     .prepare("SELECT * FROM demo_run ORDER BY rowid DESC")
     .all()
-    .map(projectRun);
+    .map((row) => projectRun(row, db));
 }
 
 export function getRun(db, id) {
   const row = db.prepare("SELECT * FROM demo_run WHERE id = ?").get(id);
-  return row ? projectRun(row) : null;
+  return row ? projectRun(row, db) : null;
 }
