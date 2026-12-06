@@ -8,10 +8,15 @@ import { createDatabase } from "../src/db/migrate.js";
 const PAYLOAD_GATE_BYTES = 200 * 1024;
 
 function shellBytes() {
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory()
+        ? walk(`${dir}/${entry.name}`)
+        : [`${dir}/${entry.name}`],
+    );
   let total = 0;
-  for (const file of readdirSync("public")) {
-    const content = readFileSync(`public/${file}`);
-    total += gzipSync(content).length;
+  for (const file of walk("public")) {
+    total += gzipSync(readFileSync(file)).length;
   }
   return total;
 }

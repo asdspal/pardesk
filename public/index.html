@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="ParDesk testnet-only autonomous commerce and treasury desk walking skeleton"
+      content="ParDesk testnet-only autonomous commerce and treasury desk"
     />
     <title>ParDesk — Testnet Commerce Desk</title>
     <link rel="stylesheet" href="/styles.css" />
@@ -13,13 +13,9 @@
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="shell-header">
-      <div>
-        <p class="eyebrow">Testnet-only walking skeleton</p>
+      <div class="wordmark">
         <h1>ParDesk</h1>
-        <p class="lede">
-          Autonomous commerce and treasury controls with explicit fixture/live
-          labeling.
-        </p>
+        <p class="scope">Testnet-only commerce desk</p>
       </div>
       <nav aria-label="Primary">
         <a href="#overview">Overview</a>
@@ -36,137 +32,110 @@
         class="panel hero"
         aria-labelledby="overview-title"
       >
-        <div>
-          <p class="eyebrow">Evidence-aware fixture preview</p>
-          <h2 id="overview-title">Fixture projection, no live execution</h2>
-          <p>
-            This preview intentionally uses a local fixture. It does not
-            represent a mainnet or testnet transaction and it does not expose
-            private keys to the browser.
-          </p>
-        </div>
-        <dl class="status-grid" aria-label="Fixture guarantees">
-          <div>
-            <dt>Runtime</dt>
-            <dd>Node 24 API</dd>
-          </div>
-          <div>
-            <dt>Data</dt>
-            <dd>SQLite migration</dd>
-          </div>
-          <div>
-            <dt>Claims</dt>
-            <dd><span class="badge fixture">fixture</span></dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="run" class="panel" aria-labelledby="run-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Latest run</p>
-            <h2 id="run-title">Run lifecycle</h2>
-          </div>
-          <span id="run-state" class="badge fixture">loading</span>
-        </div>
-        <p id="run-label" class="muted">Waiting for the fixture API…</p>
-        <ol
-          id="timeline"
-          class="timeline"
-          aria-label="Run lifecycle timeline"
-        ></ol>
-      </section>
-
-      <section class="panel" aria-labelledby="labels-title">
-        <p class="eyebrow">Live/mock matrix</p>
-        <h2 id="labels-title">Source labels</h2>
-        <ul id="labels" class="label-list"></ul>
-      </section>
-
-      <section class="panel" aria-labelledby="legend-title">
-        <p class="eyebrow">State legend</p>
-        <h2 id="legend-title">Claims are never merged</h2>
-        <ul id="state-legend" class="legend-list"></ul>
-      </section>
-
-      <section id="agents" class="panel" aria-labelledby="agents-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Agent identity</p>
-            <h2 id="agents-title">ENS read-back</h2>
-          </div>
-          <span id="agents-state" class="badge unavailable">loading</span>
-        </div>
-        <p class="muted">
-          Identity is live only after independent Sepolia read-back; unresolved
-          and stale records never display a success claim.
-        </p>
-        <ul
-          id="agent-records"
-          class="label-list"
-          aria-label="Agent identity records"
-        ></ul>
-      </section>
-
-      <section id="evidence" class="panel" aria-labelledby="evidence-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">HCS evidence</p>
-            <h2 id="evidence-title">Evidence state</h2>
-          </div>
-          <span id="evidence-state" class="badge unavailable">loading</span>
-        </div>
-        <p class="muted">
-          Pending evidence is not consensus. Stale evidence is not current.
-          Reset evidence starts a new run chain rather than repairing an old
-          one.
-        </p>
-        <ul
-          id="evidence-list"
-          class="label-list evidence-list"
-          aria-label="Evidence references"
-        ></ul>
-        <button id="copy-evidence" type="button">
-          Copy first evidence hash
-        </button>
-        <p id="copy-announcement" class="sr-only" aria-live="polite"></p>
-      </section>
-
-      <section id="security" class="panel" aria-labelledby="security-title">
-        <p class="eyebrow">Security limitations</p>
-        <h2 id="security-title">No custody and no browser keys</h2>
-        <p>
-          Policy limits are application controls recorded as evidence; they are
-          not claimed as on-chain enforcement. Holds are terminal and the
-          browser never receives private keys.
+        <h2 id="overview-title">
+          Fixture projection — nothing here is a live chain execution
+        </h2>
+        <p class="hero-copy">
+          Every value on this page comes from a local fixture unless its row
+          carries independent read-back evidence. Rows are labeled per source; a
+          label is never upgraded without observed proof.
         </p>
       </section>
 
-      <section id="policy" class="panel" aria-labelledby="policy-title">
-        <p class="eyebrow">Committed policy</p>
-        <h2 id="policy-title">Read-only validation</h2>
-        <dl class="policy-list">
-          <div>
-            <dt>Valid</dt>
-            <dd id="policy-valid">loading</dd>
-          </div>
-          <div>
-            <dt>SHA-256</dt>
-            <dd id="policy-hash" class="mono">loading</dd>
-          </div>
-          <div>
-            <dt>Source</dt>
-            <dd id="policy-source">loading</dd>
-          </div>
-        </dl>
-      </section>
+      <div class="columns">
+        <div class="col">
+          <section id="run" class="panel" aria-labelledby="run-title">
+            <div class="section-heading">
+              <h2 id="run-title">Run lifecycle</h2>
+              <span id="run-state" class="badge fixture">loading</span>
+            </div>
+            <p id="run-label" class="muted">Waiting for the fixture API…</p>
+            <ol
+              id="timeline"
+              class="timeline"
+              aria-label="Run lifecycle timeline"
+            ></ol>
+          </section>
+
+          <section id="security" class="panel" aria-labelledby="security-title">
+            <h2 id="security-title">No custody and no browser keys</h2>
+            <p>
+              Policy limits are application controls recorded as evidence; they
+              are not claimed as on-chain enforcement. Holds are terminal and
+              the browser never receives private keys.
+            </p>
+          </section>
+
+          <section id="policy" class="panel" aria-labelledby="policy-title">
+            <h2 id="policy-title">Committed policy</h2>
+            <dl class="policy-list">
+              <div>
+                <dt>Valid</dt>
+                <dd id="policy-valid">loading</dd>
+              </div>
+              <div>
+                <dt>SHA-256</dt>
+                <dd id="policy-hash" class="mono">loading</dd>
+              </div>
+              <div>
+                <dt>Source</dt>
+                <dd id="policy-source">loading</dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="panel" aria-labelledby="labels-title">
+            <h2 id="labels-title">Source labels</h2>
+            <ul id="labels" class="label-list"></ul>
+          </section>
+
+          <section class="panel" aria-labelledby="legend-title">
+            <h2 id="legend-title">What the labels mean</h2>
+            <ul id="state-legend" class="legend-list"></ul>
+          </section>
+
+          <section id="agents" class="panel" aria-labelledby="agents-title">
+            <div class="section-heading">
+              <h2 id="agents-title">ENS read-back</h2>
+              <span id="agents-state" class="badge unavailable">loading</span>
+            </div>
+            <ul
+              id="agent-records"
+              class="label-list"
+              aria-label="Agent identity records"
+            ></ul>
+          </section>
+
+          <section id="evidence" class="panel" aria-labelledby="evidence-title">
+            <div class="section-heading">
+              <h2 id="evidence-title">Evidence state</h2>
+              <span id="evidence-state" class="badge unavailable">loading</span>
+            </div>
+            <p class="muted">
+              Pending evidence is not consensus. Stale evidence is not current.
+              Reset evidence starts a new run chain rather than repairing an old
+              one.
+            </p>
+            <ul
+              id="evidence-list"
+              class="label-list evidence-list"
+              aria-label="Evidence references"
+            ></ul>
+            <button id="copy-evidence" type="button">
+              Copy first evidence hash
+            </button>
+            <p id="copy-announcement" class="sr-only" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
     </main>
 
     <footer>
       <p>
-        Testnet-only scope.
-        <span class="badge fixture">fixture-only preview</span>
-        <span class="badge unavailable">live false</span>
+        Testnet-only scope — a fixture-only preview that makes no live execution
+        claim.
       </p>
     </footer>
     <script type="module" src="/app.js"></script>

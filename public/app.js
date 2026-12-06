@@ -4,17 +4,12 @@ const timeline = document.querySelector("#timeline");
 const labels = document.querySelector("#labels");
 
 const STATE_COPY = {
-  live: "Independent read-back or mirror observation matched the submitted evidence.",
-  mocked:
-    "Local fixture behavior only; no chain transaction or live service claim.",
-  pending:
-    "Submission or projection is pending; this is not consensus or confirmation.",
-  stale:
-    "Previously observed data is stale and must not be treated as current live state.",
-  unavailable:
-    "The dependency or credential path is unavailable; no live claim is made.",
-  reset:
-    "A reset starts a new run hash chain at sequence zero; it does not continue old evidence.",
+  live: "Independent read-back matched the submitted evidence.",
+  mocked: "Local fixture only; no chain or live-service claim.",
+  pending: "Submission is pending; not consensus or confirmation.",
+  stale: "Previously observed data is stale; not current live state.",
+  unavailable: "Dependency or credentials unavailable; no live claim.",
+  reset: "A reset starts a new hash chain; it does not continue old evidence.",
   observed: "Mirror observation matched the canonical evidence envelope.",
   resolved: "Independent ENS read-back matched the submitted record.",
 };
@@ -47,6 +42,16 @@ function textElement(tag, text, className = null) {
   return node;
 }
 
+function hashLine(text) {
+  const node = textElement(
+    "p",
+    text.length > 34 ? `${text.slice(0, 34)}\u2026` : text,
+    "mono",
+  );
+  node.title = text;
+  return node;
+}
+
 function stateBadgeNode(value) {
   const badge = textElement("span", value, `badge ${badgeClass(value)}`);
   badge.title = STATE_COPY[value] || STATE_COPY.unavailable;
@@ -75,10 +80,10 @@ async function renderRun() {
       const li = document.createElement("li");
       const body = document.createElement("div");
       body.append(
-        textElement("strong", `${item.key} — ${item.state}`),
+        textElement("strong", item.key),
         textElement("p", item.label, "muted"),
       );
-      li.append(body);
+      li.append(body, stateBadgeNode(item.state));
       return li;
     }),
   );
@@ -124,14 +129,7 @@ async function renderAgents() {
         ),
       );
       if (record) {
-        body.append(
-          textElement("p", `digest ${record.value_digest}`, "mono wrap"),
-          textElement(
-            "p",
-            STATE_COPY[record.readback_status] || STATE_COPY.unavailable,
-            "muted",
-          ),
-        );
+        body.append(hashLine(`digest ${record.value_digest}`));
       }
       li.append(
         body,
@@ -170,14 +168,11 @@ function renderEvidence(run) {
       body.append(
         textElement(
           "strong",
-          `${event.event_type || "event"} · sequence ${event.sequence_number ?? "unsequenced"}`,
+          event.sequence_number != null
+            ? `${event.event_type || "event"} · sequence ${event.sequence_number}`
+            : event.event_type || "event",
         ),
-        textElement("p", `hash ${event.event_hash || "missing"}`, "mono wrap"),
-        textElement(
-          "p",
-          STATE_COPY[event.state] || STATE_COPY.unavailable,
-          "muted",
-        ),
+        hashLine(`hash ${event.event_hash || "missing"}`),
       );
       const links = document.createElement("p");
       links.className = "evidence-links";
