@@ -6,6 +6,7 @@ import { createDatabase } from "./db/migrate.js";
 import { seedFixtureStates } from "./db/fixture.js";
 import { getRun, listRuns } from "./db/read-runs.js";
 import { requireValidPolicy } from "./config/policy.js";
+import { projectAgents } from "./identity/ens.js";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -134,6 +135,8 @@ export function buildApp(options = {}) {
         ),
       ),
   );
+
+  app.get("/v1/agents", async () => projectAgents(db));
 
   app.get("/v1/policy", async (request, reply) => {
     try {
