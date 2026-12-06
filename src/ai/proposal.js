@@ -1,30 +1,68 @@
 import { assertMinorUnit } from "../domain/canonical.js";
 
-export const PROPOSAL_FIELDS = ["action_type", "target", "selector", "amount_minor", "asset", "nonce", "expiry"];
+export const PROPOSAL_FIELDS = [
+  "action_type",
+  "target",
+  "selector",
+  "amount_minor",
+  "asset",
+  "nonce",
+  "expiry",
+];
 
 export function parseProposal(raw) {
   if (raw === null || raw === undefined) {
-    return { valid: false, fallback: true, proposal: null, reason: "MODEL_OUTPUT_EMPTY" };
+    return {
+      valid: false,
+      fallback: true,
+      proposal: null,
+      reason: "MODEL_OUTPUT_EMPTY",
+    };
   }
   let parsed = raw;
   if (typeof raw === "string") {
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return { valid: false, fallback: true, proposal: null, reason: "MODEL_OUTPUT_MALFORMED_JSON" };
+      return {
+        valid: false,
+        fallback: true,
+        proposal: null,
+        reason: "MODEL_OUTPUT_MALFORMED_JSON",
+      };
     }
   }
   if (typeof parsed !== "object" || Array.isArray(parsed)) {
-    return { valid: false, fallback: true, proposal: null, reason: "MODEL_OUTPUT_NOT_OBJECT" };
+    return {
+      valid: false,
+      fallback: true,
+      proposal: null,
+      reason: "MODEL_OUTPUT_NOT_OBJECT",
+    };
   }
-  const missing = PROPOSAL_FIELDS.filter((field) => parsed[field] === undefined || parsed[field] === null || parsed[field] === "");
+  const missing = PROPOSAL_FIELDS.filter(
+    (field) =>
+      parsed[field] === undefined ||
+      parsed[field] === null ||
+      parsed[field] === "",
+  );
   if (missing.length) {
-    return { valid: false, fallback: true, proposal: null, reason: `MODEL_OUTPUT_MISSING_FIELD:${missing.join(",")}` };
+    return {
+      valid: false,
+      fallback: true,
+      proposal: null,
+      reason: `MODEL_OUTPUT_MISSING_FIELD:${missing.join(",")}`,
+    };
   }
   try {
     assertMinorUnit(String(parsed.amount_minor), "amount_minor");
   } catch {
-    return { valid: false, fallback: true, proposal: null, reason: "MODEL_OUTPUT_AMOUNT_INVALID" };
+    return {
+      valid: false,
+      fallback: true,
+      proposal: null,
+      reason: "MODEL_OUTPUT_AMOUNT_INVALID",
+    };
   }
   return {
     valid: true,
@@ -37,7 +75,10 @@ export function parseProposal(raw) {
       asset: String(parsed.asset),
       nonce: String(parsed.nonce),
       expiry: String(parsed.expiry),
-      rationale: typeof parsed.rationale === "string" ? parsed.rationale.slice(0, 500) : null,
+      rationale:
+        typeof parsed.rationale === "string"
+          ? parsed.rationale.slice(0, 500)
+          : null,
     },
   };
 }
@@ -65,10 +106,12 @@ export function createFixtureModelAdapter(scriptedOutputs = {}) {
     complete(prompt, { caseId } = {}) {
       usage.calls += 1;
       const output = scriptedOutputs[caseId] ?? scriptedOutputs.default ?? null;
-      const text = typeof output === "string" ? output : JSON.stringify(output ?? "");
+      const text =
+        typeof output === "string" ? output : JSON.stringify(output ?? "");
       usage.output_units += text.length;
       if (output instanceof Error) throw output;
-      if (output && typeof output === "object" && output.__error__) throw new Error(output.__error__);
+      if (output && typeof output === "object" && output.__error__)
+        throw new Error(output.__error__);
       return output;
     },
   };
