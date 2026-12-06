@@ -24,6 +24,8 @@
       <nav aria-label="Primary">
         <a href="#overview">Overview</a>
         <a href="#run">Run</a>
+        <a href="#agents">Agents</a>
+        <a href="#evidence">Evidence</a>
         <a href="#policy">Policy</a>
       </nav>
     </header>
@@ -35,7 +37,7 @@
         aria-labelledby="overview-title"
       >
         <div>
-          <p class="eyebrow">Milestone zero</p>
+          <p class="eyebrow">Evidence-aware fixture preview</p>
           <h2 id="overview-title">Fixture projection, no live execution</h2>
           <p>
             This preview intentionally uses a local fixture. It does not
@@ -79,6 +81,65 @@
         <p class="eyebrow">Live/mock matrix</p>
         <h2 id="labels-title">Source labels</h2>
         <ul id="labels" class="label-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="legend-title">
+        <p class="eyebrow">State legend</p>
+        <h2 id="legend-title">Claims are never merged</h2>
+        <ul id="state-legend" class="legend-list"></ul>
+      </section>
+
+      <section id="agents" class="panel" aria-labelledby="agents-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Agent identity</p>
+            <h2 id="agents-title">ENS read-back</h2>
+          </div>
+          <span id="agents-state" class="badge unavailable">loading</span>
+        </div>
+        <p class="muted">
+          Identity is live only after independent Sepolia read-back; unresolved
+          and stale records never display a success claim.
+        </p>
+        <ul
+          id="agent-records"
+          class="label-list"
+          aria-label="Agent identity records"
+        ></ul>
+      </section>
+
+      <section id="evidence" class="panel" aria-labelledby="evidence-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HCS evidence</p>
+            <h2 id="evidence-title">Evidence state</h2>
+          </div>
+          <span id="evidence-state" class="badge unavailable">loading</span>
+        </div>
+        <p class="muted">
+          Pending evidence is not consensus. Stale evidence is not current.
+          Reset evidence starts a new run chain rather than repairing an old
+          one.
+        </p>
+        <ul
+          id="evidence-list"
+          class="label-list evidence-list"
+          aria-label="Evidence references"
+        ></ul>
+        <button id="copy-evidence" type="button">
+          Copy first evidence hash
+        </button>
+        <p id="copy-announcement" class="sr-only" aria-live="polite"></p>
+      </section>
+
+      <section id="security" class="panel" aria-labelledby="security-title">
+        <p class="eyebrow">Security limitations</p>
+        <h2 id="security-title">No custody and no browser keys</h2>
+        <p>
+          Policy limits are application controls recorded as evidence; they are
+          not claimed as on-chain enforcement. Holds are terminal and the
+          browser never receives private keys.
+        </p>
       </section>
 
       <section id="policy" class="panel" aria-labelledby="policy-title">

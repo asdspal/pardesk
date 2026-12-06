@@ -296,3 +296,91 @@ footer {
     border-color: #3e705d;
   }
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.badge.live {
+  background: rgb(99 230 164 / 18%);
+  color: var(--accent);
+}
+
+.badge.pending {
+  background: rgb(255 209 102 / 15%);
+  color: var(--warning);
+}
+
+.badge.stale {
+  background: rgb(255 163 102 / 16%);
+  color: #ffa366;
+}
+
+.badge.unavailable {
+  background: rgb(255 122 144 / 14%);
+  color: var(--danger);
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.legend-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.legend-copy {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.evidence-list li,
+#agent-records li {
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.9rem;
+}
+
+.evidence-list li:focus-visible,
+#agent-records li:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.evidence-links a {
+  color: var(--accent);
+  margin-right: 0.75rem;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+}
