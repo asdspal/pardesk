@@ -28,8 +28,9 @@
     "test:a11y": "vitest run tests/identity_a11y.test.js",
     "probe:hcs": "node scripts/probe-hcs.js",
     "test:export": "vitest run tests/service_export.test.js",
-    "test:testnet": "node scripts/probe-service-settlement.js",
-    "probe:saucerswap": "node scripts/probe-saucerswap.js"
+    "test:testnet": "node scripts/probe-service-settlement.js && node scripts/probe-testnet-defi.js",
+    "probe:saucerswap": "node scripts/probe-saucerswap.js",
+    "defi:execute": "node scripts/testnet-defi-swap.js"
   },
   "dependencies": {
     "@hiero-ledger/sdk": "2.91.0",
