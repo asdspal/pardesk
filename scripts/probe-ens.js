@@ -83,6 +83,7 @@ if (readyForEns()) {
         identity.name,
       );
       const txHash = await publishTextRecords({
+        publicClient,
         walletClient,
         resolverAddress,
         name: identity.name,

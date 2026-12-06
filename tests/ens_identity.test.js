@@ -97,3 +97,33 @@ describe("ENSv2 write encoding", () => {
     ).toThrowError(/allowlisted/);
   });
 });
+
+it("selects the legacy namehash encoding only for the legacy resolver interface", async () => {
+  const {
+    ENS_V1_TEXT_WRITE_INTERFACE,
+    ENS_V2_TEXT_WRITE_INTERFACE,
+    encodeSetTextRecord,
+  } = await import("../src/identity/ens-adapter.js");
+  const legacy = encodeSetTextRecord(
+    "research.pardesk.eth",
+    "agent-context",
+    "legacy-compatible context",
+    ENS_V1_TEXT_WRITE_INTERFACE,
+  );
+  const v2 = encodeSetTextRecord(
+    "research.pardesk.eth",
+    "agent-context",
+    "legacy-compatible context",
+    ENS_V2_TEXT_WRITE_INTERFACE,
+  );
+  expect(legacy).toMatch(/^0x10f13a8c/);
+  expect(v2).not.toBe(legacy);
+  expect(() =>
+    encodeSetTextRecord(
+      "research.pardesk.eth",
+      "agent-context",
+      "x",
+      "0xdeadbeef",
+    ),
+  ).toThrowError(/unsupported/);
+});

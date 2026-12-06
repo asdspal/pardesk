@@ -8,12 +8,22 @@ import {
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { sepolia } from "viem/chains";
-import { normalize, packetToBytes } from "viem/ens";
+import { namehash, normalize, packetToBytes } from "viem/ens";
 
 export const ENS_V2_RESOLVER_ABI = parseAbi([
   "function setText(bytes name, string key, string value)",
+]);
+export const ENS_V1_RESOLVER_ABI = parseAbi([
+  "function setText(bytes32 node, string key, string value)",
+]);
+export const ENS_MULTICALL_ABI = parseAbi([
   "function multicall(bytes[] data) returns (bytes[])",
 ]);
+export const ENS_INTERFACE_ABI = parseAbi([
+  "function supportsInterface(bytes4 interfaceId) view returns (bool)",
+]);
+export const ENS_V2_TEXT_WRITE_INTERFACE = "0xc7279f88";
+export const ENS_V1_TEXT_WRITE_INTERFACE = "0x59d1d43c";
 
 export function assertSepoliaChain(chainId) {
   if (Number(chainId) !== 11155111) {
@@ -70,7 +80,7 @@ const TEXT_WRITABLE_RECORD_KEYS = new Set([
   "agent-endpoint[a2a]",
 ]);
 
-export function encodeSetTextRecord(name, key, value) {
+function validateTextRecord(key, value) {
   if (!TEXT_WRITABLE_RECORD_KEYS.has(key)) {
     const error = new Error(`identity record key ${key} is not allowlisted`);
     error.reasonCode = "IDENTITY_RECORD_KEY_NOT_ALLOWLISTED";
@@ -91,21 +101,69 @@ export function encodeSetTextRecord(name, key, value) {
       throw error;
     }
   }
+}
+
+export function encodeSetTextRecord(
+  name,
+  key,
+  value,
+  writeInterface = ENS_V2_TEXT_WRITE_INTERFACE,
+) {
+  validateTextRecord(key, value);
+  const normalized = normalizeEnsName(name);
+  if (writeInterface === ENS_V1_TEXT_WRITE_INTERFACE) {
+    return encodeFunctionData({
+      abi: ENS_V1_RESOLVER_ABI,
+      functionName: "setText",
+      args: [namehash(normalized), key, value],
+    });
+  }
+  if (writeInterface !== ENS_V2_TEXT_WRITE_INTERFACE) {
+    const error = new Error("unsupported ENS resolver text-write interface");
+    error.reasonCode = "ENS_RESOLVER_INTERFACE_UNSUPPORTED";
+    throw error;
+  }
   return encodeFunctionData({
     abi: ENS_V2_RESOLVER_ABI,
     functionName: "setText",
-    args: [dnsEncodeName(name), key, value],
+    args: [dnsEncodeName(normalized), key, value],
   });
 }
 
-export function encodeTextRecordBatch(name, records) {
+export async function detectTextWriteInterface(publicClient, resolverAddress) {
+  for (const interfaceId of [
+    ENS_V2_TEXT_WRITE_INTERFACE,
+    ENS_V1_TEXT_WRITE_INTERFACE,
+  ]) {
+    const supported = await publicClient.readContract({
+      address: resolverAddress,
+      abi: ENS_INTERFACE_ABI,
+      functionName: "supportsInterface",
+      args: [interfaceId],
+    });
+    if (supported) return interfaceId;
+  }
+  const error = new Error(
+    "resolver does not advertise a supported text-write interface",
+  );
+  error.reasonCode = "ENS_RESOLVER_INTERFACE_UNSUPPORTED";
+  throw error;
+}
+
+export function encodeTextRecordBatch(
+  name,
+  records,
+  writeInterface = ENS_V2_TEXT_WRITE_INTERFACE,
+) {
   const entries = Object.entries(records);
   if (!entries.length) {
     const error = new Error("at least one ENS record is required");
     error.reasonCode = "ENS_RECORD_BATCH_EMPTY";
     throw error;
   }
-  return entries.map(([key, value]) => encodeSetTextRecord(name, key, value));
+  return entries.map(([key, value]) =>
+    encodeSetTextRecord(name, key, value, writeInterface),
+  );
 }
 
 export async function discoverWritableResolver(publicClient, name) {
@@ -120,25 +178,33 @@ export async function discoverWritableResolver(publicClient, name) {
 }
 
 export async function publishTextRecords({
+  publicClient,
   walletClient,
   resolverAddress,
   name,
   records,
 }) {
-  const calls = encodeTextRecordBatch(name, records);
+  const writeInterface = await detectTextWriteInterface(
+    publicClient,
+    resolverAddress,
+  );
+  const calls = encodeTextRecordBatch(name, records, writeInterface);
   const normalized = normalizeEnsName(name);
   if (calls.length === 1) {
     const [key, value] = Object.entries(records)[0];
+    const legacy = writeInterface === ENS_V1_TEXT_WRITE_INTERFACE;
     return walletClient.writeContract({
       address: resolverAddress,
-      abi: ENS_V2_RESOLVER_ABI,
+      abi: legacy ? ENS_V1_RESOLVER_ABI : ENS_V2_RESOLVER_ABI,
       functionName: "setText",
-      args: [dnsEncodeName(normalized), key, value],
+      args: legacy
+        ? [namehash(normalized), key, value]
+        : [dnsEncodeName(normalized), key, value],
     });
   }
   return walletClient.writeContract({
     address: resolverAddress,
-    abi: ENS_V2_RESOLVER_ABI,
+    abi: ENS_MULTICALL_ABI,
     functionName: "multicall",
     args: [calls],
   });
