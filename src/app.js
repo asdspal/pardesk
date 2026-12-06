@@ -15,6 +15,10 @@ const MIME = {
   ".svg": "image/svg+xml",
 };
 
+function errorBody(code, message, requestId, details = {}) {
+  return { code, message, request_id: requestId, retryable: false, details };
+}
+
 function staticAsset(pathname) {
   const safe = normalize(pathname).replace(/^([/\\])+/, "");
   const file = join("public", safe === "" ? "index.html" : safe);
@@ -56,31 +60,34 @@ export function buildApp(options = {}) {
       rateWindows.delete(oldest);
     }
     if (window.count > 60) {
-      return reply.code(429).send({
-        error: {
-          code: "RATE_LIMITED",
-          message: "Request rate cap exceeded for this fixture API.",
-          correlation_id: request.id,
-        },
-      });
+      return reply
+        .code(429)
+        .send(
+          errorBody(
+            "RATE_LIMITED",
+            "Request rate cap exceeded for this fixture API.",
+            request.id,
+          ),
+        );
     }
   });
 
   app.setErrorHandler((error, request, reply) => {
     const status =
       error.statusCode && error.statusCode >= 400 ? error.statusCode : 500;
-    reply.code(status).send({
-      error: {
-        code:
+    reply
+      .code(status)
+      .send(
+        errorBody(
           status === 413
             ? "BODY_TOO_LARGE"
             : status >= 500
               ? "INTERNAL_ERROR"
               : "REQUEST_ERROR",
-        message: status >= 500 ? "Internal fixture API error." : error.message,
-        correlation_id: request.id,
-      },
-    });
+          status >= 500 ? "Internal fixture API error." : error.message,
+          request.id,
+        ),
+      );
   });
 
   app.get("/health", async () => ({
@@ -109,25 +116,23 @@ export function buildApp(options = {}) {
   app.get("/v1/runs/:runId", async (request, reply) => {
     const run = getRun(db, request.params.runId);
     if (!run) {
-      return reply.code(404).send({
-        error: {
-          code: "RUN_NOT_FOUND",
-          message: "Run not found.",
-          correlation_id: request.id,
-        },
-      });
+      return reply
+        .code(404)
+        .send(errorBody("RUN_NOT_FOUND", "Run not found.", request.id));
     }
     return run;
   });
 
   app.post("/v1/runs", async (request, reply) =>
-    reply.code(501).send({
-      error: {
-        code: "RUN_CREATION_NOT_IMPLEMENTED",
-        message: "Milestone zero exposes read-only fixture runs.",
-        correlation_id: request.id,
-      },
-    }),
+    reply
+      .code(501)
+      .send(
+        errorBody(
+          "RUN_CREATION_NOT_IMPLEMENTED",
+          "Milestone zero exposes read-only fixture runs.",
+          request.id,
+        ),
+      ),
   );
 
   app.get("/v1/policy", async (request, reply) => {
@@ -143,13 +148,15 @@ export function buildApp(options = {}) {
         source: "committed-read-only-fixture",
       };
     } catch {
-      return reply.code(500).send({
-        error: {
-          code: "POLICY_INVALID",
-          message: "Committed policy failed validation.",
-          correlation_id: request.id,
-        },
-      });
+      return reply
+        .code(500)
+        .send(
+          errorBody(
+            "POLICY_INVALID",
+            "Committed policy failed validation.",
+            request.id,
+          ),
+        );
     }
   });
 
@@ -166,13 +173,9 @@ export function buildApp(options = {}) {
       const index = staticAsset("index.html");
       if (index) return reply.type(MIME[".html"]).send(readFileSync(index));
     }
-    return reply.code(404).send({
-      error: {
-        code: "NOT_FOUND",
-        message: "Route not found.",
-        correlation_id: request.id,
-      },
-    });
+    return reply
+      .code(404)
+      .send(errorBody("NOT_FOUND", "Route not found.", request.id));
   });
 
   app.addHook("onClose", async () => {

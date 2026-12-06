@@ -44,8 +44,13 @@ function fixtureEvidence() {
       event_id: "fixture-evidence-001",
       event_hash: ZERO_DIGEST,
       topic_id: "fixture-topic",
+      event_type: "startup_config",
       state: "pending",
+      prev_hash: null,
+      payload_digest: ZERO_DIGEST,
+      sequence_number: null,
       tx_id: null,
+      observed_at: null,
       explorer_url: null,
     },
   ];
