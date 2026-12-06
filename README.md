@@ -52,11 +52,9 @@ npm run test:a11y
 npm run test:secrets
 ```
 
-These commands enforce the testnet-only role map and canonical evidence adapters, but they do not invent operator credentials. In the current checkout the live ENS and HCS probes report explicit `NOT RUN` states because throwaway Hedera/Sepolia role credentials, a Sepolia RPC endpoint, an ENS root name, and an HCS topic ID have not been supplied. Consequently:
+These commands enforce the testnet-only role map and canonical evidence adapters, but they do not invent operator credentials. A clean checkout without a local `.env` must report explicit `NOT RUN` states. When role-separated throwaway credentials, a Sepolia RPC endpoint, an ENS root name, and an HCS topic ID are supplied locally, the probes must still be rerun before any live claim is made.
 
-- no ENS write or live read-back is claimed;
-- no HCS submission or mirror consensus observation is claimed;
-- the dashboard still renders fixture/pending/stale/unavailable states without converting them into live success.
+The current milestone evidence includes a successful operator-supplied testnet run: redacted role/account probes were ready, ENS root and agent records were written and read back with 12 Sepolia confirmations, and an HCS envelope was observed through the testnet mirror node. Those results validate the adapter path only for the disclosed testnet transactions; they do not make ordinary fixture dashboard runs live.
 
 To execute the live gates, create a local untracked `.env` with role-separated throwaway testnet credentials and the settings shown in `.env.example`, then rerun the probes. Never commit `.env` or private keys.
 
