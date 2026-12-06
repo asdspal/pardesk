@@ -24,12 +24,24 @@ describe("frontend quality gates", () => {
 
   it("uses design-token color pairs with sufficient contrast", () => {
     const css = readFileSync("public/styles.css", "utf8");
-    const tokens = JSON.parse(readFileSync("2_system_design/design-tokens.json", "utf8"));
+    const tokens = JSON.parse(
+      readFileSync("2_system_design/design-tokens.json", "utf8"),
+    );
     expect(css).toMatch(/--[a-z-]*color|color:/i);
     expect(tokens).toBeTruthy();
     // every state copy class in the shell has an explicit color or token reference
-    for (const stateClass of ["live", "mocked", "pending", "stale", "unavailable", "held"]) {
-      expect(css.includes(stateClass) || css.includes("status"), `missing styling for ${stateClass}`).toBe(true);
+    for (const stateClass of [
+      "live",
+      "mocked",
+      "pending",
+      "stale",
+      "unavailable",
+      "held",
+    ]) {
+      expect(
+        css.includes(stateClass) || css.includes("status"),
+        `missing styling for ${stateClass}`,
+      ).toBe(true);
     }
   });
 
@@ -42,11 +54,20 @@ describe("frontend quality gates", () => {
       args: ["--no-sandbox"],
     });
     try {
-      for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 667 }]) {
+      for (const viewport of [
+        { width: 1280, height: 800 },
+        { width: 375, height: 667 },
+      ]) {
         const page = await browser.newPage({ viewport });
         await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-        expect(overflow, `horizontal overflow at ${viewport.width}px`).toBe(false);
+        const overflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth + 1,
+        );
+        expect(overflow, `horizontal overflow at ${viewport.width}px`).toBe(
+          false,
+        );
         const mainVisible = await page.locator("main").first().isVisible();
         expect(mainVisible).toBe(true);
         await page.close();
@@ -56,10 +77,14 @@ describe("frontend quality gates", () => {
       const focusable = [];
       for (let i = 0; i < 8; i += 1) {
         await page.keyboard.press("Tab");
-        focusable.push(await page.evaluate(() => document.activeElement?.tagName));
+        focusable.push(
+          await page.evaluate(() => document.activeElement?.tagName),
+        );
       }
       expect(focusable.filter(Boolean).length).toBeGreaterThanOrEqual(2);
-      const announcement = await page.locator("#copy-announcement").getAttribute("aria-live");
+      const announcement = await page
+        .locator("#copy-announcement")
+        .getAttribute("aria-live");
       expect(announcement).toBe("polite");
     } finally {
       await browser.close();
@@ -68,8 +93,16 @@ describe("frontend quality gates", () => {
   });
 
   it("has copy for loading, empty, error, stale, reset, denied, pending, and incomplete states", () => {
-    const html = readFileSync("public/index.html", "utf8") + readFileSync("public/app.js", "utf8");
-    for (const state of ["pending", "stale", "unavailable", "reset", "mocked"]) {
+    const html =
+      readFileSync("public/index.html", "utf8") +
+      readFileSync("public/app.js", "utf8");
+    for (const state of [
+      "pending",
+      "stale",
+      "unavailable",
+      "reset",
+      "mocked",
+    ]) {
       expect(html.toLowerCase(), `missing copy for ${state}`).toContain(state);
     }
   });

@@ -20,10 +20,14 @@ describe("composite demo path", () => {
     const app = buildApp({ logger: false });
     const base = await app.listen({ host: "127.0.0.1", port: 0 });
     try {
-      const delivered = await fetch(`${base}/v1/runs/${FIXTURE_RUN_ID}`).then((r) => r.json());
+      const delivered = await fetch(`${base}/v1/runs/${FIXTURE_RUN_ID}`).then(
+        (r) => r.json(),
+      );
       expect(delivered.live).toBe(false);
       expect(delivered.live_mock_map.projection).toBe("mocked");
-      const held = await fetch(`${base}/v1/runs/${FIXTURE_HELD_RUN_ID}`).then((r) => r.json());
+      const held = await fetch(`${base}/v1/runs/${FIXTURE_HELD_RUN_ID}`).then(
+        (r) => r.json(),
+      );
       expect(held.status).toBe("held");
       expect(held.policy_decisions[0].decision).toBe("hold");
       expect(JSON.stringify(held)).not.toMatch(/approve.and.release/i);

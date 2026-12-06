@@ -1,4 +1,9 @@
-import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  randomBytes,
+} from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { digest } from "../domain/canonical.js";
 
@@ -8,7 +13,11 @@ function keyFromReference(keyRef) {
   return createHash("sha256").update(`pardesk-snapshot:${keyRef}`).digest();
 }
 
-export function createEncryptedSnapshot(db, destinationPath, { keyRef = "fixture-snapshot-key" } = {}) {
+export function createEncryptedSnapshot(
+  db,
+  destinationPath,
+  { keyRef = "fixture-snapshot-key" } = {},
+) {
   const serialized = db.serialize();
   const key = keyFromReference(keyRef);
   const iv = randomBytes(12);
@@ -26,18 +35,32 @@ export function createEncryptedSnapshot(db, destinationPath, { keyRef = "fixture
     created_at: new Date().toISOString(),
   };
   writeFileSync(destinationPath, JSON.stringify(envelope));
-  return { path: destinationPath, plaintext_sha256: envelope.plaintext_sha256, bytes: ciphertext.length };
+  return {
+    path: destinationPath,
+    plaintext_sha256: envelope.plaintext_sha256,
+    bytes: ciphertext.length,
+  };
 }
 
-export function restoreEncryptedSnapshot(snapshotPath, { keyRef = "fixture-snapshot-key" } = {}) {
+export function restoreEncryptedSnapshot(
+  snapshotPath,
+  { keyRef = "fixture-snapshot-key" } = {},
+) {
   const envelope = JSON.parse(readFileSync(snapshotPath, "utf8"));
   if (envelope.version !== 1 || envelope.algorithm !== "aes-256-gcm") {
     throw new Error("SNAPSHOT_ENVELOPE_UNSUPPORTED");
   }
   const key = keyFromReference(keyRef);
-  const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(envelope.iv, "hex"));
+  const decipher = createDecipheriv(
+    "aes-256-gcm",
+    key,
+    Buffer.from(envelope.iv, "hex"),
+  );
   decipher.setAuthTag(Buffer.from(envelope.tag, "hex"));
-  const plaintext = Buffer.concat([decipher.update(Buffer.from(envelope.ciphertext, "base64")), decipher.final()]);
+  const plaintext = Buffer.concat([
+    decipher.update(Buffer.from(envelope.ciphertext, "base64")),
+    decipher.final(),
+  ]);
   if (digest(plaintext.toString("hex")) !== envelope.plaintext_sha256) {
     throw new Error("SNAPSHOT_DIGEST_MISMATCH");
   }

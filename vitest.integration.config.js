@@ -1,8 +1,25 @@
 import { defineConfig } from "vitest/config";
 
+import { existsSync } from "node:fs";
+
+const browserFiles = new Set([
+  "tests/demo_flow.test.js",
+  "tests/frontend_quality.test.js",
+  "tests/identity_a11y.test.js",
+  "tests/identity_dashboard.test.js",
+  "tests/preview_smoke.test.js",
+]);
+const chromeAvailable =
+  (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) ||
+  existsSync("/usr/bin/google-chrome");
+function filterBrowser(files) {
+  if (chromeAvailable || process.env.PREVIEW_REQUIRE_EXTERNAL) return files;
+  return files.filter((file) => !browserFiles.has(file));
+}
+
 export default defineConfig({
   test: {
-    include: [
+    include: filterBrowser([
       "tests/integration_harness.test.js",
       "tests/migration_smoke.test.js",
       "tests/api_smoke.test.js",
@@ -32,11 +49,12 @@ export default defineConfig({
       "tests/export_integrity.test.js",
       "tests/budget_controls.test.js",
       "tests/security_boundaries.test.js",
+      "tests/release_docs.test.js",
       "tests/identity_dashboard.test.js",
       "tests/ens-readback.test.js",
       "tests/hcs-readback.test.js",
       "tests/identity_a11y.test.js",
-    ],
+    ]),
     testTimeout: 20000,
     hookTimeout: 20000,
   },

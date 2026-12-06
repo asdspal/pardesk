@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { requireValidPolicy } from "../src/config/policy.js";
-import { assertTerminalHeld, createBudgetTracker, queueAdmission, retryBackoff } from "../src/ops/budget.js";
+import {
+  assertTerminalHeld,
+  createBudgetTracker,
+  queueAdmission,
+  retryBackoff,
+} from "../src/ops/budget.js";
 
 const loaded = requireValidPolicy();
 const policy = loaded.policy;
@@ -10,7 +15,9 @@ describe("budget and runtime controls", () => {
     const tracker = createBudgetTracker(policy);
     expect(tracker.state().state).toBe("within_budget");
     const cap = BigInt(policy.budget.daily_minor);
-    const alertAt = BigInt(Math.floor(Number(cap) * policy.budget.alert_fraction));
+    const alertAt = BigInt(
+      Math.floor(Number(cap) * policy.budget.alert_fraction),
+    );
     tracker.record(alertAt);
     expect(tracker.state().state).toBe("alert");
     const tracker2 = createBudgetTracker(policy);
@@ -27,7 +34,9 @@ describe("budget and runtime controls", () => {
 
   it("enforces the configured queue bound", () => {
     expect(queueAdmission(0, policy).admitted).toBe(true);
-    expect(queueAdmission(policy.runtime.queue_bound - 1, policy).admitted).toBe(true);
+    expect(
+      queueAdmission(policy.runtime.queue_bound - 1, policy).admitted,
+    ).toBe(true);
     const denied = queueAdmission(policy.runtime.queue_bound, policy);
     expect(denied.admitted).toBe(false);
     expect(denied.reason).toBe("QUEUE_BOUND_EXCEEDED");
@@ -47,7 +56,9 @@ describe("budget and runtime controls", () => {
 
   it("keeps terminal held actions terminal with no approval path", () => {
     expect(assertTerminalHeld("held").terminal).toBe(true);
-    expect(assertTerminalHeld("held").reason).toBe("TERMINAL_HOLD_NO_APPROVAL_PATH");
+    expect(assertTerminalHeld("held").reason).toBe(
+      "TERMINAL_HOLD_NO_APPROVAL_PATH",
+    );
     expect(assertTerminalHeld("proposed").terminal).toBe(false);
   });
 

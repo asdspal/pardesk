@@ -9,7 +9,18 @@ describe("redacted evidence export integrity", () => {
     const flow = qualifiedCommerceFlow(db, options, input);
     const manifest = flow.exported.manifest;
     expect(flow.exported.export_sha256).toBe(digest(manifest));
-    for (const field of ["run_id", "generated_at", "request_digest", "terms_digest", "receipt", "policy_decisions", "hcs_references", "liveness", "qualification_status", "redactions"]) {
+    for (const field of [
+      "run_id",
+      "generated_at",
+      "request_digest",
+      "terms_digest",
+      "receipt",
+      "policy_decisions",
+      "hcs_references",
+      "liveness",
+      "qualification_status",
+      "redactions",
+    ]) {
       expect(manifest[field], `missing ${field}`).toBeDefined();
     }
     expect(manifest.receipt.tx_id).toBeTruthy();
@@ -32,16 +43,24 @@ describe("redacted evidence export integrity", () => {
   it("detects tampered digests through verify_run", () => {
     const { db, options, input } = commerceFixture();
     const flow = qualifiedCommerceFlow(db, options, input);
-    db.prepare("UPDATE evidence_export SET export_sha256=? WHERE id=?").run("f".repeat(64), flow.exported.id);
-    expect(() => verifyRun(db, flow.created.run_id, options)).toThrowError(/export sha256 does not recompute/);
+    db.prepare("UPDATE evidence_export SET export_sha256=? WHERE id=?").run(
+      "f".repeat(64),
+      flow.exported.id,
+    );
+    expect(() => verifyRun(db, flow.created.run_id, options)).toThrowError(
+      /export sha256 does not recompute/,
+    );
   });
 
   it("marks incomplete exports explicitly instead of claiming completeness", async () => {
     const { db, options, input } = commerceFixture();
-    const { createServiceRequestAndQuote } = await import("../src/commerce/commerce.js");
+    const { createServiceRequestAndQuote } =
+      await import("../src/commerce/commerce.js");
     const partial = createServiceRequestAndQuote(db, input, options);
     const { buildEvidenceExport } = await import("../src/commerce/commerce.js");
-    expect(() => buildEvidenceExport(db, partial.run_id, options)).toThrowError(/EXPORT_INCOMPLETE/);
+    expect(() => buildEvidenceExport(db, partial.run_id, options)).toThrowError(
+      /EXPORT_INCOMPLETE/,
+    );
   });
 
   it("includes the terminal held companion DeFi evidence", () => {

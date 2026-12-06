@@ -24,12 +24,13 @@ const defaultInclude = [
   "tests/ai_policy.test.js",
   "tests/defi_action.test.js",
   "tests/testnet_defi.test.js",
-      "tests/demo_flow.test.js",
-      "tests/frontend_quality.test.js",
-      "tests/release_restore.test.js",
-      "tests/export_integrity.test.js",
-      "tests/budget_controls.test.js",
-      "tests/security_boundaries.test.js",
+  "tests/demo_flow.test.js",
+  "tests/frontend_quality.test.js",
+  "tests/release_restore.test.js",
+  "tests/export_integrity.test.js",
+  "tests/budget_controls.test.js",
+  "tests/security_boundaries.test.js",
+  "tests/release_docs.test.js",
   "tests/identity_dashboard.test.js",
   "tests/ens-readback.test.js",
   "tests/hcs-readback.test.js",
@@ -39,9 +40,28 @@ const requestedFiles = process.argv
   .slice(2)
   .filter((arg) => arg.endsWith(".test.js"));
 
+import { existsSync } from "node:fs";
+
+const browserFiles = new Set([
+  "tests/demo_flow.test.js",
+  "tests/frontend_quality.test.js",
+  "tests/identity_a11y.test.js",
+  "tests/identity_dashboard.test.js",
+  "tests/preview_smoke.test.js",
+]);
+const chromeAvailable =
+  (process.env.CHROME_PATH && existsSync(process.env.CHROME_PATH)) ||
+  existsSync("/usr/bin/google-chrome");
+function filterBrowser(files) {
+  if (chromeAvailable || process.env.PREVIEW_REQUIRE_EXTERNAL) return files;
+  return files.filter((file) => !browserFiles.has(file));
+}
+
 export default defineConfig({
   test: {
-    include: requestedFiles.length > 0 ? requestedFiles : defaultInclude,
+    include: filterBrowser(
+      requestedFiles.length > 0 ? requestedFiles : defaultInclude,
+    ),
     testTimeout: 15000,
   },
 });

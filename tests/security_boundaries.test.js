@@ -5,9 +5,13 @@ import { filterPrivateFields, redactSecrets } from "../src/ops/redaction.js";
 
 describe("security and redaction boundaries", () => {
   it("redacts DER keys, hex secrets, and PEM blocks from log output", () => {
-    expect(redactSecrets("key 302e020100300506032b657004220420abcd")).toBe("key [REDACTED]");
+    expect(redactSecrets("key 302e020100300506032b657004220420abcd")).toBe(
+      "key [REDACTED]",
+    );
     expect(redactSecrets("0x" + "a".repeat(64))).toBe("[REDACTED]");
-    expect(redactSecrets("-----BEGIN PRIVATE KEY-----xyz-----END PRIVATE KEY-----")).toBe("[REDACTED]");
+    expect(
+      redactSecrets("-----BEGIN PRIVATE KEY-----xyz-----END PRIVATE KEY-----"),
+    ).toBe("[REDACTED]");
     expect(redactSecrets("ordinary log line")).toBe("ordinary log line");
   });
 
@@ -56,7 +60,9 @@ describe("security and redaction boundaries", () => {
   });
 
   it("finds no secret-bearing values in the repository scan", () => {
-    const output = execFileSync("node", ["scripts/check-secrets.js"], { encoding: "utf8" });
+    const output = execFileSync("node", ["scripts/check-secrets.js"], {
+      encoding: "utf8",
+    });
     const scan = JSON.parse(output.slice(output.indexOf("{")));
     expect(scan.findings ?? scan).toBeTruthy();
     expect((scan.findings || []).length).toBe(0);

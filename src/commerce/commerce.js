@@ -713,7 +713,8 @@ export function buildEvidenceExport(db, runId, options = {}) {
       state: defiRow.status,
       terminal: ["held", "rejected"].includes(defiRow.status),
       decision: defiRow.decision,
-      reason_code: defiRow.decision === "hold" ? "defi_not_in_commerce_scope" : null,
+      reason_code:
+        defiRow.decision === "hold" ? "defi_not_in_commerce_scope" : null,
       decision_reason: "defi_not_in_commerce_scope",
       action_digest: defiRow.action_digest,
       policy_decision_id: defiRow.policy_decision_id,

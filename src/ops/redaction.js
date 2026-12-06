@@ -13,7 +13,16 @@ export function redactSecrets(input) {
   return output;
 }
 
-const PRIVATE_FIELDS = ["private_key", "privateKey", "secret", "password", "mnemonic", "seed_phrase", "api_key", "apiKey"];
+const PRIVATE_FIELDS = [
+  "private_key",
+  "privateKey",
+  "secret",
+  "password",
+  "mnemonic",
+  "seed_phrase",
+  "api_key",
+  "apiKey",
+];
 
 export function filterPrivateFields(value) {
   if (Array.isArray(value)) return value.map(filterPrivateFields);
@@ -21,7 +30,11 @@ export function filterPrivateFields(value) {
     return Object.fromEntries(
       Object.entries(value).map(([key, entry]) => [
         key,
-        PRIVATE_FIELDS.some((field) => key.toLowerCase().includes(field.toLowerCase())) ? "[REDACTED]" : filterPrivateFields(entry),
+        PRIVATE_FIELDS.some((field) =>
+          key.toLowerCase().includes(field.toLowerCase()),
+        )
+          ? "[REDACTED]"
+          : filterPrivateFields(entry),
       ]),
     );
   }
