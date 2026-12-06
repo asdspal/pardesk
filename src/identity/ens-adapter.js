@@ -232,8 +232,16 @@ export async function verifyPublication(
     error.reasonCode = "ENS_PUBLICATION_REVERTED";
     throw error;
   }
-  const latest = await publicClient.getBlockNumber();
-  const confirmations = Number(latest - receipt.blockNumber) + 1;
+  const deadline =
+    Date.now() + Math.max(30_000, requiredConfirmations * 15_000);
+  let latest;
+  let confirmations;
+  do {
+    latest = await publicClient.getBlockNumber();
+    confirmations = Number(latest - receipt.blockNumber) + 1;
+    if (confirmations >= requiredConfirmations) break;
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+  } while (Date.now() < deadline);
   return {
     tx_ref: txHash,
     block_number: Number(receipt.blockNumber),
