@@ -11,6 +11,13 @@ const defaultInclude = [
   "tests/ledger_refund.test.js",
   "tests/openapi_contract.test.js",
   "tests/fixture_matrix.test.js",
+  "tests/testnet_access.test.js",
+  "tests/ens_identity.test.js",
+  "tests/hcs_chain.test.js",
+  "tests/identity_dashboard.test.js",
+  "tests/ens-readback.test.js",
+  "tests/hcs-readback.test.js",
+  "tests/identity_a11y.test.js",
 ];
 const requestedFiles = process.argv
   .slice(2)
