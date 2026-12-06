@@ -60,7 +60,7 @@ describe("bounded DeFi action lifecycle", () => {
     expect(proposed.action.status).toBe("allowed");
     expect(proposed.decision.decision).toBe("allow");
 
-    const routerAdapter = { swap: (params) => ({ tx_id: `0.0.1@1796560700.000000001` }) };
+    const routerAdapter = { swap: () => ({ tx_id: `0.0.1@1796560700.000000001` }) };
     const submitted = submitDefiAction(db, proposed.action.id, { routerAdapter });
     expect(submitted.submitted).toBe(true);
     expect(submitted.action.status).toBe("submitted");
