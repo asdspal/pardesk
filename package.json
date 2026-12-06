@@ -16,7 +16,10 @@
     "test:smoke": "vitest run --config vitest.integration.config.js tests/api_smoke.test.js",
     "test:capacity": "vitest run tests/capacity_contract.test.js",
     "test:preview": "PREVIEW_REQUIRE_EXTERNAL=1 vitest run --config vitest.integration.config.js tests/preview_smoke.test.js",
-    "probe:venue": "node scripts/probe-venue.js"
+    "probe:venue": "node scripts/probe-venue.js",
+    "test:schema": "node scripts/check-schema.js",
+    "test:contract": "vitest run tests/openapi_contract.test.js",
+    "test:security": "vitest run tests/schema_contract.test.js tests/ledger_refund.test.js"
   },
   "dependencies": {
     "@hiero-ledger/sdk": "2.91.0",
