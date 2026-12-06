@@ -1,0 +1,10 @@
+node_modules/
+.toolchain/
+.env
+*.db
+*.db-shm
+*.db-wal
+coverage/
+playwright-report/
+test-results/
+.DS_Store
