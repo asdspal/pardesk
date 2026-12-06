@@ -1,13 +1,13 @@
 export const DB_REASON_CODES = Object.freeze({
-  INVALID_STATE_TRANSITION: 'INVALID_STATE_TRANSITION',
-  MIGRATION_SCHEMA_MISMATCH: 'MIGRATION_SCHEMA_MISMATCH',
-  PROJECTION_ROW_PROTECTED: 'PROJECTION_ROW_PROTECTED',
+  INVALID_STATE_TRANSITION: "INVALID_STATE_TRANSITION",
+  MIGRATION_SCHEMA_MISMATCH: "MIGRATION_SCHEMA_MISMATCH",
+  PROJECTION_ROW_PROTECTED: "PROJECTION_ROW_PROTECTED",
 });
 
 export class DatabaseInvariantError extends Error {
   constructor(reasonCode, message) {
     super(message);
-    this.name = 'DatabaseInvariantError';
+    this.name = "DatabaseInvariantError";
     this.reasonCode = reasonCode;
   }
 }

@@ -7,3 +7,6 @@ node_modules/
 coverage/
 playwright-report/
 test-results/
+
+operator_decisions.md
+traceability.csv

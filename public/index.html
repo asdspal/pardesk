@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ParDesk testnet-only autonomous commerce and treasury desk walking skeleton"
+    />
+    <title>ParDesk — Testnet Commerce Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="shell-header">
+      <div>
+        <p class="eyebrow">Testnet-only walking skeleton</p>
+        <h1>ParDesk</h1>
+        <p class="lede">
+          Autonomous commerce and treasury controls with explicit fixture/live
+          labeling.
+        </p>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#run">Run</a>
+        <a href="#policy">Policy</a>
+      </nav>
+    </header>
+
+    <main id="main" class="layout">
+      <section
+        id="overview"
+        class="panel hero"
+        aria-labelledby="overview-title"
+      >
+        <div>
+          <p class="eyebrow">Milestone zero</p>
+          <h2 id="overview-title">Fixture projection, no live execution</h2>
+          <p>
+            This preview intentionally uses a local fixture. It does not
+            represent a mainnet or testnet transaction and it does not expose
+            private keys to the browser.
+          </p>
+        </div>
+        <dl class="status-grid" aria-label="Fixture guarantees">
+          <div>
+            <dt>Runtime</dt>
+            <dd>Node 24 API</dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>SQLite migration</dd>
+          </div>
+          <div>
+            <dt>Claims</dt>
+            <dd><span class="badge fixture">fixture</span></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="run" class="panel" aria-labelledby="run-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Latest run</p>
+            <h2 id="run-title">Run lifecycle</h2>
+          </div>
+          <span id="run-state" class="badge fixture">loading</span>
+        </div>
+        <p id="run-label" class="muted">Waiting for the fixture API…</p>
+        <ol
+          id="timeline"
+          class="timeline"
+          aria-label="Run lifecycle timeline"
+        ></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="labels-title">
+        <p class="eyebrow">Live/mock matrix</p>
+        <h2 id="labels-title">Source labels</h2>
+        <ul id="labels" class="label-list"></ul>
+      </section>
+
+      <section id="policy" class="panel" aria-labelledby="policy-title">
+        <p class="eyebrow">Committed policy</p>
+        <h2 id="policy-title">Read-only validation</h2>
+        <dl class="policy-list">
+          <div>
+            <dt>Valid</dt>
+            <dd id="policy-valid">loading</dd>
+          </div>
+          <div>
+            <dt>SHA-256</dt>
+            <dd id="policy-hash" class="mono">loading</dd>
+          </div>
+          <div>
+            <dt>Source</dt>
+            <dd id="policy-source">loading</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Testnet-only scope.
+        <span class="badge fixture">fixture-only preview</span>
+        <span class="badge unavailable">live false</span>
+      </p>
+    </footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

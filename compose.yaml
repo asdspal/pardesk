@@ -1,0 +1,28 @@
+services:
+  pardesk:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      HOST: 0.0.0.0
+      DATABASE_PATH: /tmp/pardesk.db
+      PARDESK_POLICY_PATH: 2_system_design/config/policy.example.json
+      HEDERA_MIRROR_BASE_URL: https://testnet.mirrornode.hedera.com
+      HEDERA_JSON_RPC_URL: https://testnet.hashio.io/api
+      SAUCERSWAP_REST_BASE_URL: https://test-api.saucerswap.finance
+      SAUCERSWAP_V2_QUOTER_ID: 0.0.1390002
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 12

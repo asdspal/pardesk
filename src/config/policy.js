@@ -1,16 +1,18 @@
-import Ajv from 'ajv/dist/2020.js';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import Ajv from "ajv/dist/2020.js";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 
 const ajv = new Ajv({ allErrors: true, strict: true });
 
 export function loadJson(path) {
-  return JSON.parse(readFileSync(path, 'utf8'));
+  return JSON.parse(readFileSync(path, "utf8"));
 }
 
-export function validatePolicy(policyPath = '2_system_design/config/policy.example.json') {
-  const schema = loadJson('2_system_design/config/policy.schema.json');
-  const policyText = readFileSync(policyPath, 'utf8');
+export function validatePolicy(
+  policyPath = "2_system_design/config/policy.example.json",
+) {
+  const schema = loadJson("2_system_design/config/policy.schema.json");
+  const policyText = readFileSync(policyPath, "utf8");
   const policy = JSON.parse(policyText);
   const validate = ajv.compile(schema);
   const valid = validate(policy);
@@ -18,7 +20,7 @@ export function validatePolicy(policyPath = '2_system_design/config/policy.examp
     valid,
     errors: validate.errors ?? [],
     policy,
-    sha256: createHash('sha256').update(policyText).digest('hex'),
+    sha256: createHash("sha256").update(policyText).digest("hex"),
   };
 }
 
@@ -31,10 +33,17 @@ export function requireValidPolicy(policyPath) {
 }
 
 export function admissionState(policy, activeRuns) {
-  const concurrentCap = Math.max(1, Math.floor(policy.runtime.worker_slots / 4));
+  const concurrentCap = Math.max(
+    1,
+    Math.floor(policy.runtime.worker_slots / 4),
+  );
   return activeRuns >= concurrentCap
-    ? { state: 'busy', active_runs: activeRuns, concurrent_cap: concurrentCap }
-    : { state: 'admit', active_runs: activeRuns, concurrent_cap: concurrentCap };
+    ? { state: "busy", active_runs: activeRuns, concurrent_cap: concurrentCap }
+    : {
+        state: "admit",
+        active_runs: activeRuns,
+        concurrent_cap: concurrentCap,
+      };
 }
 
 export function refundWeightedPolls(policy) {
