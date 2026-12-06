@@ -1,5 +1,7 @@
 # ParDesk
 
+**Live demo (read-only static snapshot of the real testnet run): https://pardesk.vercel.app**
+
 ParDesk is a testnet-only autonomous commerce and treasury desk walking skeleton. Milestone zero proves a browser-to-API-to-SQLite fixture path with explicit live/mock/unavailable labels. It does not prove live chain execution.
 
 ## Runtime

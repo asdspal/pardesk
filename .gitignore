@@ -17,3 +17,4 @@ data/
 inputs/
 operator_decisions.md
 traceability.csv
+dist/
