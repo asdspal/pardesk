@@ -84,7 +84,151 @@ function auditEvidence(db, runId) {
   }));
 }
 
+function isFixtureTx(txId) {
+  return !txId || String(txId).startsWith("fixture-");
+}
+
+function projectLiveRun(row, db) {
+  const request = db
+    .prepare(
+      "SELECT * FROM service_request WHERE run_id=? ORDER BY rowid DESC LIMIT 1",
+    )
+    .get(row.id);
+  if (!request) return null;
+  const quote = db
+    .prepare("SELECT * FROM quote WHERE run_id=? ORDER BY rowid DESC LIMIT 1")
+    .get(row.id);
+  const settlement = db
+    .prepare(
+      "SELECT * FROM settlement WHERE run_id=? ORDER BY rowid DESC LIMIT 1",
+    )
+    .get(row.id);
+  const result = db
+    .prepare(
+      "SELECT * FROM service_result WHERE run_id=? ORDER BY rowid DESC LIMIT 1",
+    )
+    .get(row.id);
+  const decisions = db
+    .prepare("SELECT * FROM policy_decision WHERE run_id=? ORDER BY rowid")
+    .all(row.id);
+  const evidence = auditEvidence(db, row.id);
+  const settlementLive = settlement && !isFixtureTx(settlement.tx_id);
+  const evidenceObserved = evidence.some(
+    (event) => event.state === "observed" && !isFixtureTx(event.tx_id),
+  );
+  const live = Boolean(settlementLive && evidenceObserved);
+  const timeline = [
+    [
+      "request",
+      request.status === "quoted" || request.status ? "live" : "pending",
+      `Buyer request ${request.status}`,
+    ],
+    [
+      "quote",
+      quote ? (quote.status === "accepted" ? "live" : quote.status) : "pending",
+      quote ? `Quote ${quote.status}, ED25519-signed terms` : "No quote yet",
+    ],
+    [
+      "policy",
+      decisions.length ? "live" : "pending",
+      decisions.length
+        ? `${decisions.length} deterministic decision(s) recorded`
+        : "No policy decision yet",
+    ],
+    [
+      "settlement",
+      settlement ? (settlementLive ? "live" : settlement.status) : "pending",
+      settlement
+        ? settlementLive
+          ? `Real testnet payment, mirror-verified: ${settlement.tx_id}`
+          : "Fixture settlement"
+        : "No settlement yet",
+    ],
+    [
+      "delivery",
+      result
+        ? result.delivery_state === "delivered"
+          ? "live"
+          : result.delivery_state
+        : "pending",
+      result
+        ? `Result ${result.delivery_state}, sha256 ${String(result.result_sha256).slice(0, 16)}…`
+        : "No result yet",
+    ],
+    [
+      "evidence",
+      evidenceObserved ? "live" : "pending",
+      evidenceObserved
+        ? "HCS evidence mirror-observed on testnet"
+        : "Evidence not yet observed",
+    ],
+  ].map(([key, state, label]) => ({ key, state, label }));
+  const labels = {
+    commerce: settlementLive ? "live" : "mocked",
+    report: result ? "live" : "mocked",
+    evidence: evidenceObserved ? "live" : "pending",
+    counterparty: "builder_controlled",
+  };
+  return {
+    run_id: row.id,
+    id: row.id,
+    environment: row.environment,
+    reset_marker: row.reset_marker,
+    status: request.status,
+    request_id: request.id,
+    fixture: false,
+    live,
+    source_state: {
+      state: live ? "live" : "pending",
+      live,
+      label: live
+        ? "Live testnet commerce run: real payment, real SaucerSwap report, real HCS evidence. Counterparty is builder-controlled (development-only revenue evidence)."
+        : "Commerce run in progress; not all evidence is observed yet.",
+    },
+    liveness: Object.entries(labels).map(([component, state]) => ({
+      component,
+      state,
+      observed_at: null,
+    })),
+    live_mock_map: labels,
+    timeline,
+    quote: quote
+      ? {
+          state: quote.status,
+          terms_digest: quote.terms_digest,
+          signer: quote.signer,
+          amount_minor: quote.amount_minor,
+          asset: quote.asset,
+        }
+      : { state: "not_started" },
+    policy_decisions: decisions,
+    settlement: settlement
+      ? {
+          state: settlement.status,
+          tx_id: settlement.tx_id,
+          explorer_url: settlementLive
+            ? `https://hashscan.io/testnet/transaction/${encodeURIComponent(settlement.tx_id)}`
+            : null,
+        }
+      : { state: "not_started" },
+    result: result
+      ? {
+          state: result.delivery_state,
+          result_sha256: result.result_sha256,
+          pool_id: result.pool_id,
+        }
+      : { state: "not_started" },
+    defi_action: { state: "not_started" },
+    evidence,
+    explorer_links: evidence.map((event) => event.explorer_url).filter(Boolean),
+  };
+}
+
 export function projectRun(row, db = null) {
+  if (db) {
+    const live = projectLiveRun(row, db);
+    if (live) return live;
+  }
   const labels = jsonObject(row.live_mock_map_json);
   const metadata = jsonObject(row.public_evidence_json);
   const variant = metadata.fixture_state || "pending";
@@ -136,7 +280,7 @@ export function projectRun(row, db = null) {
 
 export function listRuns(db) {
   return db
-    .prepare("SELECT * FROM demo_run ORDER BY rowid DESC")
+    .prepare("SELECT * FROM demo_run ORDER BY created_at DESC, rowid DESC")
     .all()
     .map((row) => projectRun(row, db));
 }

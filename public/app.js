@@ -68,8 +68,26 @@ function explorerLink(url, text) {
   return link;
 }
 
+function renderHero(run) {
+  const title = document.querySelector("#overview-title");
+  const copy = document.querySelector(".hero-copy");
+  if (!title || !copy) return;
+  if (run.live && !run.fixture) {
+    title.textContent =
+      "Live testnet run — real payment, real report, real evidence";
+    copy.textContent =
+      "This run executed on public test networks: a real Hedera payment, a real SaucerSwap pool report, and evidence published to HCS. The counterparty is builder-controlled, so revenue evidence is development-only — rows are labeled per source and a label is never upgraded without observed proof.";
+  } else {
+    title.textContent =
+      "Fixture projection — nothing here is a live chain execution";
+    copy.textContent =
+      "Every value on this page comes from a local fixture unless its row carries independent read-back evidence. Rows are labeled per source; a label is never upgraded without observed proof.";
+  }
+}
+
 async function renderRun() {
   const run = await getJson("/v1/runs/latest");
+  renderHero(run);
   setBadge(
     stateBadge,
     run.fixture ? "fixture" : run.live ? "live" : "unavailable",

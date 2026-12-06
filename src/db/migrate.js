@@ -22,7 +22,13 @@ export function createDatabase(filename = ":memory:") {
   const db = new Database(filename);
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = ON");
-  return migrate(db);
+  const alreadyMigrated = db
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type='table' AND name='demo_run'",
+    )
+    .get();
+  if (!alreadyMigrated) migrate(db);
+  return db;
 }
 
 export function schemaCopyMatchesMigration() {

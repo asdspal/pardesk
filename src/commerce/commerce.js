@@ -379,7 +379,9 @@ export function deliverFixtureResult(db, settlementId, report, options) {
     canonical,
     {
       subjectDigest: resultHash,
-      txId: options.hcsTxId || `fixture-hcs-${resultId}`,
+      txId: "hcsTxId" in options ? options.hcsTxId : `fixture-hcs-${resultId}`,
+      state: options.hcsState || "observed",
+      observedAt: options.hcsObservedAt,
     },
   );
   insert(db, "service_result", {
@@ -407,6 +409,12 @@ export function deliverFixtureResult(db, settlementId, report, options) {
     hcs_event_id: event.id,
     created_at: iso(),
   });
+  if (options.deferDeliveryTransition) {
+    const pending = row(db, "SELECT * FROM service_result WHERE id=?", [
+      resultId,
+    ]);
+    return { result: pending, hcs_event: event, deferred: true };
+  }
   const delivered = transition(
     db,
     "service_result",
@@ -433,7 +441,12 @@ export function addRevenueLedger(db, settlementId, options) {
     { settlement_id: settlement.id, tx_id: settlement.tx_id },
     {
       subjectDigest: evidenceHash,
-      txId: `fixture-hcs-ledger-${settlement.id}`,
+      txId:
+        "hcsTxId" in options
+          ? options.hcsTxId
+          : `fixture-hcs-ledger-${settlement.id}`,
+      state: options.hcsState || "observed",
+      observedAt: options.hcsObservedAt,
     },
   );
   return createLedgerEvent(

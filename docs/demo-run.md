@@ -29,13 +29,19 @@ npm run test:restore    # encrypted snapshot restore with evidence links intact
 
 These are real testnet transactions, verifiable on public explorers:
 
-| Claim                                                          | Evidence                                               | Reference                                                                                                       |
-| -------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| ENS identity written and read back at 12 Sepolia confirmations | `evidence/M2.2.txt`                                    | root tx `0xfc89f92e…`, agent tx `0xb28bdd4e…` on sepolia                                                        |
-| HCS envelope mirror-observed on testnet                        | `evidence/M2.3.txt`                                    | topic `0.0.11762322`                                                                                            |
-| **Real bounded SaucerSwap V2 swap**                            | `evidence/testnet-defi-swap.json`, `evidence/M4.4.txt` | [tx 0.0.4623512@1796563705.913083196](https://hashscan.io/testnet/transaction/0.0.4623512@1796563705.913083196) |
+| Claim                                                          | Evidence                                               | Reference                                                                                                                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ENS identity written and read back at 12 Sepolia confirmations | `evidence/M2.2.txt`                                    | root tx `0xfc89f92e…`, agent tx `0xb28bdd4e…` on sepolia                                                                                                        |
+| HCS envelope mirror-observed on testnet                        | `evidence/M2.3.txt`                                    | topic `0.0.11762322`                                                                                                                                            |
+| **Real bounded SaucerSwap V2 swap**                            | `evidence/testnet-defi-swap.json`, `evidence/M4.4.txt` | [tx 0.0.4623512@1796563705.913083196](https://hashscan.io/testnet/transaction/0.0.4623512@1796563705.913083196)                                                 |
+| **Real paid commerce loop end-to-end**                         | `evidence/live-commerce.json`                          | payment [tx 0.0.11764675@1796572630.769999271](https://hashscan.io/testnet/transaction/0.0.11764675@1796572630.769999271); HCS delivery on topic `0.0.11762322` |
+| **Fleet of three ENS-registered agents**                       | `evidence/fleet-ens.json`                              | `research/treasury/risk.pardesk-test-123.eth` subnames on Sepolia, records verified                                                                             |
 
 The swap swapped 1,000,000 tinybar (exactly the policy ceiling) for SAUCE with a memo exactly equal to the action digest, reconciled against mirror-node records, with HCS decision evidence observed at consensus `1796563841.722360874`.
+
+### The live commerce loop (`scripts/live-commerce.js`)
+
+One command executes the entire commercial product end-to-end on testnet: buyer account -> service request -> ED25519-signed quote -> **real Hedera payment** (memo = quote terms digest, mirror-verified) -> **real SaucerSwap pool report** (QuoterV2 quote + reserves, independently re-queried within tolerance) -> delivery -> HCS evidence publication with mirror observation. The buyer is a builder-controlled secondary account, so the run is labeled `builder_controlled` — development-only revenue evidence, never independent. The dashboard hero, run timeline, settlement explorer link, and source labels all project this run as `live` when the live database is served.
 
 ### Honest limitation: the price signal
 
@@ -43,7 +49,7 @@ Testnet has no guaranteed organic trading flow. The threshold-crossed signal was
 
 ## 4. What is NOT claimed
 
-- No independent-buyer live settlement: M3.5 is an explicit `NOT RUN` (no independently controlled buyer was available).
+- No independent-buyer live settlement: the live commerce loop uses a **builder-controlled** buyer and is labeled as such. An independent counterparty can upgrade this to fully independent evidence at demo time.
 - No mainnet anything. Ever.
 - No live AI model: the evaluation harness runs a deterministic fixture corpus (32 cases); `MODEL_NAME` empty means the fallback path.
 - No SaucerSwap V3 order book (excluded per OD-6), no Bloxchain, no Uniswap, no Tachi (excluded per OD-2 through OD-5).

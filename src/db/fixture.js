@@ -31,6 +31,10 @@ export function seedFixtureRun(db, runId = FIXTURE_RUN_ID) {
 }
 
 export function seedFixtureStates(db) {
+  const existing = db
+    .prepare("SELECT COUNT(*) AS count FROM demo_run")
+    .get().count;
+  if (existing > 0) return [];
   insertFixtureRun(db, FIXTURE_UNAVAILABLE_RUN_ID, "unavailable");
   insertFixtureRun(db, FIXTURE_HELD_RUN_ID, "held");
   insertFixtureRun(db, FIXTURE_RUN_ID, "pending");
