@@ -1,10 +1,36 @@
 import { chromium } from "@playwright/test";
 import { describe, expect, it } from "vitest";
+import { buildApp } from "../src/app.js";
 
-const baseUrl = process.env.PREVIEW_BASE_URL || "http://127.0.0.1:3000";
+const configuredBaseUrl =
+  process.env.PREVIEW_BASE_URL || "http://127.0.0.1:3000";
+
+async function externalPreviewAvailable() {
+  try {
+    const response = await fetch(`${configuredBaseUrl}/health`);
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function previewTarget() {
+  if (await externalPreviewAvailable()) {
+    return { baseUrl: configuredBaseUrl, app: null, external: true };
+  }
+  if (process.env.PREVIEW_REQUIRE_EXTERNAL === "1") {
+    throw new Error(
+      `external Compose preview is unavailable at ${configuredBaseUrl}`,
+    );
+  }
+  const app = buildApp({ logger: false });
+  const baseUrl = await app.listen({ host: "127.0.0.1", port: 0 });
+  return { baseUrl, app, external: false };
+}
 
 describe("Docker Compose walking-skeleton browser preview", () => {
   it("loads the fixture dashboard and observes honest labels through the browser", async () => {
+    const target = await previewTarget();
     const browser = await chromium.launch({
       executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome",
       headless: true,
@@ -12,7 +38,7 @@ describe("Docker Compose walking-skeleton browser preview", () => {
     });
     try {
       const page = await browser.newPage();
-      await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
+      await page.goto(target.baseUrl, { waitUntil: "domcontentloaded" });
       await page.getByRole("heading", { name: "ParDesk" }).waitFor();
       await page
         .getByText("Fixture projection. No live chain transaction")
@@ -31,8 +57,12 @@ describe("Docker Compose walking-skeleton browser preview", () => {
         };
       });
       expect(apiState).toEqual({ status: 200, live: false, fixture: true });
+      if (process.env.PREVIEW_REQUIRE_EXTERNAL === "1") {
+        expect(target.external).toBe(true);
+      }
     } finally {
       await browser.close();
+      if (target.app) await target.app.close();
     }
   });
 });

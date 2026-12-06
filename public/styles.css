@@ -127,13 +127,17 @@ a:focus-visible {
   padding: clamp(1rem, 3vw, 2rem);
 }
 
-.hero,
+.hero {
+  grid-column: 1 / -1;
+}
+
 #run {
   grid-column: 1;
 }
 
 .panel:not(.hero, #run) {
   grid-column: 2;
+  align-self: start;
 }
 
 .eyebrow {

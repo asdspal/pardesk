@@ -51,7 +51,11 @@ export function buildApp(options = {}) {
     }
     window.count += 1;
     rateWindows.set(key, window);
-    if (window.count > 120) {
+    if (rateWindows.size > 1024) {
+      const oldest = rateWindows.keys().next().value;
+      rateWindows.delete(oldest);
+    }
+    if (window.count > 60) {
       return reply.code(429).send({
         error: {
           code: "RATE_LIMITED",
