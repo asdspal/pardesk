@@ -21,6 +21,7 @@ const defaultInclude = [
   "tests/service_settlement.test.js",
   "tests/service_export.test.js",
       "tests/defi_signal.test.js",
+      "tests/ai_policy.test.js",
   "tests/identity_dashboard.test.js",
   "tests/ens-readback.test.js",
   "tests/hcs-readback.test.js",
